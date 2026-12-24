@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# proyek yang diupload dari /26 saat di komputer sendiri
+/data/
