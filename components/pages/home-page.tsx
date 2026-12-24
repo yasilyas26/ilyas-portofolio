@@ -121,7 +121,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
                   ))}
                   {b === judul.baris.length - 1 && beranda.status[lang] && (
                     <span
-                      className="blur-fade my-2 inline-flex items-center gap-3 rounded-full border bg-background px-4 py-2 align-middle text-sm leading-normal font-normal tracking-normal whitespace-nowrap sm:ml-2"
+                      className="blur-fade my-2 inline-flex items-center gap-3 rounded-full bg-foreground/10 px-4 py-2 backdrop-blur-md align-middle text-sm leading-normal font-medium tracking-normal whitespace-nowrap sm:ml-2"
                       style={{ "--delay": `${judul.selesai}s` } as React.CSSProperties}
                     >
                       <span aria-hidden className="titik-status" />

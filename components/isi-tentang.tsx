@@ -30,7 +30,7 @@ export async function IsiTentang({ lang }: { lang: Locale }) {
                 <h4 className="text-sm text-muted-foreground">{nama[lang]}</h4>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
                   {isi.map((skill) => (
-                    <li key={skill} className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
+                    <li key={skill} className="flex items-center gap-2 rounded-full bg-foreground/10 px-4 py-2 text-sm font-medium">
                       {logo[skill] && (
                         <svg aria-hidden viewBox="0 0 24 24" className="size-4 shrink-0">
                           {logo[skill].map(({ d, warna }) => <path key={warna} d={d} fill={warna} />)}
