@@ -82,7 +82,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
     <div className="relative isolate">
       <GarisLatar />
       <GulirTujuan bagian={bagian} />
-      <div className="flex min-h-dvh flex-col">
+      <div className="flex min-h-svh flex-col">
         <section className="relative flex flex-1 overflow-hidden">
           <Spotlight
             className="top-0 left-0 md:left-40"
