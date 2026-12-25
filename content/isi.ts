@@ -243,7 +243,7 @@ I learn quickly, work efficiently, and take the initiative when something needs 
     github: "https://github.com/yasilyas26",
     linkedin: "https://www.linkedin.com/in/muhammad-ilyas-fakhri-prasetyo/",
     instagram: "",
-    judul: dua("Mau kerja sama?", "Want to work together?"),
+    judul: dua("Tertarik bekerja sama?", "Want to work together?"),
     pesan: dua(
       "Saya terbuka untuk pekerjaan dan proyek lepas. Kirim email, atau sapa saya di LinkedIn.",
       "I'm open to jobs and freelance projects. Send me an email, or say hi on LinkedIn.",
