@@ -97,20 +97,20 @@ export const isiBawaan: IsiSitus = {
   },
   tentang: {
     bio: dua(
-      `Saya mahasiswa Teknologi Rekayasa Multimedia yang merancang aplikasi dan membangun versi webnya.
+      `Saya mahasiswa Teknologi Rekayasa Multimedia yang berfokus pada perancangan UI/UX serta pengembangan web dan perangkat lunak.
 
-Awalnya saya di desain grafis. Sejak akhir 2021 saya sudah tiga kali magang di bidang desain dan komunikasi, terakhir di PT MSI Computer Indonesia, dan sejak 2023 juga menerima pekerjaan lepas.
+Saya memulai karier di bidang desain grafis. Sejak akhir 2021, saya telah menjalani tiga program magang di bidang desain dan komunikasi, terakhir di PT MSI Computer Indonesia. Sejak 2023, saya juga menerima proyek sebagai pekerja lepas.
 
-Dari desain grafis, saya pelan-pelan masuk ke UI/UX, lalu belajar membangun webnya juga. Sekarang saya mau fokus di UI/UX dan pengembangan web serta software. Saya senang mengerjakan aplikasi dari rancangan awal sampai benar-benar bisa dipakai.
+Dari desain grafis, saya memperluas keahlian ke UI/UX, kemudian ke pengembangan web. Dengan latar belakang tersebut, saya dapat menangani sebuah aplikasi dari tahap perancangan hingga siap digunakan.
 
-Saya juga orangnya cekatan. Kalau ada hal baru, saya cepat belajar. Kalau ada yang perlu dikerjakan, langsung saya kerjakan.`,
-      `I'm a Multimedia Engineering Technology student who designs apps and builds them for the web.
+Saya cepat mempelajari hal baru, terbiasa bekerja dengan sigap, dan berinisiatif menyelesaikan pekerjaan yang perlu ditangani.`,
+      `I'm a Multimedia Engineering Technology student focused on UI/UX design and on web and software development.
 
-I started in graphic design. Since late 2021 I've done three internships in design and communication, most recently at PT MSI Computer Indonesia, and I've freelanced since 2023.
+I started my career in graphic design. Since late 2021, I've completed three internships in design and communication, most recently at PT MSI Computer Indonesia. I've also taken on freelance projects since 2023.
 
-From graphic design I slowly moved into UI/UX, then learned to build the web side too. Now I want to focus on UI/UX and on web and software development. I enjoy working on an app from the first sketch until people can actually use it.
+From graphic design, I expanded into UI/UX and then web development. With that background, I can take an application from the design stage through to a finished, usable product.
 
-I'm also quick on my feet. I pick up new things fast, and when something needs doing, I get right to it.`,
+I learn quickly, work efficiently, and take the initiative when something needs to be done.`,
     ),
     kelompokSkill: [
       {
