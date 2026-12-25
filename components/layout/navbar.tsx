@@ -1,14 +1,12 @@
-import Link from "next/link"
 import { Suspense } from "react"
 import { Avatar } from "@/components/ui/avatar"
 import { ScrollLink } from "@/components/ui/scroll-link"
+import { TautanHero } from "@/components/ui/tautan-hero"
 import { dictionaries, type Locale } from "@/content/site"
-import { alamat } from "@/lib/i18n"
 import { getIsi } from "@/lib/isi"
 import { LangSwitch } from "./lang-switch"
 import { NavLinks, NavMenu } from "./nav-links"
 import { ThemeToggle } from "./theme-toggle"
-import { TANPA_ANIMASI } from "@/lib/transisi"
 
 export async function Navbar({ lang }: { lang: Locale }) {
   const t = dictionaries[lang]
@@ -20,10 +18,8 @@ export async function Navbar({ lang }: { lang: Locale }) {
         aria-label={t.utama}
         className="navbar-isi relative isolate mx-auto flex h-20 max-w-6xl items-center px-4 sm:px-6 lg:px-8"
       >
-        <Link
-          prefetch
-          href={alamat(lang)}
-          transitionTypes={TANPA_ANIMASI}
+        <TautanHero
+          lang={lang}
           className="relative z-10 flex items-center gap-2 rounded-full border bg-muted p-px pr-3 transition-colors duration-300 in-data-digulir:border-transparent in-data-digulir:bg-transparent"
         >
           <Avatar src={foto.src} />
@@ -35,7 +31,7 @@ export async function Navbar({ lang }: { lang: Locale }) {
             />
             <path d="m8.5 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-        </Link>
+        </TautanHero>
         <Suspense>
           <NavLinks lang={lang} />
         </Suspense>

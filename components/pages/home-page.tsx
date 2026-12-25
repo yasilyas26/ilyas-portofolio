@@ -67,7 +67,7 @@ const GAYA = {
   miring: "font-serif text-[1.22em] leading-[0] font-medium tracking-tight italic",
 }
 
-/** `bagian`: langsung digulir ke bagian itu, untuk alamat seperti /en/experience. */
+/** `bagian`: langsung digulir ke bagian itu, untuk alamat seperti /en/ui-ux-web/experience. */
 export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halaman }) {
   const t = dictionaries[lang]
   const { beranda, tentang, pengalaman, organisasi, kuliah } = await getIsi()

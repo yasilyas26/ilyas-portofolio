@@ -1,5 +1,5 @@
-/** Beranda memakai bar, bukan kerangka seperti halaman proyek. Gerak barnya di globals.css. */
-export default function Loading() {
+/** Layar pemuatan: inisial dan bar. Gerak barnya di globals.css (.bar-muat). */
+export function BarMuat() {
   return (
     <div aria-hidden className="flex min-h-dvh flex-col items-center justify-center gap-8">
       <p className="text-7xl leading-none font-bold tracking-tighter">

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { isLocale, segmen, type Locale } from "@/content/site"
-import { halamanDari } from "@/lib/i18n"
+import { DEPAN, halamanDari, WEB } from "@/lib/i18n"
 
 const COOKIE = "lang"
 
@@ -30,10 +30,16 @@ export function proxy(request: NextRequest) {
 
   const lang = isLocale(awalan) ? awalan : deteksi(request)
   const bagian = (isLocale(awalan) ? sisa : [awalan, ...sisa]).filter(Boolean)
-  // Segmen bahasa lain diganti dengan milik bahasa ini: /en/tentang menjadi /en/about.
-  const halaman = halamanDari(bagian[0])
-  const cocok = !halaman || segmen[lang][halaman] === bagian[0]
-  if (halaman) bagian[0] = segmen[lang][halaman]
+  // Alamat lama tanpa portofolionya tetap jalan: /en/about menjadi /en/ui-ux-web/about.
+  const lama = halamanDari(bagian[0]) !== null
+  if (lama) bagian.unshift(WEB)
+  // /id dan /en membuka layar pilih portofolio.
+  const kosong = bagian.length === 0
+  if (kosong) bagian.push(DEPAN)
+  // Segmen bahasa lain diganti dengan milik bahasa ini: /en/ui-ux-web/tentang menjadi /en/ui-ux-web/about.
+  const halaman = bagian[0] === WEB ? halamanDari(bagian[1]) : null
+  const cocok = !lama && !kosong && (!halaman || segmen[lang][halaman] === bagian[1])
+  if (halaman) bagian[1] = segmen[lang][halaman]
 
   if (isLocale(awalan) && cocok) {
     // Alamat berawalan bahasa menjadi pilihan manual.

@@ -7,12 +7,12 @@ export const instant = false
 
 export const generateStaticParams = getParamsProyek
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/proyek/[id]">) {
+export async function generateMetadata({ params }: PageProps<"/[lang]/ui-ux-web/projects/[id]">) {
   const { lang, id } = await params
   return getMetadataProyek(lang, id)
 }
 
-export default async function Page({ params }: PageProps<"/[lang]/proyek/[id]">) {
+export default async function Page({ params }: PageProps<"/[lang]/ui-ux-web/projects/[id]">) {
   const { lang, id } = await params
-  return <ProyekPage lang={getLocale(lang, "id")} id={id} />
+  return <ProyekPage lang={getLocale(lang, "en")} id={id} />
 }

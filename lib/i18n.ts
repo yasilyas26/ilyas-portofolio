@@ -3,8 +3,19 @@ import { locales, segmen, type Locale } from "@/content/site"
 /** Halaman yang alamatnya mengikuti bahasa. Di beranda dipakai juga sebagai id bagiannya. */
 export type Halaman = keyof (typeof segmen)[Locale]
 
+// Sama di kedua bahasa. Nama foldernya di app/[lang].
+export const WEB = "ui-ux-web"
+const GRAFIS = "graphic-design"
+export const DEPAN = "onboarding"
+
+/** Layar pilih portofolio. */
+export const alamatDepan = (lang: Locale) => `/${lang}/${DEPAN}`
+
+export const alamatGrafis = (lang: Locale) => `/${lang}/${GRAFIS}`
+
+/** Halaman portofolio UI/UX dan web. Tanpa `halaman` berarti berandanya. */
 export function alamat(lang: Locale, halaman?: Halaman) {
-  return halaman ? `/${lang}/${segmen[lang][halaman]}` : `/${lang}`
+  return `/${lang}/${WEB}${halaman ? `/${segmen[lang][halaman]}` : ""}`
 }
 
 export const alamatProyek = (lang: Locale, id: string) => `${alamat(lang, "proyek")}/${id}`
@@ -17,17 +28,19 @@ export function halamanDari(bagian: string | undefined) {
   return null
 }
 
-/** Beranda, termasuk alamat bagiannya seperti /en/experience. Hanya proyek yang punya halaman sendiri. */
+/** Beranda, termasuk alamat bagiannya seperti /en/ui-ux-web/experience. Hanya proyek yang punya halaman sendiri. */
 export function diBeranda(pathname: string) {
-  const [, , bagian, sisa] = pathname.split("/")
-  if (sisa) return false
+  const [, , portofolio, bagian, sisa] = pathname.split("/")
+  if (portofolio !== WEB || sisa) return false
   const halaman = halamanDari(bagian)
   return !bagian || (halaman !== null && halaman !== "proyek")
 }
 
 /** Alamat halaman yang sama dalam bahasa lain. */
 export function padanan(pathname: string, tujuan: Locale) {
-  const [, , bagian, id] = pathname.split("/")
+  const [, , portofolio, bagian, id] = pathname.split("/")
+  if (!portofolio || portofolio === DEPAN) return alamatDepan(tujuan)
+  if (portofolio === GRAFIS) return alamatGrafis(tujuan)
   const halaman = halamanDari(bagian)
   if (!halaman) return alamat(tujuan)
   return halaman === "proyek" && id ? alamatProyek(tujuan, id) : alamat(tujuan, halaman)

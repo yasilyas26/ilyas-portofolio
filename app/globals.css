@@ -674,6 +674,40 @@
     .garis-latar span:nth-child(3) { --jeda: -8s; }
 }
 
+/* Garis yang tersebar selebar layar, di onboarding. Pola enam garis pertama sama dengan di atas. */
+.garis-penuh span:nth-child(1) { --x: 4%; }
+.garis-penuh span:nth-child(2) { --x: 96%; }
+.garis-penuh span:nth-child(3) { --x: 21%; }
+.garis-penuh span:nth-child(4) { --x: 79%; }
+.garis-penuh span:nth-child(5) { --x: 33%; }
+.garis-penuh span:nth-child(6) { --x: 61%; }
+.garis-penuh span:nth-child(7) { --x: 13%; }
+.garis-penuh span:nth-child(8) { --x: 50%; }
+.garis-penuh span:nth-child(9) { --x: 70%; }
+.garis-penuh span:nth-child(10) { --x: 42%; }
+.garis-penuh span:nth-child(11) { --x: 88%; }
+.garis-latar.garis-penuh span:nth-child(n) {
+    left: var(--x);
+    right: auto;
+}
+.garis-penuh span:nth-child(7),
+.garis-penuh span:nth-child(9) {
+    background: linear-gradient(to bottom, transparent, var(--latar-garis) 25% 60%, transparent 85%) 0 var(--g, 0) / 1px var(--p, 60rem);
+}
+.garis-penuh span:nth-child(7) { --p: 45rem; --g: 18rem; }
+.garis-penuh span:nth-child(9) { --p: 55rem; --g: -14rem; }
+.garis-penuh span:nth-child(10) {
+    background: repeating-linear-gradient(to bottom, var(--latar-garis) 0 0.25rem, transparent 0.25rem 1rem);
+}
+/* Di HP cukup separuhnya, dan yang di tepi tidak menempel ke teks. */
+@media (max-width: 40rem) {
+    .garis-penuh span:nth-child(1) { --x: 1.5%; }
+    .garis-penuh span:nth-child(2) { --x: 98.5%; }
+    .garis-penuh span:nth-child(n + 7) {
+        display: none;
+    }
+}
+
 /* Latar titik-titik di footer, makin jelas ke bawah. */
 .latar-titik {
     position: relative;
@@ -900,5 +934,165 @@
 @media (prefers-reduced-motion: no-preference) {
     .galat-kode span {
         animation: galat-sembul 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) calc(0.1s + var(--i) * 0.09s) backwards;
+    }
+}
+
+
+/* Layar pilih portofolio dan halaman Graphic Designer. */
+.depan {
+    --background: #ffffff;
+    --foreground: #17141f;
+    --muted: #e8e4f5;
+    --muted-foreground: #5d5870;
+    --border: #d6d0ea;
+    --primary: #6d4fd0;
+    --primary-foreground: #ffffff;
+    --latar: #f3f1fa;
+    --latar-garis: rgb(76 52 150 / 0.16);
+    color: var(--foreground);
+    background: var(--latar);
+}
+
+.dark .depan {
+    --background: #1c1926;
+    --foreground: #efedf6;
+    --muted: #252132;
+    --muted-foreground: #a49eb8;
+    --border: #38324a;
+    --primary: #b8a2fb;
+    --primary-foreground: #130a2b;
+    --latar: #100e17;
+    --latar-garis: rgb(190 170 255 / 0.15);
+}
+
+/* Map di layar pilihan (map-portofolio.tsx). Bentuknya dari mask, jadi ikut membesar dengan lebarnya. */
+.map-pilih {
+    position: relative;
+    display: block;
+    /* Di HP lebih sempit dari layar supaya kedua map selang-seling kiri dan kanan. */
+    width: 86%;
+    max-width: 26rem;
+    aspect-ratio: 340 / 254;
+    container-type: inline-size;
+    border-radius: 1rem;
+    filter: drop-shadow(0 1px 1px rgb(50 35 90 / 0.08)) drop-shadow(0 18px 24px rgb(50 35 90 / 0.16));
+}
+
+@media (min-width: 48rem) {
+    .map-pilih {
+        width: 100%;
+    }
+}
+
+.map-belakang,
+.map-depan,
+.map-tab {
+    position: absolute;
+}
+
+.map-belakang {
+    inset: 0 3% 20% 5%;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #2a1f45;
+}
+
+.map-depan {
+    inset: auto 0 0;
+    height: 66.54%;
+    backdrop-filter: blur(12px);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 169' preserveAspectRatio='none'%3E%3Cpath d='M22 28H170c15 0 22-6 30-14s15-14 30-14H316a16 16 0 0 1 16 15L340 150a18 18 0 0 1-18 19H18a18 18 0 0 1-18-19L6 43A16 16 0 0 1 22 28Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+
+.map-tab {
+    top: 40%;
+    right: 8%;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Warna map tidak ikut tema, kecuali map hitam yang lebih terang di tema gelap supaya tepinya kelihatan. */
+.map-terang {
+    color: #17141f;
+}
+
+.map-terang .map-depan {
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.98) 45%);
+}
+
+.map-panah {
+    top: 38.5%;
+    right: 5.5%;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #14111d;
+    color: #ffffff;
+}
+
+.map-gelap {
+    color: #ffffff;
+}
+
+.map-gelap .map-depan {
+    background: linear-gradient(to bottom, rgb(42 33 66 / 0.72), rgb(20 16 32 / 0.96) 50%, #0c0a14);
+}
+
+.dark .map-gelap .map-depan {
+    background: linear-gradient(to bottom, rgb(80 66 122 / 0.78), rgb(45 38 68 / 0.96) 50%, #282239);
+}
+
+.map-gelap .map-tab {
+    color: #c9b8ff;
+}
+
+.map-nonaktif {
+    opacity: 0.7;
+    filter: grayscale(1);
+    cursor: not-allowed;
+}
+
+.map-judul {
+    display: block;
+    font-size: clamp(1.25rem, 6.6cqw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .map-belakang {
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-panah {
+        transition: background-color 0.3s;
+    }
+}
+
+/* Disorot: gambar di belakangnya naik sedikit, mapnya diam. */
+a.map-pilih:is(:hover, :focus-visible) {
+    .map-belakang {
+        transform: translateY(-0.5rem);
+    }
+
+    .map-panah {
+        background: #6d4fd0;
+    }
+}
+
+/* Halaman maintenance (rambu.tsx): segitiga peringatan menyembul dari map. */
+.rambu {
+    top: -92px;
+    left: 50px;
+    width: 228px;
+    rotate: 3deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rambu {
+        animation: galat-sembul 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) 0.1s backwards;
     }
 }

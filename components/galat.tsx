@@ -7,18 +7,12 @@ import { TANPA_ANIMASI } from "@/lib/transisi"
 const MAP =
   "M14 0H62c7 0 12 2 17 8l10 10c4 4 8 6 14 6H248a14 14 0 0 1 14 14V136a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14V14A14 14 0 0 1 14 0Z"
 
-/** Kode galat yang menyembul dari map kaca. Gayanya di globals.css (.galat-map). */
-function MapGalat({ kode }: { kode: string }) {
+/** Map kaca dengan isi yang menyembul dari dalamnya. Gayanya di globals.css (.galat-map). */
+export function MapGalat({ children }: { children: React.ReactNode }) {
   return (
     <div aria-hidden className="galat-map">
       <div className="galat-belakang" />
-      <div className="galat-kode">
-        {[...kode].map((angka, i) => (
-          <span key={i} style={{ "--i": i } as React.CSSProperties}>
-            {angka}
-          </span>
-        ))}
-      </div>
+      {children}
       <div className="galat-depan">
         <div className="galat-kaca" />
         <svg viewBox="0 0 262 150" fill="none" className="absolute inset-0 overflow-visible">
@@ -47,7 +41,15 @@ export function Galat({
 }) {
   return (
     <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-32 pb-28 text-center sm:px-6 lg:px-8">
-      <MapGalat kode={kode} />
+      <MapGalat>
+        <div className="galat-kode">
+          {[...kode].map((angka, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+              {angka}
+            </span>
+          ))}
+        </div>
+      </MapGalat>
       <h1 className="mt-10 text-4xl font-semibold tracking-tighter text-balance sm:text-5xl">
         <span className="sr-only">{kode}. </span>
         {judul}

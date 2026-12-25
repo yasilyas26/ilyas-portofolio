@@ -1,9 +1,6 @@
 import type { Metadata } from "next"
 import { Cormorant_Garamond, Geist_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
-import { Suspense, ViewTransition } from "react"
-import { Footer } from "@/components/layout/footer"
-import { Navbar } from "@/components/layout/navbar"
 import { Providers } from "@/components/layout/providers"
 import { dictionaries, isLocale, locales } from "@/content/site"
 import { satoshi } from "@/lib/font"
@@ -75,13 +72,7 @@ export default async function RootLayout({
           >
             {t.langsungKeKonten}
           </a>
-          <Navbar lang={lang} />
-          <main id="konten" className="flex-1">
-            <Suspense>
-              <ViewTransition>{children}</ViewTransition>
-            </Suspense>
-          </main>
-          <Footer lang={lang} />
+          {children}
         </Providers>
       </body>
     </html>

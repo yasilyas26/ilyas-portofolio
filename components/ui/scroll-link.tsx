@@ -8,7 +8,7 @@ import { gulirKe } from "@/lib/gulir"
 import { alamat, diBeranda, type Halaman } from "@/lib/i18n"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
-/** Tautan ke bagian beranda, misalnya /en/experience. Kalau sudah di beranda, cukup digulir. */
+/** Tautan ke bagian beranda, misalnya /en/ui-ux-web/experience. Kalau sudah di beranda, cukup digulir. */
 export function ScrollLink({
   target,
   lang,

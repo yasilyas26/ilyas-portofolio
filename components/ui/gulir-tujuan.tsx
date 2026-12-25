@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { gulirAwal } from "@/lib/gulir"
 
 /**
- * Dipasang di beranda. Menggulir ke `bagian` untuk alamat seperti /en/experience. Next menggulir ke #bagian saat halaman dibuka, tetapi kalau yang tampil
+ * Dipasang di beranda. Menggulir ke `bagian` untuk alamat seperti /en/ui-ux-web/experience. Next menggulir ke #bagian saat halaman dibuka, tetapi kalau yang tampil
  * masih bar pemuatan, bagiannya belum ada. Di sini digulir lagi setelah isinya siap.
  */
 export function GulirTujuan({ bagian }: { bagian?: string }) {

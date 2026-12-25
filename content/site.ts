@@ -5,13 +5,22 @@ export type Locale = (typeof locales)[number]
 export const isLocale = (value: unknown): value is Locale =>
   locales.includes(value as Locale)
 
-/** Segmen alamat per bahasa, misalnya /id/proyek dan /en/projects. */
+/** Segmen alamat per bahasa, misalnya /id/ui-ux-web/proyek dan /en/ui-ux-web/projects. */
 export const segmen = {
   id: { pengalaman: "pengalaman", proyek: "proyek", tentang: "tentang", kontak: "kontak" },
   en: { pengalaman: "experience", proyek: "projects", tentang: "about", kontak: "contact" },
 } as const
 
 const id = {
+  /** Tiga potong dengan gaya berbeda, seperti judul di beranda. */
+  pilihPortofolio: { awal: "Mau lihat", miring: "portofolio", aksen: "yang mana?" },
+  aplikasiWebsite: "Aplikasi dan website",
+  segeraHadir: "Segera hadir",
+  masihDisiapkan: "Under construction",
+  pesanGrafis: "Portofolio desain grafis saya masih disiapkan. Sementara itu, silakan lihat karya UI/UX dan web saya.",
+  kembaliMemilih: "Kembali memilih",
+  lihatUiux: "Lihat UI/UX & Web Dev",
+  gantiPortofolio: "Pilih portofolio lain",
   fotoAlt: "Foto",
   pameran: "Tampilan proyek",
   hubungiSaya: "Hubungi saya",
@@ -61,6 +70,14 @@ const id = {
 export type Dictionary = typeof id
 
 const en: Dictionary = {
+  pilihPortofolio: { awal: "Which", miring: "portfolio", aksen: "do you want to see?" },
+  aplikasiWebsite: "Apps and websites",
+  segeraHadir: "Coming soon",
+  masihDisiapkan: "Under construction",
+  pesanGrafis: "My graphic design portfolio is still being prepared. In the meantime, have a look at my UI/UX and web work.",
+  kembaliMemilih: "Back to choices",
+  lihatUiux: "See UI/UX & Web Dev",
+  gantiPortofolio: "Choose another portfolio",
   fotoAlt: "Photo of",
   pameran: "Project showcase",
   hubungiSaya: "Get in touch",

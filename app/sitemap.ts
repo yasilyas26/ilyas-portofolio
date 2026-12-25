@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next"
 import { locales, type Locale } from "@/content/site"
-import { alamat, alamatProyek } from "@/lib/i18n"
+import { alamat, alamatDepan, alamatProyek } from "@/lib/i18n"
 import { getProyek } from "@/lib/proyek"
 import { SITUS } from "@/lib/situs"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const proyek = await getProyek()
   const halaman: ((lang: Locale) => string)[] = [
+    (l) => alamatDepan(l),
     (l) => alamat(l),
     (l) => alamat(l, "proyek"),
     ...proyek.map((p) => (l: Locale) => alamatProyek(l, p.id)),

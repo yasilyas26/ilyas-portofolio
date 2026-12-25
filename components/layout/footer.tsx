@@ -4,8 +4,9 @@ import { Suspense } from "react"
 import { Merek } from "@/components/merek"
 import { ScrollLink } from "@/components/ui/scroll-link"
 import { TautanEmail } from "@/components/ui/tautan-email"
+import { TautanHero } from "@/components/ui/tautan-hero"
 import { dictionaries, type Locale } from "@/content/site"
-import { alamat, alamatProyek } from "@/lib/i18n"
+import { alamat, alamatDepan, alamatProyek } from "@/lib/i18n"
 import { daftarSosmed, getIsi } from "@/lib/isi"
 import { getProyek } from "@/lib/proyek"
 import { TANPA_ANIMASI } from "@/lib/transisi"
@@ -41,9 +42,8 @@ export async function Footer({ lang }: { lang: Locale }) {
       <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-6">
           {/* Sama dengan ikon tab, lihat app/icon.svg. */}
-          <Link
-            href={alamat(lang)}
-            transitionTypes={TANPA_ANIMASI}
+          <TautanHero
+            lang={lang}
             aria-label={t.beranda}
             className="flex items-center gap-3"
           >
@@ -51,7 +51,7 @@ export async function Footer({ lang }: { lang: Locale }) {
               I<span className="text-primary">.</span>
             </span>
             <span className="font-semibold tracking-tight max-sm:hidden">{beranda.nama}</span>
-          </Link>
+          </TautanHero>
           <Suspense>
             <ScrollLink
               target="kontak"
@@ -69,9 +69,9 @@ export async function Footer({ lang }: { lang: Locale }) {
         >
           <Kolom judul={t.jelajahi}>
             <li>
-              <Link href={alamat(lang)} transitionTypes={TANPA_ANIMASI} className={gaya}>
+              <TautanHero lang={lang} className={gaya}>
                 {t.beranda}
-              </Link>
+              </TautanHero>
             </li>
             {(["pengalaman", "tentang", "proyek"] as const).map((b) => (
               <li key={b}>
@@ -88,6 +88,11 @@ export async function Footer({ lang }: { lang: Locale }) {
                 )}
               </li>
             ))}
+            <li>
+              <Link href={alamatDepan(lang)} className={gaya}>
+                {t.gantiPortofolio}
+              </Link>
+            </li>
           </Kolom>
           <Kolom judul={t.proyek}>
             {proyek.map((p) => (

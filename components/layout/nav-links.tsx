@@ -45,7 +45,7 @@ function useBagianAktif() {
   }, [beranda])
 
   if (beranda) return bagian
-  return halamanDari(pathname.split("/")[2])
+  return halamanDari(pathname.split("/")[3])
 }
 
 /** Tautan sejajar di layar lebar. */
