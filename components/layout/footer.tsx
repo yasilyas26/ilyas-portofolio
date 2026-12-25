@@ -1,6 +1,6 @@
-import { Mail } from "lucide-react"
 import Link from "next/link"
 import { Suspense } from "react"
+import { LogoGmail } from "@/components/logo-gmail"
 import { Merek } from "@/components/merek"
 import { ScrollLink } from "@/components/ui/scroll-link"
 import { TautanEmail } from "@/components/ui/tautan-email"
@@ -144,9 +144,9 @@ export async function Footer({ lang }: { lang: Locale }) {
               <TautanEmail
                 email={isiKontak.email}
                 aria-label="Email"
-                className="block transition-colors hover:text-foreground"
+                className="block transition-opacity hover:opacity-80"
               >
-                <Mail aria-hidden className="size-5" />
+                <LogoGmail className="size-5" />
               </TautanEmail>
             </li>
             {sosmed.map((k) => (

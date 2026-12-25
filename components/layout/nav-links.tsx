@@ -1,6 +1,6 @@
 "use client"
 
-import { Menu } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react"
@@ -9,7 +9,6 @@ import { ScrollLink } from "@/components/ui/scroll-link"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamat, diBeranda, halamanDari, type Halaman } from "@/lib/i18n"
 import { TANPA_ANIMASI } from "@/lib/transisi"
-import { useTutupLuar } from "@/lib/tutup-luar"
 import { cn } from "@/lib/utils"
 
 const MENU: Halaman[] = ["pengalaman", "proyek", "tentang"]
@@ -88,48 +87,99 @@ export function NavLinks({ lang }: { lang: Locale }) {
   )
 }
 
-/** Menu lipat di HP: tautan yang sama, tombol tema, dan tombol kontak. */
+/** Laci menu di HP, masuk dari kanan: tautan yang sama, tombol tema, dan tombol kontak. */
 export function NavMenu({ lang }: { lang: Locale }) {
   const t = dictionaries[lang]
-  const menu = useRef<HTMLDetailsElement>(null)
-  useTutupLuar(menu)
+  const aktif = useBagianAktif()
+  const laci = useRef<HTMLDialogElement>(null)
+  const sentuh = useRef({ x: 0, y: 0 })
+  const tutup = () => laci.current?.close()
+
+  useEffect(() => {
+    const el = laci.current
+    // Di layar lebar tombolnya hilang, jadi laci yang masih terbuka ikut ditutup.
+    const lebar = window.matchMedia("(min-width: 48rem)")
+    const cek = () => lebar.matches && el?.close()
+    lebar.addEventListener("change", cek)
+    return () => {
+      lebar.removeEventListener("change", cek)
+      el?.close()
+    }
+  }, [])
 
   return (
-    <details ref={menu} className="relative md:hidden">
-      <summary
+    <div className="md:hidden">
+      <button
+        type="button"
         aria-label={t.menu}
-        className="grid size-9 cursor-pointer list-none place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden"
+        aria-haspopup="dialog"
+        onClick={() => laci.current?.showModal()}
+        className="ml-1 grid size-9 cursor-pointer place-items-center rounded-full border bg-muted text-foreground transition-colors duration-300 hover:text-primary in-data-digulir:border-transparent in-data-digulir:bg-transparent"
       >
-        <Menu aria-hidden className="size-5" />
-      </summary>
-      <ul className="absolute top-full right-0 mt-3 w-52 rounded-xl border bg-background p-1 shadow-lg">
-        {MENU.map((id) => (
-          <li key={id}>
-            <TautanMenu
-              target={id}
-              lang={lang}
-              onClick={() => menu.current?.removeAttribute("open")}
-              className="block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted"
+        <Menu aria-hidden className="size-[1.125rem]" />
+      </button>
+      <dialog
+        ref={laci}
+        aria-label={t.menu}
+        // Isi laci menutupi seluruh dialog, jadi klik yang kena dialognya langsung berarti di luar laci.
+        onClick={(e) => e.target === e.currentTarget && tutup()}
+        onTouchStart={(e) => {
+          sentuh.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        }}
+        onTouchEnd={(e) => {
+          const x = e.changedTouches[0].clientX - sentuh.current.x
+          const y = e.changedTouches[0].clientY - sentuh.current.y
+          if (x > 60 && x > Math.abs(y) * 1.5) tutup()
+        }}
+        className="laci fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-64 max-w-[80vw] border-l bg-background text-foreground"
+      >
+        {/* Tinggi baris atas dan jarak tepinya sama dengan navbar, jadi tombol X pas di atas tombol menu. */}
+        <div className="flex min-h-full flex-col px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="flex h-20 shrink-0 items-center justify-between pl-3">
+            <span className="text-sm text-muted-foreground">{t.menu}</span>
+            <button
+              type="button"
+              aria-label={t.tutupMenu}
+              onClick={tutup}
+              className="grid size-9 cursor-pointer place-items-center rounded-full border bg-muted text-foreground transition-colors duration-300 hover:text-primary in-data-digulir:border-transparent in-data-digulir:bg-transparent"
             >
-              {t[id]}
-            </TautanMenu>
-          </li>
-        ))}
-        <li className="mt-1 flex items-center justify-between border-t pt-1 pl-3 text-sm">
-          {t.tema}
-          <ThemeToggle label={t.gantiTema} />
-        </li>
-        <li className="p-1 pt-2">
-          <ScrollLink
-            target="kontak"
-            lang={lang}
-            onClick={() => menu.current?.removeAttribute("open")}
-            className="block rounded-full bg-foreground px-4 py-2.5 text-center text-sm font-bold text-background"
-          >
-            {t.hubungiSaya}
-          </ScrollLink>
-        </li>
-      </ul>
-    </details>
+              <X aria-hidden className="size-[1.125rem]" />
+            </button>
+          </div>
+          <ul>
+            {MENU.map((id) => (
+              <li key={id}>
+                <TautanMenu
+                  target={id}
+                  lang={lang}
+                  onClick={tutup}
+                  aria-current={aktif === id ? "location" : undefined}
+                  className={cn(
+                    "block rounded-lg px-3 py-2.5 text-lg font-medium tracking-tight transition-colors hover:bg-muted",
+                    aktif === id && "text-primary",
+                  )}
+                >
+                  {t[id]}
+                </TautanMenu>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-8">
+            <div className="flex items-center justify-between border-t py-3 pl-3 text-sm">
+              {t.tema}
+              <ThemeToggle label={t.gantiTema} />
+            </div>
+            <ScrollLink
+              target="kontak"
+              lang={lang}
+              onClick={tutup}
+              className="block rounded-full bg-foreground px-4 py-2.5 text-center text-sm font-bold text-background"
+            >
+              {t.hubungiSaya}
+            </ScrollLink>
+          </div>
+        </div>
+      </dialog>
+    </div>
   )
 }

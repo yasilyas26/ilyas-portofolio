@@ -1,4 +1,5 @@
 import { ArrowUpRight, Download } from "lucide-react"
+import { LogoGmail } from "@/components/logo-gmail"
 import { Merek } from "@/components/merek"
 import { Reveal } from "@/components/ui/reveal"
 import { TautanEmail } from "@/components/ui/tautan-email"
@@ -25,8 +26,12 @@ export async function BagianKontak({ lang }: { lang: Locale }) {
         <div className="flex flex-col gap-3 self-start md:items-end md:self-auto">
           <TautanEmail
             email={kontak.email}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold break-all text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-3 rounded-full bg-primary py-2 pr-6 pl-2 text-sm font-bold break-all text-primary-foreground transition-opacity hover:opacity-90"
           >
+            {/* Alas putih supaya warna logonya tetap jelas di atas ungu. */}
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white">
+              <LogoGmail className="w-4.5" />
+            </span>
             {kontak.email}
             <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </TautanEmail>
