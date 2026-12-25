@@ -4,6 +4,7 @@ import { startTransition, useState, ViewTransition } from "react"
 import { ProyekCard } from "@/components/proyek-card"
 import { KATEGORI, type Kategori, type Proyek } from "@/content/proyek"
 import { dictionaries, type Locale } from "@/content/site"
+import type { BagianLogo } from "@/lib/logo"
 import { cn } from "@/lib/utils"
 
 /** Daftar proyek dengan tombol kategori. Tombolnya muncul kalau ada minimal dua kategori. */
@@ -13,7 +14,7 @@ export function ProyekDaftar({
   lang,
 }: {
   daftar: Proyek[]
-  logo: Record<string, string>
+  logo: Record<string, BagianLogo[]>
   lang: Locale
 }) {
   const t = dictionaries[lang]

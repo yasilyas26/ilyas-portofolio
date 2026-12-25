@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { Merek } from "@/components/merek"
 import { ScrollLink } from "@/components/ui/scroll-link"
+import { TautanEmail } from "@/components/ui/tautan-email"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamat, alamatProyek } from "@/lib/i18n"
 import { daftarSosmed, getIsi } from "@/lib/isi"
@@ -26,16 +27,13 @@ function Kolom({ judul, children }: { judul: string; children: React.ReactNode }
   )
 }
 
-const luar = (href: string) =>
-  href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" }
+const LUAR = { target: "_blank", rel: "noopener noreferrer" }
 
 export async function Footer({ lang }: { lang: Locale }) {
   const t = dictionaries[lang]
   const proyek = (await getProyek()).slice(0, MAKS_PROYEK)
   const { beranda, kontak: isiKontak } = await getIsi()
   const sosmed = daftarSosmed(isiKontak)
-  const email = { label: "Email", href: `mailto:${isiKontak.email}` }
-  const kontak = [email, ...sosmed]
   const gaya = "transition-colors hover:text-primary"
 
   return (
@@ -109,7 +107,7 @@ export async function Footer({ lang }: { lang: Locale }) {
             <Kolom judul={t.sosial}>
               {sosmed.map((k) => (
                 <li key={k.label}>
-                  <a href={k.href} {...luar(k.href)} className={gaya}>
+                  <a href={k.href} {...LUAR} className={gaya}>
                     {k.label}
                   </a>
                 </li>
@@ -118,9 +116,9 @@ export async function Footer({ lang }: { lang: Locale }) {
           )}
           <Kolom judul={t.kontak}>
             <li>
-              <a href={email.href} className={gaya}>
-                {email.label}
-              </a>
+              <TautanEmail email={isiKontak.email} className={gaya}>
+                Email
+              </TautanEmail>
             </li>
             {isiKontak.cv && (
               <li>
@@ -137,19 +135,24 @@ export async function Footer({ lang }: { lang: Locale }) {
             © {await tahun()} {beranda.nama}. {t.hakCipta}
           </p>
           <ul className="flex items-center gap-5">
-            {kontak.map((k) => (
+            <li>
+              <TautanEmail
+                email={isiKontak.email}
+                aria-label="Email"
+                className="block transition-colors hover:text-foreground"
+              >
+                <Mail aria-hidden className="size-5" />
+              </TautanEmail>
+            </li>
+            {sosmed.map((k) => (
               <li key={k.label}>
                 <a
                   href={k.href}
-                  {...luar(k.href)}
+                  {...LUAR}
                   aria-label={k.label}
                   className="block transition-colors hover:text-foreground"
                 >
-                  {k.label === "Email" ? (
-                    <Mail aria-hidden className="size-5" />
-                  ) : (
-                    <Merek name={k.label} className="size-5" />
-                  )}
+                  <Merek name={k.label} className="size-5" />
                 </a>
               </li>
             ))}

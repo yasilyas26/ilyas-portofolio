@@ -91,6 +91,7 @@ export const isiBawaan: IsiSitus = {
     perusahaan: [
       { nama: "MSI", logo: "/perusahaan/msi.webp" },
       { nama: "Dewarangga", logo: "/perusahaan/dewarangga.webp" },
+      { nama: "Senimedia", logo: "/perusahaan/senimedia.webp" },
     ],
     judulProyek: dua("Yang sudah saya rancang dan bangun", "Things I've designed and built"),
   },
@@ -100,16 +101,16 @@ export const isiBawaan: IsiSitus = {
 
 Awalnya saya di desain grafis. Sejak akhir 2021 saya sudah tiga kali magang di bidang desain dan komunikasi, terakhir di PT MSI Computer Indonesia, dan sejak 2023 juga menerima pekerjaan lepas.
 
-Sekarang saya fokus ke UI/UX. Saya menyusun alur penggunanya dulu, lalu membuat prototipe yang bisa dicoba di Figma. Contohnya Polang, aplikasi barang hilang untuk mahasiswa Polimedia, dan Healitfy, konsep aplikasi konsultasi dokter.
+Dari desain grafis, saya pelan-pelan masuk ke UI/UX, lalu belajar membangun webnya juga. Sekarang saya mau fokus di UI/UX dan pengembangan web serta software. Saya senang mengerjakan aplikasi dari rancangan awal sampai benar-benar bisa dipakai.
 
-Saya juga menulis kodenya. OmniSUS saya rancang dan bangun sendiri. Di MieGacoy, saya membangun web tempat pengunjung memesan dan membayar lewat QR di meja.`,
+Saya juga orangnya cekatan. Kalau ada hal baru, saya cepat belajar. Kalau ada yang perlu dikerjakan, langsung saya kerjakan.`,
       `I'm a Multimedia Engineering Technology student who designs apps and builds them for the web.
 
 I started in graphic design. Since late 2021 I've done three internships in design and communication, most recently at PT MSI Computer Indonesia, and I've freelanced since 2023.
 
-These days I focus on UI/UX. I map out the user flow first, then make a prototype in Figma that people can click through. Two examples are Polang, a lost and found app for Polimedia students, and Healitfy, a concept app for doctor consultations.
+From graphic design I slowly moved into UI/UX, then learned to build the web side too. Now I want to focus on UI/UX and on web and software development. I enjoy working on an app from the first sketch until people can actually use it.
 
-I also write the code. I designed and built OmniSUS on my own. For MieGacoy, I built the web app where guests order and pay from a QR code on their table.`,
+I'm also quick on my feet. I pick up new things fast, and when something needs doing, I get right to it.`,
     ),
     kelompokSkill: [
       {
@@ -202,7 +203,11 @@ I also write the code. I designed and built OmniSUS on my own. For MieGacoy, I b
           dua("Jan 2024 - Jan 2025"),
         ],
       ]),
-      kegiatan("Multimedia Art Exhibition", dua("Jakarta"), [[dua("UI/UX Designer"), dua("Nov 2025")]]),
+      kegiatan(
+        "Multimedia Art Exhibition 11 (Senimedia)",
+        dua("Jakarta"),
+        [[dua("UI/UX Designer"), dua("Nov 2025")]],
+      ),
       kegiatan("iMedia Event", dua("Jakarta"), [
         [
           dua("Ketua Divisi Publikasi dan Dokumentasi", "Head of Publication and Documentation Division"),

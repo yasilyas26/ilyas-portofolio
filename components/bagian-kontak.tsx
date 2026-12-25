@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download } from "lucide-react"
 import { Merek } from "@/components/merek"
 import { Reveal } from "@/components/ui/reveal"
+import { TautanEmail } from "@/components/ui/tautan-email"
 import { dictionaries, type Locale } from "@/content/site"
 import { daftarSosmed, getIsi } from "@/lib/isi"
 
@@ -22,13 +23,13 @@ export async function BagianKontak({ lang }: { lang: Locale }) {
           <p className="mt-3 text-lg text-muted-foreground">{kontak.pesan[lang]}</p>
         </div>
         <div className="flex flex-col gap-3 self-start md:items-end md:self-auto">
-          <a
-            href={`mailto:${kontak.email}`}
+          <TautanEmail
+            email={kontak.email}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold break-all text-primary-foreground transition-opacity hover:opacity-90"
           >
             {kontak.email}
             <ArrowUpRight aria-hidden className="size-4 shrink-0" />
-          </a>
+          </TautanEmail>
           <ul className="flex flex-wrap items-center gap-2">
             {kontak.cv && (
               <li>

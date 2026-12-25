@@ -1,3 +1,6 @@
+import { IkonLogo } from "@/components/ikon-logo"
+import type { BagianLogo } from "@/lib/logo"
+
 /** Daftar teknologi dengan logonya. Yang logonya tidak ada tampil sebagai teks saja. */
 export function Teknologi({
   daftar,
@@ -5,7 +8,7 @@ export function Teknologi({
   className = "",
 }: {
   daftar: string[]
-  logo: Record<string, string>
+  logo: Record<string, BagianLogo[]>
   className?: string
 }) {
   return (
@@ -13,9 +16,7 @@ export function Teknologi({
       {daftar.map((nama) => (
         <li key={nama} className="flex items-center gap-2">
           {logo[nama] && (
-            <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4 shrink-0 text-foreground">
-              <path d={logo[nama]} />
-            </svg>
+            <IkonLogo bagian={logo[nama]} className="size-4 shrink-0 text-foreground" />
           )}
           {nama}
         </li>

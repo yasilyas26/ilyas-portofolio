@@ -1,12 +1,14 @@
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { ViewTransition } from "react"
+import { IkonLogo } from "@/components/ikon-logo"
 import { LogoProyek } from "@/components/logo-proyek"
 import { Gambar } from "@/components/ui/gambar"
 import { MagicCard } from "@/components/ui/magic-card"
 import type { Proyek } from "@/content/proyek"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamatProyek } from "@/lib/i18n"
+import type { BagianLogo } from "@/lib/logo"
 
 /** Kartu lebar: gambar di kiri, info di kanan. Kartu sempit: gambar di atas, peran dan konteks di bawah nama. */
 export function ProyekCard({
@@ -15,8 +17,8 @@ export function ProyekCard({
   lang,
 }: {
   proyek: Proyek
-  /** Path SVG per nama teknologi. Yang tidak ada tampil sebagai teks saja. */
-  logo: Record<string, string>
+  /** Logo berwarna per nama teknologi. Yang tidak ada tampil sebagai teks saja. */
+  logo: Record<string, BagianLogo[]>
   lang: Locale
 }) {
   const t = dictionaries[lang]
@@ -61,12 +63,10 @@ export function ProyekCard({
                   {proyek.teknologi.map((nama) => (
                     <li
                       key={nama}
-                      className="flex items-center gap-1.5 rounded-md border bg-muted px-2.5 py-1 text-xs"
+                      className="flex items-center gap-1.5 rounded-full bg-foreground/10 px-3 py-1 text-xs font-medium"
                     >
                       {logo[nama] && (
-                        <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-3.5 shrink-0">
-                          <path d={logo[nama]} />
-                        </svg>
+                        <IkonLogo bagian={logo[nama]} className="size-3.5 shrink-0" />
                       )}
                       {nama}
                     </li>

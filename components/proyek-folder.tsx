@@ -1,11 +1,13 @@
 import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { ViewTransition } from "react"
+import { IkonLogo } from "@/components/ikon-logo"
 import { LogoProyek } from "@/components/logo-proyek"
 import { Gambar } from "@/components/ui/gambar"
 import type { Proyek } from "@/content/proyek"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamatProyek } from "@/lib/i18n"
+import type { BagianLogo } from "@/lib/logo"
 import { cn } from "@/lib/utils"
 
 // Teknologi yang logonya ditampilkan. Sisanya jadi angka, misalnya +2.
@@ -15,7 +17,7 @@ function Kategori({ label, daftar, className }: { label: string; daftar: string[
   return (
     <ul aria-label={label} className={cn("flex flex-wrap gap-2", className)}>
       {daftar.map((k) => (
-        <li key={k} className="rounded-full border px-3 py-1 text-xs font-medium">
+        <li key={k} className="rounded-full bg-foreground/10 px-3 py-1 text-xs font-medium">
           {k}
         </li>
       ))}
@@ -34,8 +36,8 @@ export function ProyekFolder({
   lang,
 }: {
   proyek: Proyek
-  /** Path SVG per nama teknologi. */
-  logo: Record<string, string>
+  /** Logo berwarna per nama teknologi. */
+  logo: Record<string, BagianLogo[]>
   lang: Locale
 }) {
   const t = dictionaries[lang]
@@ -99,9 +101,7 @@ export function ProyekFolder({
                     title={nama}
                     className="-ml-2 grid size-9 place-items-center rounded-full border-2 border-(--map) bg-foreground text-background first:ml-0"
                   >
-                    <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                      <path d={logo[nama]} />
-                    </svg>
+                    <IkonLogo bagian={logo[nama]} className="size-4" />
                     <span className="sr-only">{nama}</span>
                   </li>
                 ))}

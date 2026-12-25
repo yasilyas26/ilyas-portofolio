@@ -1,6 +1,6 @@
 import { ProyekDaftar } from "@/components/proyek-daftar"
 import { dictionaries, type Locale } from "@/content/site"
-import { logoTeknologi } from "@/lib/logo"
+import { logoBerwarna } from "@/lib/logo"
 import { getProyek } from "@/lib/proyek"
 
 export async function DaftarProyekPage({ lang }: { lang: Locale }) {
@@ -13,7 +13,7 @@ export async function DaftarProyekPage({ lang }: { lang: Locale }) {
       </h1>
       <ProyekDaftar
         daftar={daftar}
-        logo={logoTeknologi(daftar.flatMap((p) => p.teknologi))}
+        logo={logoBerwarna(daftar.flatMap((p) => p.teknologi))}
         lang={lang}
       />
     </div>

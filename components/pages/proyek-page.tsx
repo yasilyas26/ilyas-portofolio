@@ -12,7 +12,7 @@ import { SplitText } from "@/components/ui/split-text"
 import { dictionaries, type Locale } from "@/content/site"
 import { TautanSemua } from "@/components/ui/tautan-semua"
 import { alamat } from "@/lib/i18n"
-import { logoTeknologi } from "@/lib/logo"
+import { logoBerwarna } from "@/lib/logo"
 import { getSatuProyek } from "@/lib/proyek"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
@@ -116,7 +116,7 @@ export async function ProyekPage({ lang, id }: { lang: Locale; id: string }) {
                 <div>
                   <dt className="text-muted-foreground">{t.teknologi}</dt>
                   <dd className="mt-2">
-                    <Teknologi daftar={proyek.teknologi} logo={logoTeknologi(proyek.teknologi)} />
+                    <Teknologi daftar={proyek.teknologi} logo={logoBerwarna(proyek.teknologi)} />
                   </dd>
                 </div>
               )}

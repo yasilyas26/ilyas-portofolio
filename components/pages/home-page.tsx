@@ -17,12 +17,15 @@ import type { IsiSitus } from "@/content/isi"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamat, type Halaman } from "@/lib/i18n"
 import { getIsi } from "@/lib/isi"
-import { logoBerwarna, logoTeknologi } from "@/lib/logo"
+import { logoBerwarna } from "@/lib/logo"
 import { getProyek } from "@/lib/proyek"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
 // Sisanya ada di halaman semua proyek.
 const MAKS_PROYEK = 4
+
+// Proyek yang logonya tidak ikut di deretan logo.
+const TANPA_DERETAN = ["nusalore"]
 
 // Jadwal animasi judul (detik).
 const MULAI_KETIK = 1.3
@@ -71,11 +74,11 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
   const judul = jadwalkan(potong(beranda.judul, lang))
   const semuaProyek = await getProyek()
   const daftarProyek = semuaProyek.slice(0, MAKS_PROYEK)
-  const logoProyek = logoTeknologi(daftarProyek.flatMap((p) => p.teknologi))
+  const logoProyek = logoBerwarna(daftarProyek.flatMap((p) => p.teknologi))
   const logoPerusahaan = logoBerwarna(beranda.perusahaan.map((p) => p.nama))
   const jejak = [
     ...beranda.perusahaan,
-    ...semuaProyek.filter((p) => p.logo).map(({ nama, logo }) => ({ nama, logo })),
+    ...semuaProyek.filter((p) => p.logo && !TANPA_DERETAN.includes(p.id)).map(({ nama, logo }) => ({ nama, logo })),
   ]
 
   return (
@@ -144,16 +147,15 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
 
         {jejak.length > 0 && <section className="px-4 pb-10 text-center">
           <h2 className="text-sm text-muted-foreground">{beranda.judulLogo[lang]}</h2>
-          <ul className="mx-auto mt-4 flex max-w-md flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:gap-x-10">
+          <ul className="mx-auto mt-4 flex max-w-[45rem] flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:gap-x-14">
             {jejak.map(({ nama, logo }, n) => (
               <li
                 key={n}
                 className="flex items-center gap-2 text-base font-semibold tracking-tight text-muted-foreground sm:text-lg"
               >
                 {logo ? (
-                  <span className="relative size-7 shrink-0">
-                    <Image src={logo} alt="" fill sizes="64px" className="object-contain" />
-                  </span>
+                  // Logo yang lebar, seperti Senimedia, boleh melebar supaya tidak mengecil.
+                  <Image src={logo} alt="" width={128} height={64} className="h-7 w-auto max-w-16 min-w-7 shrink-0 object-contain" />
                 ) : logoPerusahaan[nama] && (
                   <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0">
                     {logoPerusahaan[nama].map(({ d, warna }) => <path key={warna} d={d} fill={warna} />)}

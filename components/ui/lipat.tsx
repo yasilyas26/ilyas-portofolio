@@ -27,7 +27,7 @@ export function Lipat({
           aria-expanded={terbuka}
           aria-controls={id}
           onClick={() => setTerbuka(!terbuka)}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-bold transition-colors hover:bg-muted"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground/10 px-4 py-2 text-sm font-bold transition-colors backdrop-blur-md hover:bg-foreground/20"
         >
           {terbuka ? tutup : buka}
           <ChevronDown

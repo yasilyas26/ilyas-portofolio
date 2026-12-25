@@ -19,7 +19,7 @@ const semua = new Map([
 ])
 
 /** Path SVG (24x24) untuk tiap teknologi yang logonya ada di Simple Icons. */
-export function logoTeknologi(daftar: string[]) {
+function logoTeknologi(daftar: string[]) {
   const hasil: Record<string, string> = {}
   for (const nama of daftar) {
     const k = kunci(nama)
