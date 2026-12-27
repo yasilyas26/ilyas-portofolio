@@ -84,6 +84,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
             fill="var(--primary)"
           />
           <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-end px-4 pt-32 pb-12 sm:px-6 lg:px-8">
+            {/* HP: kaki foto berhenti di atas baris kedua judul dan pojok kirinya memudar, supaya tidak menabrak tulisan. */}
             <Image
               src={beranda.foto.src}
               alt={`${t.fotoAlt} ${beranda.nama}`}
@@ -91,7 +92,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
               height={beranda.foto.height}
               preload
               sizes="(min-width: 1024px) 640px, 90vw"
-              className="pointer-events-none absolute top-16 right-0 -z-10 h-[44%] w-auto max-w-none select-none [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] sm:top-auto sm:bottom-0 sm:h-[78%] sm:-translate-y-[2%] sm:[mask-composite:intersect] sm:[mask-image:linear-gradient(to_top,transparent_0,rgb(0_0_0/0.6)_18%,black_42%),linear-gradient(to_top_right,transparent_5%,rgb(0_0_0/0.3)_30%,black_52%)] lg:right-4 lg:h-[86%] lg:-translate-y-[4%]"
+              className="pointer-events-none absolute right-0 bottom-[calc(17.5vw+8.5rem)] -z-10 h-[min(44%,62vw,calc(100%-17.5vw-12.5rem))] w-auto max-w-none select-none [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%),linear-gradient(to_top_right,transparent_14%,black_34%)] sm:bottom-0 sm:h-[78%] sm:-translate-y-[2%] sm:[mask-image:linear-gradient(to_top,transparent_0,rgb(0_0_0/0.6)_18%,black_42%),linear-gradient(to_top_right,transparent_5%,rgb(0_0_0/0.3)_30%,black_52%)] lg:right-4 lg:h-[86%] lg:-translate-y-[4%]"
             />
             <SplitText
               text={beranda.nama}

@@ -36,7 +36,7 @@ export function KabarBaru({ pesan, tombol, tutup }: { pesan: string; tombol: str
   }, [])
 
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-3 bottom-4 z-50 flex justify-center">
+    <div role="status" className="pointer-events-none fixed inset-x-3 top-20 z-40 flex justify-center">
       {baru && (
         <div className="blur-fade pointer-events-auto flex max-w-full items-center gap-2 rounded-3xl border bg-background p-2 pl-5 text-sm font-medium shadow-xl shadow-black/25 dark:bg-muted">
           <span className="min-w-0">{pesan}</span>
