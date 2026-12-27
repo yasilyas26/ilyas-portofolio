@@ -77,7 +77,8 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
     <div className="relative isolate">
       <GarisLatar />
       <GulirTujuan bagian={bagian} />
-      <div className="flex min-h-svh flex-col">
+      {/* Dibatasi 64rem: di layar sangat tinggi atau zoom out, foto yang mengikuti tinggi ini tidak ikut membesar. */}
+      <div className="flex min-h-[min(100svh,64rem)] flex-col">
         <section className="relative flex flex-1 overflow-hidden">
           <Spotlight
             className="top-0 left-0 md:left-40"
