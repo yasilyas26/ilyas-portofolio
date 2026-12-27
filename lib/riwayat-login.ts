@@ -1,7 +1,7 @@
 import "server-only"
 import { after, userAgent } from "next/server"
 import type { Catatan } from "@/lib/changelog"
-import { kirimKabarLogin } from "@/lib/email"
+import { kirimKabarLogin } from "@/lib/kabar-login"
 import { baca, tulis } from "@/lib/simpanan"
 
 const FILE = "login.json"
@@ -34,7 +34,7 @@ export async function bacaLogin(): Promise<Login[]> {
   return isi ? JSON.parse(isi.toString("utf8")) : []
 }
 
-/** Catat login ke /26 dan kabari lewat email. Kegagalan di sini tidak menggagalkan loginnya. */
+/** Catat login ke /26 dan kabari lewat email serta Telegram. Kegagalan di sini tidak menggagalkan loginnya. */
 export async function catatLogin(h: Headers, ip: string, berhasil: boolean) {
   const baru: Login = {
     asal: "login",
@@ -52,7 +52,7 @@ export async function catatLogin(h: Headers, ip: string, berhasil: boolean) {
   } catch (e) {
     console.error("Login gagal dicatat:", e)
   }
-  // Pemblokiran dikabari paling sering sejam sekali, supaya jatah email tidak dihabiskan orang iseng.
+  // Pemblokiran dikabari paling sering sejam sekali, supaya orang iseng tidak bisa membanjiri email dan Telegram.
   const baruDikabari = !berhasil && lama.some((l) => !l.berhasil && Date.now() - Date.parse(l.waktu) < SEJAM)
   if (!baruDikabari) after(() => kirimKabarLogin(baru))
 }
