@@ -3,6 +3,30 @@ import { isLocale, segmen, type Locale } from "@/content/site"
 import { DEPAN, halamanDari, WEB } from "@/lib/i18n"
 
 const COOKIE = "lang"
+const COOKIE_PINTU = "pintu"
+const SETAHUN = 60 * 60 * 24 * 365
+
+/**
+ * Admin disembunyikan kalau ADMIN_PINTU diisi: buka /26?kunci=... sekali di tiap browser.
+ * Hasil null berarti pengunjung biasa, yang diperlakukan seperti membuka alamat yang tidak ada.
+ */
+function pintuAdmin(request: NextRequest): NextResponse | null {
+  const kunci = process.env.ADMIN_PINTU
+  if (!kunci || request.cookies.get(COOKIE_PINTU)?.value === kunci) return NextResponse.next()
+  if (request.nextUrl.searchParams.get("kunci") !== kunci) return null
+
+  // Kuncinya dibuang dari alamat supaya tidak ikut terlihat atau tersalin.
+  const url = request.nextUrl.clone()
+  url.searchParams.delete("kunci")
+  const response = NextResponse.redirect(url)
+  response.cookies.set(COOKIE_PINTU, kunci, {
+    maxAge: SETAHUN,
+    sameSite: "lax",
+    httpOnly: true,
+    secure: request.nextUrl.protocol === "https:",
+  })
+  return response
+}
 
 /** Pilihan manual (cookie), lalu bahasa perangkat, lalu Indonesia. */
 function deteksi(request: NextRequest): Locale {
@@ -26,7 +50,10 @@ export function proxy(request: NextRequest) {
   const [, awalan, ...sisa] = request.nextUrl.pathname.split("/")
 
   // Halaman admin tidak punya versi bahasa.
-  if (awalan === "26") return NextResponse.next()
+  if (awalan === "26") {
+    const response = pintuAdmin(request)
+    if (response) return response
+  }
 
   const lang = isLocale(awalan) ? awalan : deteksi(request)
   const bagian = (isLocale(awalan) ? sisa : [awalan, ...sisa]).filter(Boolean)
@@ -46,7 +73,7 @@ export function proxy(request: NextRequest) {
     const response = NextResponse.next()
     if (request.cookies.get(COOKIE)?.value !== awalan) {
       response.cookies.set(COOKIE, awalan, {
-        maxAge: 60 * 60 * 24 * 365,
+        maxAge: SETAHUN,
         sameSite: "lax",
         httpOnly: true,
         secure: request.nextUrl.protocol === "https:",
@@ -61,6 +88,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Lewati aset internal, API, dan file (yang punya titik).
-  matcher: ["/((?!_next|api/|.*\\..*).*)"],
+  // Lewati aset internal, API, dan file (yang punya titik). Admin selalu diperiksa, termasuk yang bertitik.
+  matcher: ["/((?!_next|api/|.*\\..*).*)", "/26/:path*"],
 }
