@@ -1,12 +1,12 @@
 "use client"
 
 import { Asterisk, BriefcaseBusiness, Heart, House, Menu, Shapes, X } from "lucide-react"
-import { Suspense, useEffect, useRef, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { TautanBahasa } from "@/components/layout/lang-switch"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { TautanBagian } from "@/components/ui/tautan-bagian"
 import { locales, type Locale } from "@/content/site"
-import { useTutupLuar } from "@/lib/tutup-luar"
+import { useLaci } from "@/lib/laci"
 
 const IKON = { beranda: House, tentang: Asterisk, karya: Shapes, pengalaman: BriefcaseBusiness, kontak: Heart }
 export type MenuGrafis = { id: keyof typeof IKON; nama: string }[]
@@ -19,25 +19,30 @@ const gayaStiker = (i: number) =>
 const STIKER =
   "rounded-full font-bold transition aria-current:rotate-(--miring) aria-current:bg-(--stiker) aria-current:text-[#17141f] motion-reduce:transition-none"
 
+const TOMBOL = "grid size-12 cursor-pointer place-items-center rounded-full border-2 border-white/15 bg-(--film) text-[#f4f2ed]"
+
 /**
  * Menu navbar Graphic Designer di atas pil gelap seperti pita film. Bagian yang sedang dilihat jadi stiker berwarna.
- * Di HP dan tablet tegak jadi satu tombol. Di HP isinya juga bahasa, tema, dan ajakan, yang di tablet sudah ada di navbar.
+ * Di HP dan tablet tegak jadi satu tombol yang membuka laci dari kanan, berisi menu, bahasa, tema, dan ajakan.
  */
 export function MenuGrafis({
   menu,
   label,
+  tutupMenu,
   tema,
+  gantiTema,
   ajakan,
   lang,
 }: {
   menu: MenuGrafis
   label: string
+  tutupMenu: string
   tema: string
+  gantiTema: string
   ajakan: string
   lang: Locale
 }) {
-  const laci = useRef<HTMLDetailsElement>(null)
-  useTutupLuar(laci)
+  const { buka, tutup, laci } = useLaci("64rem")
   const [aktif, setAktif] = useState<string>("beranda")
   const daftarId = menu.map((m) => m.id).join()
 
@@ -81,47 +86,60 @@ export function MenuGrafis({
         </ul>
       </nav>
 
-      <details ref={laci} className="group relative md:order-last lg:hidden">
-        <summary
+      <div className="md:order-last lg:hidden">
+        <button type="button" aria-label={label} aria-haspopup="dialog" onClick={buka} className={TOMBOL}>
+          <Menu aria-hidden className="size-5" />
+        </button>
+        <dialog
+          {...laci}
           aria-label={label}
-          className="grid size-12 cursor-pointer list-none place-items-center rounded-full border-2 border-white/15 bg-(--film) text-[#f4f2ed] [&::-webkit-details-marker]:hidden"
+          className="laci fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-72 max-w-[84vw] rounded-l-[2rem] border-l-2 border-white/15 bg-(--film) text-[#f4f2ed] md:w-88"
         >
-          <Menu aria-hidden className="size-5 group-open:hidden" />
-          <X aria-hidden className="hidden size-5 group-open:block" />
-        </summary>
-        <div
-          onClick={(e) => (e.target as Element).closest("a") && laci.current?.removeAttribute("open")}
-          className="absolute top-full right-0 mt-2 max-h-[calc(100dvh-5.5rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[1.75rem] border-2 border-white/15 bg-(--film) p-3 text-[#f4f2ed] shadow-2xl shadow-black/40">
-          <nav aria-label={label}>
-            <ul className="space-y-1">
-              {menu.map(({ id, nama }, i) => {
-                const Ikon = IKON[id]
-                return (
-                  <li key={id}>
-                    <TautanBagian {...tautan(id)} style={gayaStiker(i)} className={`flex h-12 items-center gap-3 px-4 text-lg tracking-tight active:bg-white/15 ${STIKER}`}>
-                      <Ikon aria-hidden className="size-5" />
-                      {nama}
-                    </TautanBagian>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-          <div data-digulir="" className="mt-3 flex items-center gap-1 border-t border-white/15 pt-3 md:hidden">
-            <Suspense>
-              {locales.map((kode) => (
-                <TautanBahasa key={kode} kode={kode} lang={lang} className="flex h-11 items-center gap-2 rounded-full px-3 text-sm font-bold aria-current:bg-white/15" />
-              ))}
-            </Suspense>
-            <span className="ml-auto [&_button]:size-11 [&_button]:text-inherit">
-              <ThemeToggle label={tema} />
-            </span>
+          {/* Tinggi baris atas dan jarak kanannya sama dengan navbar, jadi tombol X pas di atas tombol menu. */}
+          <div
+            onClick={(e) => (e.target as Element).closest("a") && tutup()}
+            className="flex min-h-full flex-col pr-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-4 sm:pr-8 sm:pl-6"
+          >
+            <div className="flex h-18 shrink-0 items-center justify-between pl-4">
+              <span className="font-bold opacity-70">{label}</span>
+              <button type="button" aria-label={tutupMenu} onClick={tutup} className={TOMBOL}>
+                <X aria-hidden className="size-5" />
+              </button>
+            </div>
+            <nav aria-label={label} className="mt-2">
+              <ul className="space-y-1">
+                {menu.map(({ id, nama }, i) => {
+                  const Ikon = IKON[id]
+                  return (
+                    <li key={id}>
+                      <TautanBagian {...tautan(id)} style={gayaStiker(i)} className={`flex h-12 items-center gap-3 px-4 text-lg tracking-tight active:bg-white/15 ${STIKER}`}>
+                        <Ikon aria-hidden className="size-5" />
+                        {nama}
+                      </TautanBagian>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+            <div className="mt-auto pt-8">
+              <div className="grid grid-cols-2 gap-1 rounded-full bg-white/8 p-1">
+                <Suspense>
+                  {locales.map((kode) => (
+                    <TautanBahasa key={kode} kode={kode} lang={lang} className="flex h-10 items-center justify-center gap-2 rounded-full text-sm font-bold aria-current:bg-white/15" />
+                  ))}
+                </Suspense>
+              </div>
+              <div data-digulir="" className="mt-2 flex items-center justify-between pl-4 font-bold [&_button]:size-11 [&_button]:text-inherit">
+                {tema}
+                <ThemeToggle label={gantiTema} />
+              </div>
+              <TautanBagian bagian="kontak" lang={lang} className="mt-2 flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f]">
+                {ajakan}
+              </TautanBagian>
+            </div>
           </div>
-          <TautanBagian bagian="kontak" lang={lang} className="mt-3 flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f] md:hidden">
-            {ajakan}
-          </TautanBagian>
-        </div>
-      </details>
+        </dialog>
+      </div>
     </>
   )
 }

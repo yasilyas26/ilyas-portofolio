@@ -32,7 +32,9 @@ export async function NavbarGrafis({ lang }: { lang: Locale }) {
         </TautanHero>
         <MenuGrafis
           label={t.menu}
-          tema={t.gantiTema}
+          tutupMenu={t.tutupMenu}
+          tema={t.tema}
+          gantiTema={t.gantiTema}
           ajakan={t.hubungiSaya}
           lang={lang}
           menu={[

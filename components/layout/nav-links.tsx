@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { ScrollLink } from "@/components/ui/scroll-link"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamat, diBeranda, halamanDari, type Halaman } from "@/lib/i18n"
+import { useLaci } from "@/lib/laci"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 import { cn } from "@/lib/utils"
 
@@ -91,21 +92,7 @@ export function NavLinks({ lang }: { lang: Locale }) {
 export function NavMenu({ lang }: { lang: Locale }) {
   const t = dictionaries[lang]
   const aktif = useBagianAktif()
-  const laci = useRef<HTMLDialogElement>(null)
-  const sentuh = useRef({ x: 0, y: 0 })
-  const tutup = () => laci.current?.close()
-
-  useEffect(() => {
-    const el = laci.current
-    // Di layar lebar tombolnya hilang, jadi laci yang masih terbuka ikut ditutup.
-    const lebar = window.matchMedia("(min-width: 48rem)")
-    const cek = () => lebar.matches && el?.close()
-    lebar.addEventListener("change", cek)
-    return () => {
-      lebar.removeEventListener("change", cek)
-      el?.close()
-    }
-  }, [])
+  const { buka, tutup, laci } = useLaci("48rem")
 
   return (
     <div className="md:hidden">
@@ -113,24 +100,14 @@ export function NavMenu({ lang }: { lang: Locale }) {
         type="button"
         aria-label={t.menu}
         aria-haspopup="dialog"
-        onClick={() => laci.current?.showModal()}
+        onClick={buka}
         className="ml-1 grid size-9 cursor-pointer place-items-center rounded-full border bg-muted text-foreground transition-colors duration-300 hover:text-primary in-data-digulir:border-transparent in-data-digulir:bg-transparent"
       >
         <Menu aria-hidden className="size-[1.125rem]" />
       </button>
       <dialog
-        ref={laci}
+        {...laci}
         aria-label={t.menu}
-        // Isi laci menutupi seluruh dialog, jadi klik yang kena dialognya langsung berarti di luar laci.
-        onClick={(e) => e.target === e.currentTarget && tutup()}
-        onTouchStart={(e) => {
-          sentuh.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
-        }}
-        onTouchEnd={(e) => {
-          const x = e.changedTouches[0].clientX - sentuh.current.x
-          const y = e.changedTouches[0].clientY - sentuh.current.y
-          if (x > 60 && x > Math.abs(y) * 1.5) tutup()
-        }}
         className="laci fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-64 max-w-[80vw] border-l bg-background text-foreground"
       >
         {/* Tinggi baris atas dan jarak tepinya sama dengan navbar, jadi tombol X pas di atas tombol menu. */}

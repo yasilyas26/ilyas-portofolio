@@ -308,7 +308,7 @@
     }
 }
 
-/* Laci menu di HP (nav-links.tsx). Halaman di belakangnya tidak ikut tergulir. */
+/* Laci menu di HP dan tablet (lib/laci.ts). Halaman di belakangnya tidak ikut tergulir. */
 html:has(.laci[open]) {
     overflow: hidden;
 }
