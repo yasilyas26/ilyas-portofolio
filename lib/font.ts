@@ -2,7 +2,7 @@ import { Cormorant_Garamond, DM_Sans, Geist_Mono, Inter, Manrope, Outfit, Plus_J
 import localFont from "next/font/local"
 
 /** Satoshi dari Fontshare. Font bawaan situs, dan font panel /26. */
-export const satoshi = localFont({
+const satoshi = localFont({
   src: "../assets/fonts/Satoshi-Variable.woff2",
   variable: "--font-satoshi",
   weight: "300 900",

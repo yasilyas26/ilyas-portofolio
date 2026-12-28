@@ -6,9 +6,9 @@ import type { Locale } from "@/content/site"
 import { alamat, diBeranda } from "@/lib/i18n"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
-/** Tautan ke hero di beranda. Kalau sudah di beranda, cukup digulir ke atas. */
-export function TautanHero({ lang, ...props }: { lang: Locale } & Omit<ComponentProps<typeof Link>, "href" | "onClick">) {
-  const href = alamat(lang)
+/** Tautan ke hero di beranda, atau ke hero halaman `ke`. Kalau sudah di sana, cukup digulir ke atas. */
+export function TautanHero({ lang, ke, ...props }: { lang: Locale; ke?: string } & Omit<ComponentProps<typeof Link>, "href" | "onClick">) {
+  const href = ke ?? alamat(lang)
 
   return (
     <Link
@@ -20,7 +20,8 @@ export function TautanHero({ lang, ...props }: { lang: Locale } & Omit<Component
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         // Dibaca saat diklik, jadi tidak perlu usePathname dan Suspense.
         const { pathname } = window.location
-        if (!diBeranda(pathname)) return
+        // Bagian dari halamannya, seperti /id/graphic-design/karya, juga dihitung sudah di sana.
+        if (ke ? pathname !== ke && !pathname.startsWith(`${ke}/`) : !diBeranda(pathname)) return
         e.preventDefault()
         const halus = !matchMedia("(prefers-reduced-motion: reduce)").matches
         window.scrollTo({ top: 0, behavior: halus ? "smooth" : "auto" })

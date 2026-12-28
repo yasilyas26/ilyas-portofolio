@@ -357,6 +357,45 @@ html:has(.laci[open]) {
     }
 }
 
+/* Tiga titik yang bergantian tempat, seperti juggling. Dipakai di tombol Masuk (form-masuk.tsx). */
+.tiga-titik {
+    position: relative;
+    font-size: 1.125rem;
+    width: 2.125em;
+    height: 1.875em;
+}
+
+.tiga-titik i {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0.625em;
+    height: 0.625em;
+    border-radius: 50%;
+    background: currentColor;
+    animation: tiga-titik 1.35s ease-in-out infinite;
+}
+
+.tiga-titik i:nth-of-type(2) { animation-delay: -0.45s; }
+.tiga-titik i:nth-of-type(3) { animation-delay: -0.9s; }
+
+/* Kiri bawah, ke atas, ke kanan bawah, lalu kembali. Lajunya sama, jadi titiknya tidak bertabrakan. */
+@keyframes tiga-titik {
+    33.33% {
+        transform: translate(0.75em, -1.25em);
+    }
+
+    66.67% {
+        transform: translate(1.5em, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tiga-titik i {
+        animation-play-state: paused;
+    }
+}
+
 /* Pindah halaman tanpa reload: isi halaman cross-fade, navbar tetap. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -495,8 +534,7 @@ html:has(.laci[open]) {
     animation: none;
 }
 
-.lanjut .type-unit::after,
-.lanjut .hero-pointer {
+.lanjut .type-unit::after {
     display: none;
 }
 
@@ -538,14 +576,6 @@ html:has(.laci[open]) {
 }
 
 /* Titik hijau di label "Terbuka untuk kerja sama". */
-.titik-status {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 0.25rem rgb(34 197 94 / 0.25);
-}
-
 @keyframes denyut {
     from {
         box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent);
@@ -568,77 +598,6 @@ html:has(.laci[open]) {
 
     .linimasa-berjalan::before {
         animation: denyut 2s ease-out infinite;
-    }
-}
-
-/* Kursor panah di hero: datang dari arah acak (--fx, --fy), menempel di baris pertama ("Hai" atau "Hi") saat
-   mengetik, lalu pergi lagi setelah kursor ketik hilang (--pergi). */
-.hero-pointer {
-    position: absolute;
-    top: 0.55em;
-    left: 0.35em;
-    z-index: 5;
-    width: 1.5rem;
-    height: 1.75rem;
-    pointer-events: none;
-    opacity: 0;
-    filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45));
-    animation:
-        pointer-masuk 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards,
-        pointer-sembunyi 0.25s ease-out var(--mulai, 1.3s) forwards,
-        pointer-muncul 0.45s ease-out var(--selesai, 4s) forwards,
-        pointer-pergi 1.1s cubic-bezier(0.55, 0, 0.85, 0.3) var(--pergi, 5s) forwards;
-}
-
-@keyframes pointer-masuk {
-    0% {
-        opacity: 0;
-        transform: translate(var(--fx, 40vw), var(--fy, 30vh)) rotate(-8deg);
-    }
-    12% {
-        opacity: 1;
-    }
-    82% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-    }
-    91% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.82);
-    }
-    100% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-    }
-}
-
-@keyframes pointer-sembunyi {
-    from { opacity: 1; }
-    to { opacity: 0; }
-}
-
-@keyframes pointer-muncul {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes pointer-pergi {
-    from {
-        opacity: 1;
-        transform: translate(0, 0);
-    }
-    85% {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-        transform: translate(var(--fx, 40vw), var(--fy, 30vh)) rotate(-8deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-pointer {
-        display: none;
     }
 }
 
@@ -784,19 +743,188 @@ html:has(.laci[open]) {
     animation: bar-muat 6s cubic-bezier(0.05, 0.75, 0.2, 1) both;
 }
 
-/* Gambar di pameran proyek: satu yang tampil utuh, yang lain menunggu di kiri (-1) dan kanan (1). */
-.pameran-kartu {
-    position: relative;
-    aspect-ratio: 16 / 10;
+/* Kursor buatan tidak bisa tampil di atas dialog, jadi di sana kembali ke kursor biasa. */
+[data-kursor-saya] dialog {
+    cursor: default;
+}
+
+/* Tirai pemuatan (tirai.tsx). Kolomnya sengaja saling menindih, karena di zoom tertentu lebarnya
+   pecahan piksel dan halaman di belakangnya mengintip dari sela-selanya. */
+@property --persen {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@keyframes tirai-tutup {
+    from {
+        transform: translateY(101%);
+    }
+}
+
+@keyframes tirai-buka {
+    to {
+        transform: translateY(-101%);
+    }
+}
+
+@keyframes tirai-hitung {
+    to {
+        --persen: 90;
+    }
+}
+
+@keyframes tirai-hilang {
+    to {
+        opacity: 0;
+    }
+}
+
+.tirai {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
     overflow: hidden;
-    border-radius: 1rem;
+    color: #fff;
+    view-transition-name: tirai;
+}
+
+/* Selama transisi halaman, isi yang baru datang ditumpuk browser di atas yang lama. Tirainya tetap paling depan. */
+::view-transition-group(tirai) {
+    z-index: 1;
+}
+
+/* Kursor bidik (crosshair.tsx) tetap paling atas dan tetap bergerak selama halaman berganti. */
+.kursor-bidik {
+    view-transition-name: kursor-bidik;
+}
+
+::view-transition-group(kursor-bidik) {
+    z-index: 2;
+    animation: none;
+}
+
+::view-transition-old(kursor-bidik) {
+    display: none;
+}
+
+::view-transition-new(kursor-bidik) {
+    animation: none;
+}
+
+.tirai-kolom {
+    flex: 1;
+    margin-right: -4px;
+    background: #5b2fc9;
+    animation: tirai-tutup 0.6s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.045s) backwards;
+}
+
+.tirai[data-fase="buka"] .tirai-kolom {
+    animation: tirai-buka 0.6s cubic-bezier(0.76, 0, 0.24, 1) calc(0.25s + var(--i) * 0.045s) both;
+}
+
+.tirai-isi {
+    --persen: 0;
+    position: absolute;
+    inset: auto 1.25rem 1.25rem;
+    animation:
+        blur-fade 0.4s 0.35s backwards,
+        tirai-hitung 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) 0.35s forwards;
+}
+
+/* Halamannya siap: langsung 100, lalu ikut hilang. */
+.tirai[data-fase="buka"] .tirai-isi {
+    --persen: 100;
+    animation: tirai-hilang 0.25s 0.2s forwards;
+}
+
+.tirai-persen {
+    counter-reset: persen var(--persen);
+    font-size: clamp(6rem, 22vw, 18rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.tirai-persen::after {
+    content: counter(persen) "%";
+}
+
+.tirai-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: #f5b83d;
+    transform: translateX(calc((var(--persen) - 100) * 1%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tirai .tirai-kolom {
+        animation: none;
+    }
+
+    .tirai[data-fase="buka"] {
+        animation: tirai-hilang 0.2s forwards;
+    }
+}
+
+/* Tirai saat halaman dibuka langsung: sudah tertutup dari awal. Kalau JavaScript gagal dimuat, terangkat sendiri. */
+.tirai[data-awal][data-fase="tutup"] {
+    background: #5b2fc9;
+    animation: tirai-hilang 0.4s 8s forwards;
+    pointer-events: none;
+}
+
+.tirai[data-awal][data-fase="tutup"] .tirai-kolom {
+    animation: none;
+}
+
+/* Gambar di pameran proyek (pameran.tsx). --u jaraknya dari tengah, --tarik geseran jari atau mouse.
+   Tiap kartu punya perspektif sendiri, jadi miringnya sama kuat di kiri dan kanan. */
+.pameran-kartu {
+    --lebar: 82%;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding-block: 1rem;
+    overflow: hidden;
     touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    mask: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.pameran-kartu:active {
+    cursor: grabbing;
 }
 
 .pameran-kartu > a {
+    --p: calc(var(--u) + var(--tarik, 0));
+    --jauh: max(var(--p), -1 * var(--p));
+    --dekat: clamp(-1, var(--p), 1);
+    position: relative;
+    grid-area: 1 / 1;
+    width: var(--lebar);
+    aspect-ratio: 16 / 10;
+    opacity: clamp(0, 3 - var(--jauh), 1);
+    transform: translateX(calc(var(--dekat) * 68% + (var(--p) - var(--dekat)) * 34%)) perspective(1100px)
+        rotateY(calc(var(--dekat) * -52deg)) scale(calc(1 - min(var(--jauh), 2) * 0.09));
+}
+
+/* Makin jauh makin gelap. */
+.pameran-kartu > a::after {
+    content: "";
     position: absolute;
     inset: 0;
-    transform: translateX(calc(var(--u) * 104%));
+    background: #000;
+    opacity: calc(min(var(--jauh), 2) * 0.3);
+}
+
+@media (min-width: 48rem) {
+    .pameran-kartu {
+        --lebar: 66%;
+    }
 }
 
 /* Lingkaran di titik aktif terisi pelan; begitu penuh, proyek berikutnya tampil.
@@ -816,10 +944,14 @@ html:has(.laci[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .pameran-kartu > a {
+    .pameran-kartu:not([data-tarik]) > a::after {
+        transition: opacity 0.7s;
+    }
+
+    .pameran-kartu:not([data-tarik]) > a {
         transition:
             transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.4s;
+            opacity 0.7s;
 
         /* Titik yang jauh diklik: gambarnya langsung muncul, tidak lewat samping. */
         @starting-style {
@@ -1014,17 +1146,106 @@ html:has(.laci[open]) {
     --latar-garis: rgb(190 170 255 / 0.15);
 }
 
-/* Map di layar pilihan (map-portofolio.tsx). Bentuknya dari mask, jadi ikut membesar dengan lebarnya. */
+/* Hero UI/UX: nama besar yang berganti kata demi kata (nama-putar.tsx), lalu fotonya naik. */
+.nama-putar {
+    grid-area: 1 / 1;
+    display: flex;
+    visibility: hidden;
+    padding-block: 0.06em;
+    font-size: min(calc(84vw / var(--lebar)), 44svh, 30rem);
+}
+
+.nama-putar b { font-weight: inherit; }
+.nama-putar[data-giliran="kini"] { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .nama-putar[data-giliran="lalu"] { visibility: visible; }
+
+    .nama-putar[data-giliran="kini"] b {
+        animation: huruf-masuk 0.75s cubic-bezier(0.3, 1.25, 0.5, 1) calc(var(--i) * 55ms + 120ms) backwards;
+    }
+
+    .nama-putar[data-giliran="lalu"] b {
+        animation: huruf-keluar 0.55s cubic-bezier(0.6, 0, 0.8, 0.4) calc(var(--i) * 55ms) both;
+    }
+}
+
+/* Berputar seperti sisi kubus: porosnya di belakang huruf. */
+@keyframes huruf-masuk {
+    from {
+        opacity: 0;
+        transform: perspective(3em) translateZ(-0.4em) rotateX(-90deg) translateZ(0.4em);
+    }
+
+    to { transform: perspective(3em) translateZ(-0.4em) rotateX(0deg) translateZ(0.4em); }
+}
+
+@keyframes huruf-keluar {
+    from { transform: perspective(3em) translateZ(-0.4em) rotateX(0deg) translateZ(0.4em); }
+
+    to {
+        opacity: 0;
+        transform: perspective(3em) translateZ(-0.4em) rotateX(90deg) translateZ(0.4em);
+    }
+}
+
+.hero-foto {
+    /* Ujung bawahnya tertutup rel, yang di layar sempit ada di depannya. */
+    bottom: 10.5rem;
+    height: 86vw;
+}
+
+/* Di HP tingginya mengikuti foto, supaya kepalanya selalu pas menyentuh nama. */
+@media (max-width: 39.99rem) {
+    .hero-uiux {
+        flex: none;
+        height: calc(20rem + 86vw);
+    }
+}
+
+@media (min-width: 40rem) {
+    .hero-uiux { min-height: 40rem; }
+    .hero-foto { height: min(calc(100% - 20rem), 100vw); }
+}
+
+@media (min-width: 64rem) {
+    .hero-foto {
+        bottom: 0;
+        height: 66%;
+        /* Hanya memudar di bawah relnya, supaya relnya tidak tembus. */
+        mask-image: linear-gradient(to top, transparent, black 5.25rem);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-foto {
+        animation: hero-naik 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
+    }
+}
+
+/* translate dipakai Tailwind untuk menengahkan fotonya, jadi naiknya lewat transform. */
+@keyframes hero-naik {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(8%);
+    }
+}
+
+/* Map kaca di layar pilihan (map-portofolio.tsx). Bentuknya dari mask, jadi ikut membesar dengan lebarnya. */
 .map-pilih {
+    --mx: 0;
+    --my: 0;
+    /* 0 tertutup, 1 terbuka. */
+    --buka: 0;
     position: relative;
-    display: block;
     /* Di HP lebih sempit dari layar supaya kedua map selang-seling kiri dan kanan. */
     width: 86%;
     max-width: 26rem;
     aspect-ratio: 340 / 254;
     container-type: inline-size;
-    border-radius: 1rem;
-    filter: drop-shadow(0 1px 1px rgb(50 35 90 / 0.08)) drop-shadow(0 18px 24px rgb(50 35 90 / 0.16));
+    filter: drop-shadow(0 1px 1px rgb(50 35 90 / 0.1)) drop-shadow(0 18px 24px rgb(50 35 90 / 0.18));
+    transform: perspective(60rem) rotateX(calc(var(--my) * -5deg)) rotateY(calc(var(--mx) * 7deg));
 }
 
 @media (min-width: 48rem) {
@@ -1033,44 +1254,145 @@ html:has(.laci[open]) {
     }
 }
 
+/* Berkasnya keluar melewati tepi map, jadi yang terbuka di depan. */
+.map-pilih:is(:hover, :focus-within) {
+    z-index: 1;
+}
+
 .map-belakang,
+.map-berkas,
 .map-depan,
-.map-tab {
+.map-kaca,
+.map-tepi,
+.map-tab,
+.map-tulisan {
     position: absolute;
 }
 
+/* Warna map tidak ikut tema, kecuali map gelap yang lebih terang di tema gelap supaya tepinya kelihatan. */
+.map-terang {
+    --punggung: linear-gradient(160deg, #a78bfa, #6d4fd0);
+    --kaca: linear-gradient(to bottom, rgb(236 230 255 / 0.5), rgb(247 244 255 / 0.86) 55%, rgb(255 255 255 / 0.94));
+    --tepi: rgb(255 255 255 / 0.95);
+    color: #17141f;
+}
+
+.map-gelap {
+    --punggung: linear-gradient(160deg, #4b3a86, #1d1533);
+    --kaca: linear-gradient(to bottom, rgb(70 52 130 / 0.42), rgb(32 24 58 / 0.84) 55%, rgb(17 13 30 / 0.94));
+    --tepi: rgb(205 190 255 / 0.5);
+    color: #ffffff;
+}
+
+.dark .map-gelap {
+    --punggung: linear-gradient(160deg, #6c55b8, #342857);
+    --kaca: linear-gradient(to bottom, rgb(112 90 190 / 0.4), rgb(58 46 98 / 0.86) 55%, rgb(42 34 70 / 0.95));
+}
+
 .map-belakang {
-    inset: 0 3% 20% 5%;
-    overflow: hidden;
+    z-index: 0;
+    inset: 20% 3.5% 3%;
     border-radius: 1rem;
+    background: var(--punggung);
+}
+
+/* Tab kecil di kiri punggungnya. */
+.map-belakang::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 1rem);
+    left: 0;
+    width: 34%;
+    height: 1.9rem;
+    border-radius: 0.8rem 0.8rem 0 0;
+    background: inherit;
+}
+
+.map-berkas {
+    --x: 0;
+    --y: 0;
+    --putar: 0deg;
+    z-index: 1;
+    bottom: 14%;
+    left: 50%;
+    display: block;
+    width: 62%;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    border-radius: 0.75rem;
     background: #2a1f45;
+    box-shadow: 0 6px 14px rgb(20 10 50 / 0.28);
+    transform: translate(calc(-50% + var(--x) * 1cqw), calc(var(--y) * 1cqw)) rotate(var(--putar));
+}
+
+.map-tengah { --y: calc(-13 - 7 * var(--buka)); pointer-events: none; }
+.map-kiri { --x: calc(-13 - 23 * var(--buka)); --y: calc(-15 - 9 * var(--buka)); --putar: calc(-6deg - 7deg * var(--buka)); }
+.map-kanan { --x: calc(13 + 23 * var(--buka)); --y: calc(-15 - 9 * var(--buka)); --putar: calc(6deg + 7deg * var(--buka)); }
+
+.map-nama {
+    position: absolute;
+    inset: 0.35rem 0.35rem auto;
+    overflow: hidden;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.45rem;
+    background: rgb(20 17 29 / 0.88);
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0;
+}
+
+.map-berkas:is(:hover, :focus-visible) {
+    z-index: 2;
+
+    .map-nama {
+        opacity: 1;
+    }
+}
+
+.map-berkas:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .map-depan {
+    z-index: 3;
     inset: auto 0 0;
     height: 66.54%;
-    backdrop-filter: blur(12px);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 169' preserveAspectRatio='none'%3E%3Cpath d='M22 28H170c15 0 22-6 30-14s15-14 30-14H316a16 16 0 0 1 16 15L340 150a18 18 0 0 1-18 19H18a18 18 0 0 1-18-19L6 43A16 16 0 0 1 22 28Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+    transform: perspective(40rem) rotateX(calc(var(--buka) * -24deg));
+    transform-origin: 50% 100%;
+}
+
+.map-kaca {
+    inset: 0;
+    background: var(--kaca);
+    backdrop-filter: blur(9px) saturate(1.5);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 169' preserveAspectRatio='none'%3E%3Cpath  d='M22 28H170c15 0 22-6 30-14s15-14 30-14H316a16 16 0 0 1 16 15L340 150a18 18 0 0 1-18 19H18a18 18 0 0 1-18-19L6 43A16 16 0 0 1 22 28Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+
+/* Garis terang di tepi kacanya. Digambar dari bentuk yang sama. */
+.map-tepi {
+    inset: 0;
+    background: linear-gradient(to bottom, var(--tepi), transparent 85%);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 169' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3' vector-effect='non-scaling-stroke' d='M22 28H170c15 0 22-6 30-14s15-14 30-14H316a16 16 0 0 1 16 15L340 150a18 18 0 0 1-18 19H18a18 18 0 0 1-18-19L6 43A16 16 0 0 1 22 28Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
 }
 
 .map-tab {
-    top: 40%;
+    top: 10%;
     right: 8%;
     font-size: 0.875rem;
     font-weight: 500;
 }
 
-/* Warna map tidak ikut tema, kecuali map hitam yang lebih terang di tema gelap supaya tepinya kelihatan. */
-.map-terang {
-    color: #17141f;
+.map-gelap .map-tab {
+    color: #d6c9ff;
 }
 
-.map-terang .map-depan {
-    background: linear-gradient(to bottom, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.98) 45%);
-}
-
-.map-panah {
-    top: 38.5%;
+.map-tab.map-panah {
+    top: 7.5%;
     right: 5.5%;
     display: grid;
     place-items: center;
@@ -1081,26 +1403,8 @@ html:has(.laci[open]) {
     color: #ffffff;
 }
 
-.map-gelap {
-    color: #ffffff;
-}
-
-.map-gelap .map-depan {
-    background: linear-gradient(to bottom, rgb(42 33 66 / 0.72), rgb(20 16 32 / 0.96) 50%, #0c0a14);
-}
-
-.dark .map-gelap .map-depan {
-    background: linear-gradient(to bottom, rgb(80 66 122 / 0.78), rgb(45 38 68 / 0.96) 50%, #282239);
-}
-
-.map-gelap .map-tab {
-    color: #c9b8ff;
-}
-
-.map-nonaktif {
-    opacity: 0.7;
-    filter: grayscale(1);
-    cursor: not-allowed;
+.map-tulisan {
+    inset: auto 8% 15%;
 }
 
 .map-judul {
@@ -1111,37 +1415,809 @@ html:has(.laci[open]) {
     letter-spacing: -0.04em;
 }
 
+.map-tautan {
+    outline: none;
+}
+
+.map-tautan:focus-visible .map-panah {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.map-nonaktif {
+    opacity: 0.7;
+    filter: grayscale(1);
+    cursor: not-allowed;
+}
+
+/* Tanpa mouse tidak ada sorotan, jadi berkasnya sudah sedikit keluar dan hanya mapnya yang diketuk. */
+@media (hover: none) {
+    .map-pilih:not(.map-nonaktif) {
+        --buka: 0.25;
+    }
+
+    .map-berkas {
+        pointer-events: none;
+    }
+}
+
+@media (hover: hover) {
+    .map-pilih:not(.map-nonaktif):hover {
+        --buka: 1;
+    }
+}
+
+.map-pilih:not(.map-nonaktif):has(:focus-visible) {
+    --buka: 1;
+}
+
+.map-pilih:hover .map-panah {
+    background: #6d4fd0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-pilih {
+        transform: none;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    .map-belakang {
-        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .map-pilih {
+        transition: transform 0.35s ease-out;
     }
 
-    .map-panah {
-        transition: background-color 0.3s;
+    .map-berkas,
+    .map-depan {
+        transition: transform 0.55s cubic-bezier(0.3, 1.45, 0.5, 1);
+    }
+
+    .map-panah,
+    .map-nama {
+        transition: background-color 0.3s, opacity 0.2s;
+    }
+
+    /* Mapnya tersusun saat halaman terbuka: punggung, berkas satu per satu, lalu tutupnya. */
+    .map-belakang,
+    .map-berkas,
+    .map-depan {
+        animation: map-susun 0.7s cubic-bezier(0.22, 1.3, 0.36, 1) backwards;
+        animation-delay: calc(var(--urut, 0) * 90ms + var(--jeda, 0ms));
+    }
+
+    .map-gelap { --jeda: 140ms; }
+    .map-berkas { --dari: -4.5rem; }
+    .map-depan { --dari: 3rem; --urut: 4; }
+    .map-kiri { --urut: 1; }
+    .map-kanan { --urut: 2; }
+    .map-tengah { --urut: 3; }
+}
+
+@keyframes map-susun {
+    from {
+        opacity: 0;
+        translate: 0 var(--dari, 1.5rem);
     }
 }
 
-/* Disorot: gambar di belakangnya naik sedikit, mapnya diam. */
-a.map-pilih:is(:hover, :focus-visible) {
-    .map-belakang {
-        transform: translateY(-0.5rem);
+/* Portofolio Graphic Designer, foldernya app/[lang]/(grafis). */
+.depan.grafis {
+    --background: #ffffff;
+    --foreground: #17141f;
+    --muted: #e6e3dc;
+    --muted-foreground: #5b5766;
+    --border: #d8d4ca;
+    --primary: #5b2fc9;
+    --primary-foreground: #ffffff;
+    --latar: #f4f2ed;
+    --lavender: #b9a5fb;
+    --film: #17141f;
+    --timbul: #7c4dff;
+    --timbul-sisi: #3d1a9c;
+}
+
+.dark .depan.grafis {
+    --background: #2a2634;
+    --foreground: #f4f2ed;
+    --muted: #35303f;
+    --muted-foreground: #b1abbd;
+    --border: #3b3646;
+    --primary: #b9a5fb;
+    --primary-foreground: #17141f;
+    --latar: #1f1b28;
+    --film: #0d0b12;
+    --timbul: #9a78ff;
+    --timbul-sisi: #4a22b5;
+}
+
+/* Judul hero (hero-grafis.tsx). Ukurannya dari jumlah huruf (--n), supaya barisnya pas selebar layar. */
+.judul-atas {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    max-width: 92rem;
+    margin-inline: auto;
+    /* Ruang untuk kepala yang keluar dari kapsul. */
+    padding-top: 0.42em;
+    /* Tingginya menyisakan tempat untuk nama, tombol, dan deretan logo di layar pertama. */
+    font-size: min(100cqw / (max(var(--n), 5) * 0.7), max(16svh, (100svh - 25rem) * 0.38), 16rem);
+    font-weight: 900;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    white-space: pre;
+}
+
+.kapsul {
+    position: relative;
+    flex: 1;
+    min-width: 0.95em;
+    max-width: 4em;
+    height: 0.71em;
+    margin-inline: 0.05em 0.08em;
+    border: 0.13em solid var(--foreground);
+    border-radius: 99em;
+    background: var(--kuning);
+}
+
+/* Bawahnya rata di dasar kapsul, atasnya bebas keluar. */
+.kapsul-foto {
+    position: absolute;
+    inset: -0.55em 0 0;
+    overflow: hidden;
+}
+
+.kapsul-polos {
+    border: 0;
+}
+
+.kapsul-polos .kapsul-foto {
+    inset: -0.42em 0 0;
+}
+
+.kapsul-foto img {
+    left: 50% !important;
+    width: 1.02em !important;
+    translate: -50% 0;
+}
+
+/* Panel Tentang yang keluar dari kapsul saat disorot. Hurufnya tidak ikut gaya judul. */
+.panel-tentang {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(26rem, 90vw);
+    /* Jarak dari kapsul ikut terhitung disorot, supaya panelnya bisa didatangi mouse. */
+    padding-top: calc(0.13em + 0.75rem);
+    visibility: hidden;
+    opacity: 0;
+    transform-origin: 80% 0;
+    transform: translateY(-1rem) rotate(-4deg) scale(0.7);
+}
+
+.panel-tentang-isi {
+    display: block;
+    padding: 1.5rem;
+    border: 2px solid var(--foreground);
+    border-radius: 1.5rem;
+    background: var(--background);
+    box-shadow: 0 24px 50px rgb(0 0 0 / 0.25);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+}
+
+@media (hover: hover) {
+    /* Kursor pemandu tidak menutupi panelnya. */
+    :root:has(.kapsul:hover) .pemandu {
+        visibility: hidden;
     }
 
-    .map-panah {
-        background: #6d4fd0;
+    .kapsul:hover .panel-tentang {
+        visibility: visible;
+        opacity: 1;
+        transform: rotate(1.5deg);
     }
 }
 
-/* Halaman maintenance (rambu.tsx): segitiga peringatan menyembul dari map. */
-.rambu {
-    top: -92px;
-    left: 50px;
-    width: 228px;
-    rotate: 3deg;
+.judul-timbul {
+    display: flex;
+    margin-top: 0.12em;
+    padding: 0.06em 0.12em 0.12em;
+    font-size: min(100cqw / (max(var(--n), 5) * 0.8), max(18svh, (100svh - 25rem) * 0.43), 17rem);
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    rotate: -2deg;
+}
+
+.judul-timbul b {
+    font-weight: 900;
+    /* --tegang diisi huruf-elastis.tsx: makin jauh ditarik, makin oranye. */
+    color: color-mix(in oklab, var(--timbul), var(--oranye) var(--tegang, 0%));
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    text-shadow:
+        0.004em 0.005em var(--timbul-sisi), 0.008em 0.010em var(--timbul-sisi), 0.012em 0.015em var(--timbul-sisi), 0.016em 0.020em var(--timbul-sisi),
+        0.020em 0.025em var(--timbul-sisi), 0.024em 0.030em var(--timbul-sisi), 0.028em 0.035em var(--timbul-sisi), 0.032em 0.040em var(--timbul-sisi),
+        0.036em 0.045em var(--timbul-sisi), 0.040em 0.050em var(--timbul-sisi), 0.044em 0.055em var(--timbul-sisi), 0.048em 0.060em var(--timbul-sisi),
+        0.052em 0.065em var(--timbul-sisi), 0.056em 0.070em var(--timbul-sisi), 0.060em 0.075em var(--timbul-sisi), 0.064em 0.080em var(--timbul-sisi);
+}
+
+.judul-timbul b:nth-of-type(3n + 1) { rotate: -5deg; }
+.judul-timbul b:nth-of-type(3n + 2) { rotate: 4deg; translate: 0 0.05em; }
+.judul-timbul b:nth-of-type(3n) { rotate: -2deg; translate: 0 -0.03em; }
+
+/* Blok gelap berlubang di atas dan bawah seperti pita film. Lubangnya memperlihatkan warna kertas. */
+.film {
+    position: relative;
+    padding-block: 6.5rem;
+    color: #f4f2ed;
+    background: var(--film);
+}
+
+.film::before,
+.film::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2.75rem;
+    background: var(--latar);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='11' y='14' width='22' height='16' rx='4'/%3E%3C/svg%3E") 50% 0 repeat-x;
+}
+
+.film::after {
+    top: auto;
+    bottom: 0;
+}
+
+/* Pita menyilang (pita-grafis.tsx). */
+.pita {
+    position: absolute;
+    top: 50%;
+    left: -5%;
+    width: 110%;
+    overflow: hidden;
+    padding-block: 0.7rem;
+    color: #17141f;
+    background: var(--kuning);
+    translate: 0 -50%;
+    rotate: 4deg;
+}
+
+.pita-belakang {
+    color: #fff;
+    background: #5b2fc9;
+    rotate: -4deg;
+}
+
+.pita-isi {
+    display: flex;
+    width: max-content;
+}
+
+/* Karya Terpilih (dinding-karya.tsx): baris selebar layar yang tingginya sama, lebar kartunya mengikuti bentuk karyanya. */
+.dinding {
+    --tinggi: clamp(14rem, calc((100svh - 6rem) / 2), 30rem);
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+}
+
+/* Di HP karya yang melebar tetap terlihat utuh. */
+@media (max-width: 40rem) {
+    .dinding {
+        --tinggi: min(14rem, 54vw);
+    }
+}
+
+.dinding-baris {
+    overflow: clip;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+}
+
+.dinding-baris:active {
+    cursor: grabbing;
+}
+
+.dinding-baris[data-diam] {
+    cursor: auto;
+}
+
+/* Dua baris beserta celahnya muat di bawah navbar. */
+.dinding-baris > ul {
+    display: flex;
+    gap: 0.5rem;
+    width: max-content;
+    height: var(--tinggi);
+    will-change: transform;
+}
+
+.dinding-baris[data-diam] > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    height: auto;
+}
+
+.dinding-baris li {
+    position: relative;
+    flex: none;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #26262a;
+}
+
+.dinding-baris[data-diam] li {
+    height: var(--tinggi);
+    max-width: calc(100vw - 2rem);
+}
+
+/* Bingkainya di dalam kartu, supaya tidak terpotong tepi barisnya. */
+.dinding-baris li:has(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 4px solid var(--lavender);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.dinding-baris li :focus-visible {
+    outline: none;
+}
+
+.dinding-ket {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3.5rem 1rem 1rem;
+    color: #fff;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 60%);
+    pointer-events: none;
+}
+
+/* Yang memakai mouse melihatnya saat disorot. Di HP selalu tampil. */
+@media (hover: hover) {
+    .dinding-ket {
+        opacity: 0;
+        transition: opacity 0.25s;
+    }
+
+    .dinding-baris li:is(:hover, :has(:focus-visible)) .dinding-ket {
+        opacity: 1;
+    }
+}
+
+/* Angka tayangan yang menghitung naik (angka-naik.tsx). Hijau hanya selama menghitung. */
+.angka-naik {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    transition: color 0.5s;
+}
+
+.angka-naik[data-naik] {
+    color: #08743d;
+    transition: color 0.2s 0.5s;
+}
+
+.panah-naik {
+    position: absolute;
+    bottom: 25%;
+    z-index: -1;
+    color: #0fa958;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.panah-kecil {
+    right: calc(100% + 0.2em);
+    bottom: 0.15em;
+    width: 0.8em;
+    height: 0.8em;
+}
+
+@keyframes panah-naik {
+    0% {
+        opacity: 0;
+        transform: translateY(60%);
+    }
+
+    30%,
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(calc(-60% - var(--jauh, 0.5em)));
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .rambu {
-        animation: galat-sembul 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) 0.1s backwards;
+    [data-naik] .panah-naik {
+        --jauh: 0.75em;
+        animation: panah-naik 1s cubic-bezier(0.3, 0.7, 0.5, 1) infinite;
+    }
+
+    [data-naik] .panah-kecil {
+        --jauh: 0.1em;
+    }
+}
+
+/* Baris pengalaman (pengalaman-grafis.tsx). Warnanya masuk dari kiri saat disorot. */
+.baris-kerja {
+    background: linear-gradient(var(--warna) 0 0) 0 0 / 0 100% no-repeat;
+}
+
+@media (hover: hover) {
+    .baris-kerja:hover {
+        --foreground: #17141f;
+        --latar: #ffffff;
+        padding-inline: 1.5rem;
+        color: #17141f;
+        background-size: 100% 100%;
+    }
+}
+
+.pil-kontak {
+    background: var(--lavender);
+}
+
+/* Tumpukan tautan, miringnya berselang. */
+li:nth-child(even) > .pil-kontak { rotate: 2.5deg; }
+li:nth-child(odd) > .pil-kontak { rotate: -2.5deg; }
+li:nth-child(4n + 2) > .pil-kontak { background: var(--kuning); }
+li:nth-child(4n + 3) > .pil-kontak { background: var(--hijau); }
+li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
+
+/* Teks (teks-nyala.tsx) menyala kata per kata mengikuti gulir. Tanpa dukungan browser, langsung terang semua. */
+@keyframes teks-nyala {
+    from {
+        opacity: 0.25;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .teks-nyala {
+            view-timeline: --teks-nyala;
+        }
+
+        /* Terang semua sebelum teksnya sampai di tengah layar. */
+        .teks-nyala > span {
+            --mulai: calc(15% + 35% * var(--i) / var(--n));
+            animation: teks-nyala linear both;
+            animation-timeline: --teks-nyala;
+            animation-range: cover var(--mulai) cover calc(var(--mulai) + 5%);
+        }
+    }
+}
+
+/* Nama yang memunculkan foto (intip-foto.tsx). --x posisi kursor di atas katanya. */
+.intip {
+    position: relative;
+    cursor: default;
+    font: inherit;
+    letter-spacing: inherit;
+    background: linear-gradient(var(--lavender) 0 0) 0 88% / 0 0.16em no-repeat;
+}
+
+.intip:is(:hover, :focus) {
+    background-size: 100% 0.16em;
+}
+
+.intip-kartu {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    z-index: 1;
+    width: clamp(9rem, 16vw, 15rem);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 6px solid #fff;
+    border-radius: 1.25rem;
+    background: var(--lavender);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.28);
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform-origin: 50% 110%;
+    transform: translateX(calc(-50% + var(--x, 0) * 3rem)) rotate(calc(var(--x, 0) * 9deg)) scale(0.6);
+}
+
+.intip:is(:hover, :focus) .intip-kartu {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(calc(-50% + var(--x, 0) * 3rem)) rotate(calc(var(--x, 0) * 9deg));
+}
+
+/* Fotonya di atas kata lain, dan tidak ikut redup dengan teksnya. */
+.teks-nyala > span:has(> .intip:is(:hover, :focus)) {
+    position: relative;
+    z-index: 10;
+    animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .intip {
+        transition: background-size 0.35s;
+    }
+
+    .intip-kartu {
+        transition:
+            transform 0.45s cubic-bezier(0.22, 1.3, 0.36, 1),
+            opacity 0.2s,
+            visibility 0.2s;
+    }
+}
+
+/* Warna hiasan, dipakai juga di PDF. */
+.grafis {
+    --kuning: #f5b83d;
+    --hijau: #3ecf8e;
+    --merah: #ff5c8a;
+    --biru: #56c8f5;
+    --oranye: #f2692c;
+    --warna-kursor: var(--oranye);
+}
+
+/* Bentuk oranye di sela kalimat Tentang (tentang-grafis.tsx). */
+.gumpalan {
+    border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
+    rotate: -6deg;
+    background: var(--oranye);
+}
+
+/* Kotak seleksi (hiasan-grafis.tsx). */
+.seleksi {
+    position: relative;
+    border: 1.5px solid var(--primary);
+}
+
+.seleksi i {
+    position: absolute;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 1.5px solid var(--primary);
+    background: var(--latar);
+    translate: -50% -50%;
+}
+
+.seleksi i:nth-of-type(1) { top: 0; left: 0; }
+.seleksi i:nth-of-type(2) { top: 0; left: 100%; }
+.seleksi i:nth-of-type(3) { top: 100%; left: 0; }
+.seleksi i:nth-of-type(4) { top: 100%; left: 100%; }
+
+/* Kertas catatan di bagian Kontak (catatan.tsx). */
+.catatan {
+    background: #f8dc97;
+    rotate: -1.5deg;
+}
+
+.catatan:has(textarea:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@keyframes pita-jalan {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes kursor-nama {
+    to {
+        translate: 0.5rem 0.4rem;
+    }
+}
+
+/* Kursor pemandu dan kotak seleksinya (kursor-pemandu.tsx). Di atas isi, di bawah navbar. */
+.pemandu {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+:root:not([data-pemandu]) .pemandu {
+    display: none;
+}
+
+[data-pemandu] [data-kursor-awal] {
+    visibility: hidden;
+}
+
+.pemandu-kursor,
+.pemandu-kotak {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+.pemandu-kursor svg {
+    transform-origin: 10% 10%;
+    transition: scale 0.1s;
+}
+
+.pemandu-kursor[data-klik] svg {
+    scale: 0.7;
+}
+
+.pemandu-kotak {
+    background: color-mix(in srgb, var(--lavender) 22%, transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.pemandu-kotak[data-aktif] {
+    opacity: 1;
+    transition: none;
+}
+
+[data-blok="tunggu"] {
+    opacity: 0;
+}
+
+/* Bagian yang jauh dari layar (hemat-layar.tsx). */
+[data-jauh] {
+    content-visibility: auto;
+    block-size: var(--tinggi);
+}
+
+/* Mouse pengunjung (kursor-saya.tsx). */
+.kursor-saya {
+    --warna-kursor: var(--hijau);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kursor-saya[data-tampil] {
+    opacity: 1;
+}
+
+.kursor-saya .kursor-nama {
+    transform-origin: 0 0;
+    transition: scale 0.15s;
+}
+
+.kursor-saya[data-tautan] .kursor-nama {
+    scale: 1.2;
+}
+
+.kursor-saya[data-klik] .kursor-nama {
+    scale: 0.85;
+}
+
+[data-kursor-saya] .grafis :not(textarea, dialog, dialog *) {
+    cursor: none !important;
+}
+
+/* Hanya kotaknya yang membesar. Blok selebar layar cukup memudar, supaya tepinya tidak terlihat. */
+@keyframes blok-muncul {
+    from {
+        opacity: 0;
+        scale: 0.92;
+    }
+}
+
+[data-blok="tampil"] {
+    animation: blok-muncul 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+section[data-blok="tampil"] {
+    animation: tirai-hilang 0.3s reverse;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pita-isi {
+        animation: pita-jalan 60s linear infinite;
+    }
+
+    .pita-belakang .pita-isi {
+        animation-direction: reverse;
+    }
+
+    .pemandu-kursor[data-diam] .kursor-nama {
+        animation: kursor-nama 2.8s ease-in-out infinite alternate;
+    }
+
+    .panel-tentang {
+        transition:
+            transform 0.45s cubic-bezier(0.22, 1.3, 0.36, 1),
+            opacity 0.2s,
+            visibility 0.2s;
+    }
+
+    .baris-kerja {
+        transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pil-kontak {
+        transition: translate 0.4s cubic-bezier(0.22, 1.2, 0.36, 1), rotate 0.4s;
+    }
+
+    li > .pil-kontak:hover {
+        rotate: 0deg;
+    }
+}
+
+/* Halaman PDF portofolio Graphic Designer (app/26/lembar-pdf.tsx). Warnanya dipilih sendiri, tidak ikut tema panel. */
+.lembar {
+    --background: #ffffff;
+    --foreground: #141413;
+    --muted: #f1efea;
+    --muted-foreground: #5f5d57;
+    --border: #dcd9d1;
+    --aksen: #6d28d9;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    print-color-adjust: exact;
+}
+
+.lembar.gelap {
+    --background: #0c0c0b;
+    --foreground: #eeece6;
+    --muted: #1b1b18;
+    --muted-foreground: #a8a59b;
+    --border: #33322d;
+    --aksen: #ffe45c;
+}
+
+/* Halaman karya: latarnya beda di tiap tempat, dan warna lain mengikutinya. */
+.lembar.berwarna {
+    --muted: color-mix(in srgb, var(--background) 90%, var(--foreground));
+    --muted-foreground: color-mix(in srgb, var(--foreground) 86%, var(--background));
+    --border: color-mix(in srgb, var(--foreground) 25%, var(--background));
+}
+
+.cetak {
+    display: none;
+}
+
+@media print {
+    body:has(> .cetak) {
+        display: block;
+        min-height: 0;
+        background: none;
+    }
+
+    body:has(> .cetak) > :not(.cetak) {
+        display: none;
+    }
+
+    .cetak {
+        display: block;
+    }
+
+    .cetak .lembar {
+        width: 13.333in;
+        height: 7.5in;
+        aspect-ratio: auto;
+        break-inside: avoid;
+    }
+
+    .cetak .lembar:not(:last-child) {
+        break-after: page;
     }
 }

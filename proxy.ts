@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { isLocale, segmen, type Locale } from "@/content/site"
-import { DEPAN, halamanDari, WEB } from "@/lib/i18n"
+import { isLocale, segmen, segmenGrafis, type Locale } from "@/content/site"
+import { bagianGrafisDari, DEPAN, GRAFIS, halamanDari, WEB } from "@/lib/i18n"
 
 const COOKIE = "lang"
 const COOKIE_PINTU = "pintu"
@@ -65,8 +65,10 @@ export function proxy(request: NextRequest) {
   if (kosong) bagian.push(DEPAN)
   // Segmen bahasa lain diganti dengan milik bahasa ini: /en/ui-ux-web/tentang menjadi /en/ui-ux-web/about.
   const halaman = bagian[0] === WEB ? halamanDari(bagian[1]) : null
-  const cocok = !lama && !kosong && (!halaman || segmen[lang][halaman] === bagian[1])
-  if (halaman) bagian[1] = segmen[lang][halaman]
+  const grafis = bagian[0] === GRAFIS ? bagianGrafisDari(bagian[1]) : null
+  const segmenBenar = halaman ? segmen[lang][halaman] : grafis ? segmenGrafis[lang][grafis] : bagian[1]
+  const cocok = !lama && !kosong && segmenBenar === bagian[1]
+  if (segmenBenar) bagian[1] = segmenBenar
 
   if (isLocale(awalan) && cocok) {
     // Alamat berawalan bahasa menjadi pilihan manual.

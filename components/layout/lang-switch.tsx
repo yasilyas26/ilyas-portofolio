@@ -10,11 +10,33 @@ import { padanan } from "@/lib/i18n"
 import { useTutupLuar } from "@/lib/tutup-luar"
 import { cn } from "@/lib/utils"
 
-const NAMA: Record<Locale, string> = { id: "Bahasa Indonesia", en: "English" }
+const NAMA: Record<Locale, string> = { id: "Indonesia", en: "English" }
 const GULIR = "gulirBahasa"
 
-export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
+/** Tautan biasa: ganti bahasa memuat ulang halaman, lalu kembali ke posisi gulir yang sama. */
+export function TautanBahasa({ kode, lang, className }: { kode: Locale; lang: Locale; className?: string }) {
   const pathname = usePathname()
+
+  return (
+    <a
+      href={padanan(pathname, kode)}
+      hrefLang={kode}
+      lang={kode}
+      aria-current={kode === lang ? "true" : undefined}
+      onClick={() => {
+        try {
+          sessionStorage.setItem(GULIR, String(window.scrollY))
+        } catch {}
+      }}
+      className={className}
+    >
+      <Bendera kode={kode} />
+      {NAMA[kode]}
+    </a>
+  )
+}
+
+export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
   const menu = useRef<HTMLDetailsElement>(null)
 
   useEffect(() => {
@@ -42,25 +64,14 @@ export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
       <ul className="absolute top-full right-0 mt-3 w-48 overflow-hidden rounded-xl border bg-background p-1 shadow-lg">
         {locales.map((kode) => (
           <li key={kode}>
-            {/* Tautan biasa: ganti bahasa memuat ulang halaman. */}
-            <a
-              href={padanan(pathname, kode)}
-              hrefLang={kode}
-              lang={kode}
-              aria-current={kode === lang ? "true" : undefined}
-              onClick={() => {
-                try {
-                  sessionStorage.setItem(GULIR, String(window.scrollY))
-                } catch {}
-              }}
+            <TautanBahasa
+              kode={kode}
+              lang={lang}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted",
                 kode === lang && "bg-muted font-medium",
               )}
-            >
-              <Bendera kode={kode} />
-              {NAMA[kode]}
-            </a>
+            />
           </li>
         ))}
       </ul>

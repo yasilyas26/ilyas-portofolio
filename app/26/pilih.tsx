@@ -29,7 +29,7 @@ export function Pilih({
     {
       tab: "dasborGrafis",
       nama: "Graphic Designer",
-      isi: "Halaman sementara. Karyanya belum ada.",
+      isi: isi.grafis.karya.length ? `${isi.grafis.karya.length} karya, tentang, dan tools.` : "Halamannya sudah ada. Karyanya belum diisi.",
       gambar: p.grafisGambar,
       aktif: p.grafisAktif,
     },

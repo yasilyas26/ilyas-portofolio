@@ -5,17 +5,17 @@ import { BagianKontak } from "@/components/bagian-kontak"
 import { IkonLogo } from "@/components/ikon-logo"
 import { IsiTentang } from "@/components/isi-tentang"
 import { Linimasa } from "@/components/linimasa"
+import { NamaPutar } from "@/components/nama-putar"
 import { Pameran } from "@/components/pameran"
 import { ProyekFolder } from "@/components/proyek-folder"
-import { BlurFade } from "@/components/ui/blur-fade"
+import { StatusKerja } from "@/components/status-kerja"
+import { TeksJalur } from "@/components/teks-jalur"
+import { TeksNyala } from "@/components/teks-nyala"
 import { GarisLatar } from "@/components/ui/garis-latar"
 import { GulirTujuan } from "@/components/ui/gulir-tujuan"
-import { HeroPointer } from "@/components/ui/hero-pointer"
 import { Reveal } from "@/components/ui/reveal"
-import { SplitText } from "@/components/ui/split-text"
 import { Spotlight } from "@/components/ui/spotlight"
 import { kelasTulisan } from "@/content/font"
-import type { IsiSitus } from "@/content/isi"
 import { dictionaries, type Locale } from "@/content/site"
 import { alamat, type Halaman } from "@/lib/i18n"
 import { getIsi } from "@/lib/isi"
@@ -27,43 +27,12 @@ import { cn } from "@/lib/utils"
 // Sisanya ada di halaman semua proyek.
 const MAKS_PROYEK = 4
 
-// Jadwal animasi judul (detik).
-const MULAI_KETIK = 1.3
-const LANGKAH = 0.05
-
-/** Potongan judul hero. Warnanya mengikuti posisi, fontnya dipilih di /26. */
-type Potongan = { teks: string; kelas: string }
-
-function potong(judul: IsiSitus["beranda"]["judul"], lang: Locale): Potongan[][] {
-  return judul.map(({ awal, awalFont, utama, utamaFont }, b) => [
-    ...(awal[lang]
-      ? [{ teks: awal[lang], kelas: cn("font-light text-muted-foreground", kelasTulisan(awalFont)) }]
-      : []),
-    { teks: utama[lang], kelas: cn(b === judul.length - 1 && "text-primary", kelasTulisan(utamaFont)) },
-  ])
-}
-
-/** Beri tiap potongan judul waktu mulai, supaya diketik berurutan. */
-function jadwalkan(judul: Potongan[][]) {
-  const panjang = judul.flat().map((p) => p.teks.replace(/\s/g, "").length)
-  const mulai = (n: number) =>
-    MULAI_KETIK + panjang.slice(0, n).reduce((a, b) => a + b, 0) * LANGKAH
-  const baris = judul.map((potongan, b) => {
-    const awal = judul.slice(0, b).flat().length
-    return potongan.map((p, i) => ({
-      ...p,
-      delay: mulai(awal + i),
-      bersambung: awal + i < panjang.length - 1,
-    }))
-  })
-  return { baris, selesai: mulai(panjang.length) }
-}
-
 /** `bagian`: langsung digulir ke bagian itu, untuk alamat seperti /en/ui-ux-web/experience. */
 export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halaman }) {
   const t = dictionaries[lang]
   const { beranda, tentang, pengalaman, organisasi, kuliah } = await getIsi()
-  const judul = jadwalkan(potong(beranda.judul, lang))
+  // Baris pertama judul (sapaan) hanya untuk mesin pencari dan pembaca layar, sisanya berjalan di rel.
+  const profesi = beranda.judul.slice(1)
   const semuaProyek = await getProyek()
   const daftarProyek = semuaProyek.slice(0, MAKS_PROYEK)
   const logoProyek = await getLogo(daftarProyek.flatMap((p) => p.teknologi))
@@ -79,63 +48,43 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
       <GulirTujuan bagian={bagian} />
       {/* Dibatasi 64rem: di layar sangat tinggi atau zoom out, foto yang mengikuti tinggi ini tidak ikut membesar. */}
       <div className="flex min-h-[min(100svh,64rem)] flex-col">
-        <section className="relative flex flex-1 overflow-hidden">
-          <Spotlight
-            className="top-0 left-0 md:left-40"
-            fill="var(--primary)"
+        {/* Cahaya paling belakang, lalu nama besar, rel tulisan, dan fotonya paling depan. Geraknya di globals.css (.nama-putar). */}
+        <section className="hero-uiux relative isolate flex flex-1 flex-col overflow-hidden">
+          <Spotlight className="top-0 left-0 -z-10 md:left-40" fill="var(--primary)" />
+          <NamaPutar
+            nama={beranda.nama}
+            className="absolute inset-x-0 top-22 -z-10 grid place-items-center leading-[0.8] font-black tracking-[-0.06em] uppercase select-none sm:top-24"
           />
-          <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-end px-4 pt-[min(71vw+1rem,19rem)] pb-12 sm:pt-32 sm:px-6 lg:px-8">
-            {/* HP: foto mengisi ruang dari bawah navbar sampai judul. Ruangnya dijaga padding atas di pembungkusnya. */}
-            <Image
-              src={beranda.foto.src}
-              alt={`${t.fotoAlt} ${beranda.nama}`}
-              width={beranda.foto.width}
-              height={beranda.foto.height}
-              preload
-              sizes="(min-width: 1024px) 640px, 90vw"
-              className="pointer-events-none absolute right-0 bottom-[calc(22vw+8.5rem)] -z-10 h-[min(88vw,calc(100%-22vw-13rem))] w-auto max-w-none select-none [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%),linear-gradient(to_top_right,transparent_12%,black_32%)] sm:bottom-0 sm:h-[78%] sm:-translate-y-[2%] sm:[mask-image:linear-gradient(to_top,transparent_0,rgb(0_0_0/0.6)_18%,black_42%),linear-gradient(to_top_right,transparent_5%,rgb(0_0_0/0.3)_30%,black_52%)] lg:right-4 lg:h-[86%] lg:-translate-y-[4%]"
+          <div className="blur-fade relative mt-auto lg:-z-10 flex justify-center" style={{ "--delay": "0.9s" } as React.CSSProperties}>
+            <TeksJalur
+              daftar={profesi.map((b, i) => ({
+                teks: b.utama[lang].replace(/[.!]+$/, ""),
+                kelas: cn(i === profesi.length - 1 && "text-primary", kelasTulisan(b.utamaFont)),
+              }))}
+              className="h-auto w-full min-w-[60rem] shrink-0 overflow-visible"
             />
-            <SplitText
-              text={beranda.nama}
-              by="word"
-              delay={0.1}
-              step={0.06}
-              className={cn("max-w-40 text-sm text-muted-foreground sm:max-w-none", kelasTulisan(beranda.namaFont))}
-            />
-            <h1 className="relative mt-4 text-[7.9vw] sm:text-[clamp(2.5rem,4.7vw,4rem)] leading-[1.1] font-semibold tracking-tighter">
-              {judul.baris.map((potongan, b) => (
-                <span key={b} className="block">
-                  {potongan.map((p, n) => (
-                    <SplitText
-                      key={n}
-                      text={p.teks}
-                      typed
-                      bersambung={p.bersambung}
-                      delay={p.delay}
-                      step={LANGKAH}
-                      className={p.kelas}
-                    />
-                  ))}
-                  {b === judul.baris.length - 1 && beranda.statusAktif && beranda.status[lang] && (
-                    <span
-                      className="blur-fade my-2 inline-flex items-center gap-3 rounded-full bg-foreground/10 px-4 py-2 backdrop-blur-md align-middle text-sm leading-normal font-medium tracking-normal whitespace-nowrap sm:ml-2"
-                      style={{ "--delay": `${judul.selesai}s` } as React.CSSProperties}
-                    >
-                      <span aria-hidden className="titik-status" />
-                      {beranda.status[lang]}
-                    </span>
-                  )}
-                </span>
-              ))}
-              <HeroPointer
-                mulai={MULAI_KETIK}
-                selesai={judul.selesai + 0.1}
-                pergi={judul.selesai + 1.5}
-              />
-            </h1>
-            <BlurFade delay={3}>
-              <div className="mt-8 border-t" />
-            </BlurFade>
+          </div>
+          <Image
+            src={beranda.foto.src}
+            alt={`${t.fotoAlt} ${beranda.nama}`}
+            width={beranda.foto.width}
+            height={beranda.foto.height}
+            preload
+            sizes="(min-width: 640px) 560px, 90vw"
+            className="hero-foto pointer-events-none absolute left-1/2 -z-10 w-auto max-w-none -translate-x-1/2 select-none"
+          />
+          <div className="mx-auto flex w-full max-w-[90rem] items-end justify-between gap-x-10 gap-y-5 px-4 pt-4 pb-10 max-lg:flex-col max-lg:items-center max-lg:text-center sm:px-8">
+            <div className="blur-fade" style={{ "--delay": "0.7s" } as React.CSSProperties}>
+              <h1 className="text-lg text-muted-foreground font-bold tracking-tight sm:text-2xl lg:max-w-64 2xl:max-w-none text-balance">
+                {beranda.nama}
+                <span className="sr-only">. {beranda.judul.map((b) => `${b.awal[lang]} ${b.utama[lang]}`).join(" ")}</span>
+              </h1>
+            </div>
+            {beranda.statusAktif && beranda.status[lang] && (
+              <div className="blur-fade shrink-0" style={{ "--delay": "0.9s" } as React.CSSProperties}>
+                <StatusKerja teks={beranda.status[lang]} />
+              </div>
+            )}
           </div>
         </section>
 
@@ -170,21 +119,16 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
       )}
 
       {tentang.keahlian.length > 0 && <section className="mx-auto grid max-w-6xl gap-x-10 gap-y-12 px-4 pt-28 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
-        <Reveal>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{tentang.judulKeahlian[lang]}</h2>
-          <p className="mt-4 max-w-sm text-lg text-muted-foreground">{tentang.pesanKeahlian[lang]}</p>
-        </Reveal>
+        <div>
+          <TeksNyala as="h2" teks={tentang.judulKeahlian[lang]} className="text-3xl font-semibold tracking-tight sm:text-4xl" />
+          <TeksNyala teks={tentang.pesanKeahlian[lang]} className="mt-4 max-w-sm text-lg text-muted-foreground" />
+        </div>
         <ul className="border-t">
           {tentang.keahlian.map((k, i) => (
-            <Reveal
-              as="li"
-              key={i}
-              delay={i * 0.1}
-              className="grid gap-x-8 gap-y-2 border-b py-6 sm:grid-cols-2"
-            >
-              <h3 className="text-xl font-medium tracking-tight">{k.nama[lang]}</h3>
-              <p className="text-muted-foreground">{k.isi[lang]}</p>
-            </Reveal>
+            <li key={i} className="grid gap-x-8 gap-y-2 border-b py-6 sm:grid-cols-2">
+              <TeksNyala as="h3" teks={k.nama[lang]} className="text-xl font-medium tracking-tight" />
+              <TeksNyala teks={k.isi[lang]} className="text-muted-foreground" />
+            </li>
           ))}
         </ul>
       </section>}
@@ -199,9 +143,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
       </div>
 
       <section id="tentang" className="mx-auto max-w-6xl px-4 pt-28 sm:px-6 lg:px-8">
-        <Reveal>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{tentang.judul[lang]}</h2>
-        </Reveal>
+        <TeksNyala as="h2" teks={tentang.judul[lang]} className="text-3xl font-semibold tracking-tight sm:text-4xl" />
         <IsiTentang lang={lang} />
       </section>
 

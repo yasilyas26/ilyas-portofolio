@@ -1,8 +1,11 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
+import { GulirKembali } from "@/components/gulir-kembali"
 import { HitungKunjungan } from "@/components/hitung-kunjungan"
 import { KabarBaru } from "@/components/kabar-baru"
 import { Providers } from "@/components/layout/providers"
+import { Preloader } from "@/components/preloader"
 import { dictionaries, isLocale, locales } from "@/content/site"
 import { kelasFont } from "@/lib/font"
 import { getIsi } from "@/lib/isi"
@@ -58,6 +61,9 @@ export default async function RootLayout({
           }}
         />
         <HitungKunjungan />
+        <Suspense>
+          <GulirKembali />
+        </Suspense>
         <Providers>
           <a
             href="#konten"
@@ -65,7 +71,7 @@ export default async function RootLayout({
           >
             {t.langsungKeKonten}
           </a>
-          {children}
+          <Preloader>{children}</Preloader>
           <KabarBaru {...t.kabarBaru} />
         </Providers>
       </body>

@@ -33,15 +33,44 @@ export type IsiSitus = {
     uiuxPesan: DuaBahasa
     grafisAktif: boolean
     grafisGambar: string
+    grafisGambarEn: string
     grafisKeterangan: DuaBahasa
     grafisStatus: DuaBahasa
     grafisPesan: DuaBahasa
   }
-  /** Halaman sementara portofolio Graphic Designer. */
-  grafis: { judul: DuaBahasa; pesan: DuaBahasa }
+  /** Portofolio Graphic Designer. */
+  grafis: {
+    /** Judul besar di hero. Titik berwarnanya ditambahkan otomatis. */
+    judul: DuaBahasa
+    /** Tulisan kecil di atas judul, dan nama besar di sampul PDF. */
+    nama: string
+    /** Kata khususnya, seperti "[foto]" dan "_kata_", dijelaskan di components/tentang-grafis.tsx. */
+    tentang: DuaBahasa
+    keahlian: { nama: DuaBahasa }[]
+    tools: string[]
+    /** Tempat dan klien di pita menyilang. Terpisah dari deretan logo di beranda UI/UX. */
+    /** `jenis`: magang, freelance, atau organisasi. Tampil kecil di bawah namanya. */
+    perusahaan: { nama: string; logo: string; jenis: DuaBahasa }[]
+    /** Pilihan untuk `ket` tiap karya di /26. */
+    tempat: { nama: DuaBahasa }[]
+    karya: {
+      nama: DuaBahasa
+      /** Tempat atau klien. Di PDF, karya kecil dikelompokkan menurut ini. */
+      ket: DuaBahasa
+      gambar: { src: string; width: number; height: number }
+      /** Kosong kalau karyanya gambar saja. Kalau diisi, `gambar` jadi sampulnya. */
+      video: string
+      /** Rincian untuk PDF (app/26/lembar-pdf.tsx). Peran dan tujuannya tampil juga di web. */
+      peran: DuaBahasa
+      tujuan: DuaBahasa
+      tools: string[]
+    }[]
+    /** Video dengan jumlah tayangannya, misalnya "24.3k". Dijumlahkan juga per segmen. Tanpa sampul, hanya angkanya yang dihitung. */
+    pencapaianKet: DuaBahasa
+    pencapaian: { nama: DuaBahasa; segmen: string; tayangan: string; gambar: { src: string; width: number; height: number }; video: string }[]
+  }
   beranda: {
     nama: string
-    namaFont: string
     /** Nama pendek di navbar. */
     panggilan: string
     /** Judul tab di beranda, dan akhiran judul tab di halaman lain. */
@@ -119,27 +148,67 @@ export const isiBawaan: IsiSitus = {
     judulAksen: dua("yang mana?", "do you want to see?"),
     judulAksenFont: "",
     uiuxAktif: true,
-    uiuxGambar: "/map/uiux-id.webp",
-    uiuxGambarEn: "/map/uiux-en.webp",
+    uiuxGambar: "/map/uiux-hero-id.webp",
+    uiuxGambarEn: "/map/uiux-hero-en.webp",
     uiuxKeterangan: dua("Aplikasi dan website", "Apps and websites"),
     uiuxStatus: dua("Segera kembali", "Back soon"),
     uiuxPesan: dua("Sedang diperbarui", "Being updated"),
     grafisAktif: false,
-    grafisGambar: "/map/grafis.webp",
+    grafisGambar: "/map/grafis-hero-id.webp",
+    grafisGambarEn: "/map/grafis-hero-en.webp",
     grafisKeterangan: dua("Desain grafis", "Graphic design"),
     grafisStatus: dua("Segera hadir", "Coming soon"),
     grafisPesan: dua("Under construction"),
   },
   grafis: {
-    judul: dua("Under Construction"),
-    pesan: dua(
-      "Portofolio desain grafis saya masih disiapkan. Sementara itu, silakan lihat karya UI/UX dan web saya.",
-      "My graphic design portfolio is still being prepared. In the meantime, have a look at my UI/UX and web work.",
+    judul: dua("portofolio kreatif", "creative portfolio"),
+    nama: "Muhammad Ilyas Fakhri Prasetyo",
+    tentang: dua(
+      "Hai. Saya Ilyas, seorang Graphic Designer yang tertarik membuat [bentuk] ide menjadi [karya] _visual_.",
+      "Hi. I'm Ilyas, a graphic designer who enjoys turning [bentuk] ideas into [karya] _visuals_.",
     ),
+    keahlian: [
+      { nama: dua("Desain grafis", "Graphic design") },
+      { nama: dua("Motion design") },
+      { nama: dua("Edit video", "Video editing") },
+    ],
+    tools: ["Adobe Illustrator", "Adobe Photoshop", "Adobe Premiere Pro", "Adobe After Effects", "CapCut", "Figma"],
+    perusahaan: [
+      { nama: "MSI", logo: "/perusahaan/msi.webp", jenis: dua("Magang", "Internship") },
+      { nama: "Dewarangga", logo: "/perusahaan/dewarangga.webp", jenis: dua("Magang", "Internship") },
+      { nama: "Warna Warni Inklusi", logo: "/perusahaan/warna-warni-inklusi.webp", jenis: dua("Freelance") },
+      { nama: "Langgam Wiraga", logo: "/perusahaan/langgam-wiraga.webp", jenis: dua("Freelance") },
+      { nama: "HIMEDIA", logo: "/perusahaan/himedia.webp", jenis: dua("Organisasi", "Organisation") },
+    ],
+    tempat: [{ nama: dua("MSI Indonesia") }, { nama: dua("HIMEDIA") }, { nama: dua("Warna Warni Inklusi") }, { nama: dua("Langgam Wiraga") }],
+    karya: [
+      { nama: dua("Dirgahayu Republik Indonesia ke-81", "Indonesia's 81st Independence Day"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-hut-ri-81.webp", width: 1080, height: 1920 }, video: "", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Claw 8 EX AI+: Video Pembuka", "Claw 8 EX AI+: Opening Video"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-claw-video-pembuka.webp", width: 1280, height: 720 }, video: "/grafis/msi-claw-video-pembuka.mp4", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Prestige Series"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-prestige-series.webp", width: 1080, height: 1350 }, video: "", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Claw 8 EX AI+: Grip and Game"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-claw-grip-and-game.webp", width: 1080, height: 1920 }, video: "", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Claw 8 EX AI+: Performa", "Claw 8 EX AI+: Performance"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-claw-video-performa.webp", width: 1280, height: 720 }, video: "/grafis/msi-claw-video-performa.mp4", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Slim, Secure, Stylish"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-slim-secure-stylish.webp", width: 1080, height: 1920 }, video: "", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Claw 8 EX AI+: Cooler Boost HyperFlow"), ket: dua("MSI Indonesia"), gambar: { src: "/grafis/msi-claw-hyperflow.webp", width: 1080, height: 1920 }, video: "", peran: dua("Graphic Designer Intern"), tujuan: dua(""), tools: [] },
+      { nama: dua("Multimedia Berprestasi"), ket: dua("HIMEDIA"), gambar: { src: "/grafis/himedia-multimedia-berprestasi.webp", width: 1080, height: 1350 }, video: "", peran: dua(""), tujuan: dua(""), tools: [] },
+      { nama: dua("Rekap Dokumentasi Himaday PKKMB 2025", "Himaday PKKMB 2025 Recap"), ket: dua("HIMEDIA"), gambar: { src: "/grafis/himedia-himaday-pkkmb.webp", width: 1080, height: 1350 }, video: "", peran: dua(""), tujuan: dua(""), tools: [] },
+      { nama: dua("Perkenalan Divisi Sekretaris: Ketua", "Secretary Division Intro: Head"), ket: dua("HIMEDIA"), gambar: { src: "/grafis/himedia-sekretaris-ketua.webp", width: 1080, height: 1350 }, video: "", peran: dua(""), tujuan: dua(""), tools: [] },
+      { nama: dua("Perkenalan Divisi Sekretaris: Anggota", "Secretary Division Intro: Member"), ket: dua("HIMEDIA"), gambar: { src: "/grafis/himedia-sekretaris-anggota.webp", width: 1080, height: 1350 }, video: "", peran: dua(""), tujuan: dua(""), tools: [] },
+      { nama: dua("Opening Bumper"), ket: dua("Warna Warni Inklusi"), gambar: { src: "/grafis/warna-warni-opening-bumper.webp", width: 1280, height: 720 }, video: "/grafis/warna-warni-opening-bumper.mp4", peran: dua(""), tujuan: dua(""), tools: [] },
+      { nama: dua("Animasi Peta Dunia", "World Map Animation"), ket: dua("Warna Warni Inklusi"), gambar: { src: "/grafis/warna-warni-peta-dunia.webp", width: 1280, height: 720 }, video: "/grafis/warna-warni-peta-dunia.mp4", peran: dua(""), tujuan: dua(""), tools: [] },
+      { nama: dua("Opening Bumper"), ket: dua("Langgam Wiraga"), gambar: { src: "/grafis/langgam-opening-bumper.webp", width: 1280, height: 720 }, video: "/grafis/langgam-opening-bumper.mp4", peran: dua(""), tujuan: dua(""), tools: [] },
+    ],
+    pencapaianKet: dua("Tayangan video dari masa magang saya di MSI Indonesia.", "Video views from my internship at MSI Indonesia."),
+    pencapaian: [
+      { nama: dua("Teaser 1"), segmen: "Teaser Claw 8 EX AI+", tayangan: "1m", gambar: { src: "", width: 0, height: 0 }, video: "" },
+      { nama: dua("Prestige 14 Flip AI+"), segmen: "MSI Class", tayangan: "914k", gambar: { src: "", width: 0, height: 0 }, video: "" },
+      { nama: dua("Teaser 2"), segmen: "Teaser Claw 8 EX AI+", tayangan: "810k", gambar: { src: "", width: 0, height: 0 }, video: "" },
+      { nama: dua("Low - High Resolution"), segmen: "", tayangan: "24.3k", gambar: { src: "/grafis/msi-low-high-resolution.webp", width: 720, height: 1280 }, video: "/grafis/msi-low-high-resolution.mp4" },
+      { nama: dua("ASMR Laptop 100 Juta"), segmen: "", tayangan: "22.2k", gambar: { src: "/grafis/msi-asmr-laptop.webp", width: 720, height: 1280 }, video: "/grafis/msi-asmr-laptop.mp4" },
+      { nama: dua("Mg-Al Alloy Chassis"), segmen: "MSI Class", tayangan: "5,144", gambar: { src: "", width: 0, height: 0 }, video: "" },
+    ],
   },
   beranda: {
     nama: "Muhammad Ilyas Fakhri Prasetyo",
-    namaFont: "geist-mono",
     panggilan: "Ilyas",
     judulSitus: "Ilyas's Portfolio",
     foto: { src: "/ilyas.webp", width: 772, height: 882 },
@@ -172,7 +241,7 @@ export const isiBawaan: IsiSitus = {
     bio: dua(
       `Saya mahasiswa Teknologi Rekayasa Multimedia yang berfokus pada perancangan UI/UX serta pengembangan web dan perangkat lunak.
 
-Saya memulai karier di bidang desain grafis. Sejak akhir 2021, saya telah menjalani tiga program magang di bidang desain dan komunikasi, terakhir di PT MSI Computer Indonesia. Sejak 2023, saya juga menerima proyek sebagai pekerja lepas.
+Saya memulai karier di bidang desain grafis. Sejak akhir 2021, saya telah menjalani tiga program magang di bidang desain dan komunikasi, terakhir di PT MSI Computer Indonesia. Sejak 2023, saya juga menerima proyek sebagai freelancer.
 
 Dari desain grafis, saya memperluas keahlian ke UI/UX, kemudian ke pengembangan web. Dengan latar belakang tersebut, saya dapat menangani sebuah aplikasi dari tahap perancangan hingga siap digunakan.
 
@@ -234,7 +303,7 @@ I learn quickly, work efficiently, and take the initiative when something needs 
       {
         nama: dua("Desain grafis, motion, dan video", "Graphic, motion, and video"),
         isi: dua(
-          "Mengerjakan desain grafis, motion, dan video untuk perusahaan, klien lepas, dan acara kampus.",
+          "Mengerjakan desain grafis, motion, dan video untuk perusahaan, klien freelance, dan acara kampus.",
           "Producing graphic design, motion, and video for companies, freelance clients, and campus events.",
         ),
       },
@@ -321,7 +390,7 @@ I learn quickly, work efficiently, and take the initiative when something needs 
     instagram: "",
     judul: dua("Tertarik bekerja sama?", "Want to work together?"),
     pesan: dua(
-      "Saya terbuka untuk pekerjaan dan proyek lepas. Kirim email, atau sapa saya di LinkedIn.",
+      "Saya terbuka untuk pekerjaan dan proyek freelance. Kirim email, atau sapa saya di LinkedIn.",
       "I'm open to jobs and freelance projects. Send me an email, or say hi on LinkedIn.",
     ),
     cv: "",

@@ -1,13 +1,13 @@
 "use client"
 
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
-import { useEffect, useState, useTransition } from "react"
+import { createContext, useContext, useEffect, useState, useTransition } from "react"
 import { FONT, FONT_TULISAN } from "@/content/font"
 import type { DuaBahasa, IsiSitus } from "@/content/isi"
-import { SKEMA, type Kolom, type RujukanBerkas, type Skema } from "@/lib/skema-isi"
+import { KELOMPOK_GRAFIS, SKEMA, type KelompokGrafis, type Kolom, type RujukanBerkas, type Skema } from "@/lib/skema-isi"
 import { cn } from "@/lib/utils"
 import { simpanIsi, type Hasil } from "./actions"
-import { kolom, tombol, tombolGaris } from "./gaya"
+import { isiKartu, kolom, tombol, tombolGaris } from "./gaya"
 import { IsianTeknologi } from "./isian-teknologi"
 import { useKonfirmasi } from "./konfirmasi"
 import { perkecil } from "./perkecil"
@@ -68,6 +68,17 @@ function keKiriman(skema: Skema, isian: Isian, berkas: Blob[]): Isian {
 }
 
 const judulButir = (v: unknown) => (typeof v === "string" ? v : ((v as DuaBahasa)?.id ?? ""))
+
+/** Seluruh isian formulirnya, untuk kolom yang pilihannya diambil dari daftar lain. */
+const SemuaIsian = createContext<Isian>({})
+
+/** Alamat gambar pertama di satu baris daftar, untuk pratinjau kecil di judulnya. */
+function gambarButir(skema: Skema, isi: Isian): string {
+  const nama = Object.keys(skema).find((n) => skema[n].jenis === "foto" || skema[n].jenis === "gambar")
+  const v = nama && isi[nama]
+  if (!v) return ""
+  return berkasBaru(v) ? v.url : typeof v === "string" ? v : (v as Foto).src
+}
 
 function Petunjuk({ k }: { k: Kolom }) {
   return k.petunjuk ? <span className="mt-1 block text-muted-foreground">{k.petunjuk}</span> : null
@@ -175,10 +186,23 @@ function DaftarButir({
       <ul className="mt-3 space-y-3">
         {nilai.map((b, i) => {
           const judul = judulButir(b.isi[k.judul]) || `Nomor ${i + 1}`
+          const sub = k.sub && judulButir(b.isi[k.sub])
+          const gambar = gambarButir(k.butir, b.isi)
           return (
             <li key={b.kunci} className="rounded-xl border">
               <details open={b.baru}>
-                <summary className="cursor-pointer px-4 py-3 text-base font-medium">{judul}</summary>
+                <summary className="cursor-pointer px-4 py-3 text-base font-medium">
+                  <span className="ml-1 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-3 align-middle">
+                    {gambar && (
+                      // eslint-disable-next-line @next/next/no-img-element -- bisa berupa file yang belum diupload
+                      <img src={gambar} alt="" loading="lazy" className={cn(isiKartu, "size-10 shrink-0 rounded-lg object-contain")} />
+                    )}
+                    <span className="min-w-0">
+                      {judul}
+                      {sub && <span className="block text-sm font-normal text-muted-foreground">{sub}</span>}
+                    </span>
+                  </span>
+                </summary>
                 <div className="space-y-5 px-4 pb-4">
                   <Isi
                     skema={k.butir}
@@ -242,7 +266,8 @@ function PilihTeks({
 }) {
   // Inggris yang kosong berarti sama dengan Indonesia.
   const cocok = pilihan.findIndex((p) => p.id === nilai.id && p.en === (nilai.en || nilai.id))
-  const [sendiri, setSendiri] = useState(cocok < 0)
+  const [tulis, setTulis] = useState(false)
+  const sendiri = tulis || cocok < 0
 
   return (
     <div className="space-y-3">
@@ -252,13 +277,13 @@ function PilihTeks({
           value={sendiri ? "sendiri" : cocok}
           onChange={(e) => {
             const p = pilihan[Number(e.target.value)]
-            setSendiri(!p)
+            setTulis(!p)
             if (p) ubah(p)
           }}
           className={`${kolom} cursor-pointer`}
         >
           {pilihan.map((p, i) => (
-            <option key={p.id} value={i} className="bg-background text-foreground">
+            <option key={i} value={i} className="bg-background text-foreground">
               {p.id === p.en ? p.id : `${p.id} / ${p.en}`}
             </option>
           ))}
@@ -274,6 +299,7 @@ function PilihTeks({
 }
 
 function KolomIsian({ k, nilai, ubah }: { k: Kolom; nilai: unknown; ubah: (v: unknown) => void }) {
+  const semua = useContext(SemuaIsian)
   switch (k.jenis) {
     case "daftar":
       return <DaftarButir k={k} nilai={nilai as Butir[]} ubah={ubah} />
@@ -377,7 +403,7 @@ function KolomIsian({ k, nilai, ubah }: { k: Kolom; nilai: unknown; ubah: (v: un
       onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => ganti(e.target.value),
     }
     if (baris) return <textarea rows={baris} {...atribut} />
-    return <input type={k.jenis === "tautan" ? "url" : k.jenis === "email" ? "email" : "text"} {...atribut} />
+    return <input type={k.jenis === "tautan" && !k.video ? "url" : k.jenis === "email" ? "email" : "text"} {...atribut} />
   }
 
   if (k.jenis === "teks" && k.dua) {
@@ -397,9 +423,15 @@ function KolomIsian({ k, nilai, ubah }: { k: Kolom; nilai: unknown; ubah: (v: un
         <Petunjuk k={k} />
       </div>
     )
-    if (!k.pilihan) return isiannya
+    const pilihan = k.pilihDari
+      ? (semua[k.pilihDari] as Butir[])
+          .map((b) => b.isi.nama as DuaBahasa)
+          .filter((n) => n.id)
+          .map((n) => ({ id: n.id, en: n.en || n.id }))
+      : k.pilihan
+    if (!pilihan) return isiannya
     return (
-      <PilihTeks label={k.label} petunjuk={k.petunjuk} pilihan={k.pilihan} nilai={{ id, en }} ubah={ubah}>
+      <PilihTeks label={k.label} petunjuk={k.petunjuk} pilihan={pilihan} nilai={{ id, en }} ubah={ubah}>
         {isiannya}
       </PilihTeks>
     )
@@ -413,20 +445,28 @@ function KolomIsian({ k, nilai, ubah }: { k: Kolom; nilai: unknown; ubah: (v: un
   )
 }
 
-function Isi({ skema, isian, ubah }: { skema: Skema; isian: Isian; ubah: (v: Isian) => void }) {
-  const tampil = Object.entries(skema).filter(([, k]) => !k.saat || isian[k.saat.kolom] === k.saat.nilai)
+/** `hanya`: nama kolom yang ditampilkan. Tanpa itu, semuanya. */
+function Isi({ skema, isian, ubah, hanya }: { skema: Skema; isian: Isian; ubah: (v: Isian) => void; hanya?: readonly string[] }) {
+  const tampil = Object.entries(skema).filter(
+    ([nama, k]) => (!hanya || hanya.includes(nama)) && (!k.saat || isian[k.saat.kolom] === k.saat.nilai),
+  )
   return tampil.map(([nama, k]) => (
     <KolomIsian key={nama} k={k} nilai={isian[nama]} ubah={(v) => ubah({ ...isian, [nama]: v })} />
   ))
 }
 
+/** Bagian halaman Graphic Designer yang sedang dibuka di formulirnya. */
+type Kelompok = { buka: KelompokGrafis; setBuka: (id: KelompokGrafis) => void }
+
 function Formulir({
   bagian,
+  kelompok,
   nilai,
   hasil,
   setHasil,
 }: {
   bagian: keyof IsiSitus
+  kelompok?: Kelompok
   nilai: Isian
   hasil: Hasil
   setHasil: (h: Hasil) => void
@@ -436,6 +476,7 @@ function Formulir({
   const [berubah, setBerubah] = useState(false)
   const [proses, mulai] = useTransition()
   const tanya = useKonfirmasi()
+  const terbuka = kelompok && KELOMPOK_GRAFIS.find((g) => g.id === kelompok.buka)
 
   useEffect(() => {
     if (!berubah) return
@@ -479,8 +520,29 @@ function Formulir({
         <h2 className="text-2xl font-semibold tracking-tight">{nama}</h2>
         <p className="mt-1 text-muted-foreground">{pesan}</p>
       </header>
+      {kelompok && (
+        <div role="group" aria-label="Bagian halaman" className="flex flex-wrap gap-2 border-b pb-5">
+          {KELOMPOK_GRAFIS.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              aria-pressed={g.id === kelompok.buka}
+              onClick={() => kelompok.setBuka(g.id)}
+              className={cn(
+                "min-h-10 cursor-pointer rounded-full px-4 text-sm font-bold transition-colors",
+                g.id === kelompok.buka ? "bg-primary text-primary-foreground" : cn(isiKartu, "hover:text-primary"),
+              )}
+            >
+              {g.nama}
+            </button>
+          ))}
+        </div>
+      )}
+      {terbuka && "pesan" in terbuka && <p className="text-sm text-muted-foreground">{terbuka.pesan}</p>}
+      <SemuaIsian value={isian}>
       <fieldset disabled={proses} className="min-w-0 space-y-6">
         <Isi
+          hanya={terbuka?.kolom}
           skema={skema}
           isian={isian}
           ubah={(v) => {
@@ -490,6 +552,7 @@ function Formulir({
           }}
         />
       </fieldset>
+      </SemuaIsian>
       <div className={cn(
           "flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border bg-background p-3 dark:bg-muted",
           // Menempel hanya kalau ada yang perlu disimpan, supaya tidak menutupi isian.
@@ -507,9 +570,9 @@ function Formulir({
 }
 
 /** Formulir satu bagian. Diisi ulang dari server begitu data tersimpannya berubah. */
-export function EditorBagian({ bagian, nilai }: { bagian: keyof IsiSitus; nilai: IsiSitus[keyof IsiSitus] }) {
+export function EditorBagian({ bagian, nilai, kelompok }: { bagian: keyof IsiSitus; nilai: IsiSitus[keyof IsiSitus]; kelompok?: Kelompok }) {
   const [hasil, setHasil] = useState<Hasil>(null)
   return (
-    <Formulir key={JSON.stringify(nilai)} bagian={bagian} nilai={nilai} hasil={hasil} setHasil={setHasil} />
+    <Formulir key={JSON.stringify(nilai)} bagian={bagian} kelompok={kelompok} nilai={nilai} hasil={hasil} setHasil={setHasil} />
   )
 }

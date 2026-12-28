@@ -1,22 +1,32 @@
 import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
+import { MapMiring } from "@/components/map-miring"
 import { TautanMuat } from "@/components/tautan-muat"
 import { cn } from "@/lib/utils"
 
-/** Pilihan portofolio berbentuk map, dengan gambar di belakangnya. Bentuk dan warnanya di globals.css (.map-pilih). */
+/** Potongan bagian situs yang terselip di map. */
+type Berkas = { nama: string; gambar: string; href: string }
+
+/**
+ * Pilihan portofolio berbentuk map kaca. Saat disorot, tutupnya merebah dan berkasnya mengipas keluar:
+ * tutupnya membuka portofolio, berkasnya langsung ke bagian itu. Bentuk dan geraknya di globals.css (.map-pilih).
+ */
 export function MapPortofolio({
   href,
   gambar,
+  berkas,
   tab,
   judul,
   keterangan,
   gelap,
   nonaktif,
   className,
-  classLayar,
 }: {
   href: string
+  /** Berkas paling depan, di tengah. */
   gambar?: string
+  /** Paling banyak dua, di kiri dan kanan. */
+  berkas: Berkas[]
   /** Teks kecil di tab kanan atas. Kalau kosong, isinya tombol panah. */
   tab?: string
   judul: string
@@ -25,35 +35,58 @@ export function MapPortofolio({
   /** Abu-abu dan tidak bisa diklik. */
   nonaktif?: boolean
   className?: string
-  classLayar?: string
 }) {
-  const gaya = cn("map-pilih", gelap ? "map-gelap" : "map-terang", nonaktif && "map-nonaktif", className)
-  const isi = (
+  const badan = (
     <>
-      <span aria-hidden className="map-belakang">
-        {gambar && (
-          <Image src={gambar} alt="" fill preload sizes="(min-width: 768px) 384px, 92vw" className="object-cover object-top" />
+      <span aria-hidden className="map-belakang" />
+      <span className="map-depan">
+        <span aria-hidden className="map-kaca" />
+        <span aria-hidden className="map-tepi" />
+        {tab ? (
+          <span className="map-tab">{tab}</span>
+        ) : (
+          <span aria-hidden className="map-tab map-panah">
+            <ArrowUpRight className="size-4" />
+          </span>
         )}
-      </span>
-      <span aria-hidden className="map-depan" />
-      {tab ? (
-        <span className="map-tab">{tab}</span>
-      ) : (
-        <span aria-hidden className="map-tab map-panah">
-          <ArrowUpRight className="size-4" />
+        <span className="map-tulisan">
+          <span className="map-judul">{judul}</span>
+          <span className="mt-1 block text-sm opacity-80">{keterangan}</span>
         </span>
-      )}
-      <span className="absolute inset-x-[8%] bottom-[10%]">
-        <span className="map-judul">{judul}</span>
-        <span className="mt-1 block text-sm opacity-70">{keterangan}</span>
       </span>
     </>
   )
+  const foto = (src: string) => (
+    <Image src={src} alt="" fill preload sizes="(min-width: 768px) 260px, 55vw" className="object-cover object-top" />
+  )
 
-  if (nonaktif) return <div className={gaya}>{isi}</div>
   return (
-    <TautanMuat href={href} className={gaya} classLayar={classLayar}>
-      {isi}
-    </TautanMuat>
+    <MapMiring className={cn(gelap ? "map-gelap" : "map-terang", nonaktif && "map-nonaktif", className)}>
+      {nonaktif ? (
+        badan
+      ) : (
+        <TautanMuat href={href} className="map-tautan">
+          {badan}
+        </TautanMuat>
+      )}
+      {berkas.slice(0, 2).map((b, i) => {
+        const gaya = cn("map-berkas", i ? "map-kanan" : "map-kiri")
+        return nonaktif ? (
+          <span key={b.gambar} aria-hidden className={gaya}>
+            {foto(b.gambar)}
+          </span>
+        ) : (
+          <TautanMuat key={b.gambar} ringan href={b.href} className={gaya}>
+            {foto(b.gambar)}
+            <span className="map-nama">{b.nama}</span>
+          </TautanMuat>
+        )
+      })}
+      {gambar && (
+        <span aria-hidden className="map-berkas map-tengah">
+          {foto(gambar)}
+        </span>
+      )}
+    </MapMiring>
   )
 }

@@ -15,7 +15,7 @@ import { TANPA_ANIMASI } from "@/lib/transisi"
 // Sisanya lewat tautan "Semua proyek".
 const MAKS_PROYEK = 4
 
-async function tahun() {
+export async function tahun() {
   "use cache"
   return new Date().getFullYear()
 }

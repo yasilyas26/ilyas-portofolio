@@ -5,6 +5,7 @@ import { baca, tulis } from "@/lib/simpanan"
 
 const FILE = "situs.json"
 export const TAG_ISI = "isi"
+const GAMBAR_LAMA = ["/map/uiux-id.webp", "/map/uiux-en.webp", "/map/grafis.webp"]
 
 /** Data terbaru, tanpa cache. Bagian yang belum pernah disimpan memakai isi bawaan. */
 export async function bacaIsi(): Promise<IsiSitus> {
@@ -15,6 +16,14 @@ export async function bacaIsi(): Promise<IsiSitus> {
   ) as IsiSitus
   // Judul yang disimpan versi lama belum punya font.
   isi.beranda.judul = isi.beranda.judul.map((b, i) => ({ ...isiBawaan.beranda.judul[i], ...b }))
+  // Karya yang disimpan versi lama belum punya rincian untuk PDF.
+  const kosong = { video: "", peran: { id: "", en: "" }, tujuan: { id: "", en: "" }, tools: [] }
+  isi.grafis.karya = isi.grafis.karya.map((k) => ({ ...kosong, ...k }))
+  isi.grafis.perusahaan = isi.grafis.perusahaan.map((p) => ({ ...p, jenis: p.jenis ?? { id: "", en: "" } }))
+  isi.grafis.pencapaian = isi.grafis.pencapaian.map((p) => ({ ...p, segmen: p.segmen ?? "" }))
+  // Gambar kartu bawaan versi lama diganti tangkapan layar hero yang baru. Gambar yang diunggah sendiri tetap.
+  for (const kolom of ["uiuxGambar", "uiuxGambarEn", "grafisGambar"] as const)
+    if (GAMBAR_LAMA.includes(isi.portofolio[kolom])) isi.portofolio[kolom] = isiBawaan.portofolio[kolom]
   return isi
 }
 

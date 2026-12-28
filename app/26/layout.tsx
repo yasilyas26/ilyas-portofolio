@@ -9,6 +9,7 @@ import { bacaKunjungan } from "@/lib/kunjungan"
 import { bacaLogoKhusus, gabungLogo } from "@/lib/logo-khusus"
 import { bacaProyek } from "@/lib/proyek"
 import { bisaMenyimpan } from "@/lib/simpanan"
+import { SITUS } from "@/lib/situs"
 import { FormMasuk } from "./form-masuk"
 import { latarPanel } from "./gaya"
 import { LogoTeknologi } from "./isian-teknologi"
@@ -31,7 +32,12 @@ async function IsiPanel() {
         terminal, lalu nyalakan ulang server.
       </p>
     )
-  if (!masuk) return <FormMasuk />
+  if (!masuk)
+    return (
+      <Konfirmasi>
+        <FormMasuk />
+      </Konfirmasi>
+    )
   const [proyek, isi, kunjungan, changelog, khusus] = await Promise.all([
     bacaProyek(),
     bacaIsi(),
@@ -40,13 +46,13 @@ async function IsiPanel() {
     bacaLogoKhusus(),
   ])
   const logo = gabungLogo(
-    [...proyek.flatMap((p) => p.teknologi), ...isi.tentang.kelompokSkill.flatMap((k) => k.isi)],
+    [...proyek.flatMap((p) => p.teknologi), ...isi.grafis.tools, ...isi.tentang.kelompokSkill.flatMap((k) => k.isi)],
     khusus,
   )
   return (
     <LogoTeknologi value={logo}>
       <Konfirmasi>
-        <Panel proyek={proyek} isi={isi} kunjungan={kunjungan} changelog={changelog} siapSimpan={bisaMenyimpan()} />
+        <Panel proyek={proyek} isi={isi} kunjungan={kunjungan} changelog={changelog} siapSimpan={bisaMenyimpan()} situs={SITUS} />
       </Konfirmasi>
     </LogoTeknologi>
   )

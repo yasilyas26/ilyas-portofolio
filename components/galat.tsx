@@ -8,7 +8,7 @@ const MAP =
   "M14 0H62c7 0 12 2 17 8l10 10c4 4 8 6 14 6H248a14 14 0 0 1 14 14V136a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14V14A14 14 0 0 1 14 0Z"
 
 /** Map kaca dengan isi yang menyembul dari dalamnya. Gayanya di globals.css (.galat-map). */
-export function MapGalat({ children }: { children: React.ReactNode }) {
+function MapGalat({ children }: { children: React.ReactNode }) {
   return (
     <div aria-hidden className="galat-map">
       <div className="galat-belakang" />

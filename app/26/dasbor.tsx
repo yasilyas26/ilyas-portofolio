@@ -1,16 +1,18 @@
 "use client"
 
-import { ArrowUpRight, Briefcase, Check, FolderOpen, ListChecks, Plus, Users, type LucideIcon } from "lucide-react"
+import { Briefcase, Check, ExternalLink, FolderOpen, ListChecks, Plus, Users } from "lucide-react"
 import Image from "next/image"
 import { daftarCv, type IsiSitus } from "@/content/isi"
 import type { Proyek } from "@/content/proyek"
-import { dictionaries } from "@/content/site"
 import type { Changelog as DataChangelog } from "@/lib/changelog"
+import { alamat } from "@/lib/i18n"
 import type { Kunjungan } from "@/lib/kunjungan"
 import { cn } from "@/lib/utils"
 import { aturTampil } from "./actions"
 import { Changelog } from "./changelog"
+import { Angka, BagianHalaman, KartuStatus } from "./bagian-dasbor"
 import { isiKartu, kartu, tombolGaris, WARNA } from "./gaya"
+import type { Tab } from "./menu"
 import { SaklarTampil, useAksi } from "./panel-proyek"
 import { Pengunjung } from "./pengunjung"
 
@@ -25,25 +27,6 @@ const SYARAT: { nama: string; ada: (p: Proyek) => boolean }[] = [
   { nama: "Inggris", ada: (p) => p.ringkasan.en !== p.ringkasan.id && p.cerita.en !== p.cerita.id },
 ]
 
-function Angka({ ikon: Ikon, warna, nama, nilai, ket }: { ikon: LucideIcon; warna: string; nama: string; nilai: number; ket: string }) {
-  return (
-    <li className={cn(kartu, "p-4 sm:p-5")}>
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          style={{ background: warna, boxShadow: `0 6px 16px -4px ${warna}80` }}
-          className="grid size-10 shrink-0 place-items-center rounded-full text-[#141413]"
-        >
-          <Ikon className="size-5" />
-        </span>
-        <span className="text-sm leading-tight font-medium">{nama}</span>
-      </div>
-      <p className="mt-4 text-3xl font-semibold tracking-tight tabular-nums">{nilai}</p>
-      <p className="mt-0.5 text-sm text-muted-foreground">{ket}</p>
-    </li>
-  )
-}
-
 function LogoKecil({ proyek }: { proyek: Proyek }) {
   if (proyek.logo) return <Image src={proyek.logo} alt="" width={36} height={36} className="size-9 shrink-0 object-contain" />
   return (
@@ -53,19 +36,7 @@ function LogoKecil({ proyek }: { proyek: Proyek }) {
   )
 }
 
-function KartuStatus({ warna, judul, pesan, label }: { warna: string; judul: string; pesan: string; label: string }) {
-  return (
-    <li style={{ background: `color-mix(in srgb, ${warna} 18%, transparent)` }} className="rounded-2xl p-4">
-      <h3 className="font-semibold">{judul}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{pesan}</p>
-      <span style={{ background: warna }} className="mt-4 inline-block rounded-full px-3 py-1 text-xs font-bold text-[#141413]">
-        {label}
-      </span>
-    </li>
-  )
-}
-
-/** Halaman pertama /26: ringkasan isi situs dan jalan pintas untuk mengubahnya. */
+/** Dashboard UI/UX & Web Dev: angka ringkas, pengunjung, proyek, bagian halaman, kartu, dan CV. */
 export function Dasbor({
   proyek,
   isi,
@@ -78,7 +49,7 @@ export function Dasbor({
   isi: IsiSitus
   kunjungan: Kunjungan
   changelog: DataChangelog
-  onBuka: (tab: "pilih" | "kontak") => void
+  onBuka: (tab: Tab) => void
   /** Buka formulir proyek: id proyeknya, atau "baru". */
   onProyek: (id: string) => void
 }) {
@@ -90,24 +61,42 @@ export function Dasbor({
     return n ? `${n} masih berlangsung` : "Semua sudah selesai"
   }
   const { portofolio: pilihan, kontak } = isi
-  const cv = daftarCv(kontak)
+  // CV Graphic Designer ada di dashboardnya sendiri.
+  const cv = daftarCv(kontak).filter((c) => c.nama !== "Graphic Designer")
   const cvKosong = cv.filter((c) => !c.href)
+  const { beranda, tentang, pengalaman, organisasi, kuliah } = isi
+  const bagian = [
+    { nama: "Beranda", ket: beranda.judul.slice(1).map((b) => b.utama.id).join(", "), ada: true, href: alamat("id"), buka: () => onBuka("beranda") },
+    { nama: "Keahlian", ket: tentang.keahlian.map((k) => k.nama.id).join(", "), ada: tentang.keahlian.length > 0, href: alamat("id"), buka: () => onBuka("tentang") },
+    { nama: "Pengalaman", ket: `${pengalaman.daftar.length} pengalaman`, ada: pengalaman.daftar.length > 0, href: alamat("id", "pengalaman"), buka: () => onBuka("pengalaman") },
+    { nama: "Organisasi & Event", ket: `${organisasi.daftar.length} organisasi dan event`, ada: organisasi.daftar.length > 0, href: alamat("id", "pengalaman"), buka: () => onBuka("organisasi") },
+    { nama: "Proyek Kuliah", ket: `${kuliah.daftar.length} proyek`, ada: kuliah.daftar.length > 0, href: alamat("id", "pengalaman"), buka: () => onBuka("kuliah") },
+    { nama: "Tentang", ket: "Bio, kemampuan teknis, dan grafik GitHub", ada: true, href: alamat("id", "tentang"), buka: () => onBuka("tentang") },
+    { nama: "Proyek", ket: `${tampil} proyek tampil`, ada: tampil > 0, href: alamat("id", "proyek"), buka: () => onBuka("proyek") },
+    { nama: "Kontak", ket: kontak.email, ada: true, href: alamat("id", "kontak"), buka: () => onBuka("kontak") },
+  ]
 
   return (
     <div className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-4 px-1 py-2">
         <div>
-          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">Selamat datang, {isi.beranda.panggilan}</h2>
-          <p className="mt-1 text-muted-foreground">Cek kondisi situs dan lengkapi yang masih kosong.</p>
+          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">UI/UX & Web Dev</h2>
+          <p className="mt-1 text-muted-foreground">Cek isi halamannya dan lengkapi yang masih kosong.</p>
         </div>
-        <button
-          type="button"
-          onClick={() => onProyek("baru")}
-          className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground max-sm:w-full px-5 py-3 text-sm font-bold text-background transition-opacity hover:opacity-85"
-        >
-          <Plus aria-hidden className="size-4" />
-          Tambah proyek
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <a href={alamat("id")} target="_blank" className={cn(tombolGaris, "flex min-h-11 items-center gap-2")}>
+            <ExternalLink aria-hidden className="size-4" />
+            Lihat halaman
+          </a>
+          <button
+            type="button"
+            onClick={() => onProyek("baru")}
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm font-bold text-background transition-opacity hover:opacity-85"
+          >
+            <Plus aria-hidden className="size-4" />
+            Tambah proyek
+          </button>
+        </div>
       </header>
 
       {hasil && (
@@ -125,8 +114,7 @@ export function Dasbor({
 
       <Pengunjung data={kunjungan} />
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
-        {/* HP: satu kartu per proyek, tanpa tabel yang harus digeser. */}
+      {/* HP: satu kartu per proyek, tanpa tabel yang harus digeser. */}
         <section className={cn(kartu, "p-4 md:hidden")}>
           <h3 className="text-lg font-semibold">Proyek</h3>
           <ul className="mt-3 space-y-3">
@@ -166,12 +154,11 @@ export function Dasbor({
           {proyek.length === 0 && <p className="mt-3 text-muted-foreground">Belum ada proyek.</p>}
         </section>
 
-        <div className="grid min-w-0 grid-cols-1 content-start gap-4 max-md:hidden min-[1800px]:grid-cols-2">
-          <section className={cn(kartu, "min-w-0 p-5")}>
-            <h3 className="text-lg font-semibold">Kelengkapan proyek</h3>
+          <section className={cn(kartu, "min-w-0 p-5 max-md:hidden")}>
+            <h3 className="text-lg font-semibold">Proyek</h3>
             <p className="text-sm text-muted-foreground">Kotak bergaris berarti masih kosong. Klik nama proyek untuk mengisinya.</p>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[38.5rem] border-separate border-spacing-1.5 text-sm">
+              <table className="w-full min-w-[44rem] border-separate border-spacing-1.5 text-sm">
                 <thead>
                   <tr>
                     <th scope="col" className="text-left font-normal text-muted-foreground">
@@ -182,6 +169,9 @@ export function Dasbor({
                         {s.nama}
                       </th>
                     ))}
+                    <th scope="col" className="w-28 font-medium">
+                      Di situs
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -216,94 +206,37 @@ export function Dasbor({
                           </td>
                         )
                       })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className={cn(kartu, "min-w-0 p-5")}>
-            <h3 className="text-lg font-semibold">Daftar proyek</h3>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[42rem] text-left text-sm">
-                <thead className={isiKartu}>
-                  <tr className="*:px-3 *:py-3 *:font-medium">
-                    <th scope="col" className="rounded-l-xl">Nama</th>
-                    <th scope="col">Kategori</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Di situs</th>
-                    <th scope="col" className="rounded-r-xl">
-                      <span className="sr-only">Tindakan</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {proyek.map((p) => (
-                    <tr key={p.id} className="*:border-b *:px-3 *:py-2 last:*:border-0">
-                      <td>
-                        <span className="flex items-center gap-3 font-medium">
-                          <LogoKecil proyek={p} />
-                          {p.nama}
-                        </span>
-                      </td>
-                      <td className="text-muted-foreground">{p.kategori.join(", ")}</td>
-                      <td className="text-muted-foreground">
-                        {p.status ? dictionaries.id.pilihanStatus[p.status] : "Belum diisi"}
-                      </td>
-                      <td>
+                      <td className="py-0 pr-0 pl-2">
                         <SaklarTampil proyek={p} proses={proses} onUbah={(v) => jalankan(() => aturTampil(p.id, v))} />
                       </td>
-                      <td className="text-right">
-                        <button type="button" aria-label={`Edit ${p.nama}`} onClick={() => onProyek(p.id)} className={tombolGaris}>
-                          Edit
-                        </button>
-                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              {proyek.length === 0 && <p className="p-3 text-muted-foreground">Belum ada proyek.</p>}
             </div>
           </section>
-        </div>
 
-        <section className={cn(kartu, "self-start p-4 sm:p-5")}>
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-lg font-semibold">Portofolio dan CV</h3>
-            <button
-              type="button"
-              aria-label="Atur pilihan portofolio"
-              onClick={() => onBuka("pilih")}
-              className={cn(isiKartu, "grid size-10 cursor-pointer place-items-center rounded-full transition-colors hover:text-primary")}
-            >
-              <ArrowUpRight aria-hidden className="size-5" />
-            </button>
-          </div>
-          <ul className="mt-4 grid gap-3 md:grid-cols-3 xl:grid-cols-1">
-            <KartuStatus
-              warna={pilihan.uiuxAktif ? WARNA.hijau : WARNA.merah}
-              judul="UI/UX & Web Dev"
-              pesan={(pilihan.uiuxAktif ? pilihan.uiuxKeterangan : pilihan.uiuxPesan).id}
-              label={pilihan.uiuxAktif ? "On" : `Off: ${pilihan.uiuxStatus.id}`}
-            />
-            <KartuStatus
-              warna={pilihan.grafisAktif ? WARNA.hijau : WARNA.merah}
-              judul="Graphic Designer"
-              pesan={(pilihan.grafisAktif ? pilihan.grafisKeterangan : pilihan.grafisPesan).id}
-              label={pilihan.grafisAktif ? "On" : `Off: ${pilihan.grafisStatus.id}`}
-            />
-            <KartuStatus
-              warna={cvKosong.length ? WARNA.jingga : WARNA.ungu}
-              judul="CV"
-              pesan={cvKosong.length ? `Belum ada: ${cvKosong.map((c) => c.nama).join(", ")}` : "Semua CV sudah bisa diunduh pengunjung."}
-              label={`${cv.length - cvKosong.length} dari ${cv.length} terpasang`}
-            />
-          </ul>
-          <button type="button" onClick={() => onBuka("kontak")} className={cn(tombolGaris, "mt-3 w-full")}>
-            Atur kontak dan CV
-          </button>
-        </section>
+
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <BagianHalaman pesan="Urut seperti di situs. Pengalaman, Organisasi, dan Kontak juga dipakai di Graphic Designer." daftar={bagian} />
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
+          <KartuStatus
+            judul="Kartu di layar pertama"
+            pesan={pilihan.uiuxAktif ? "Pengunjung bisa membuka kartunya." : `Abu-abu dan tidak bisa dibuka. Tulisannya: ${pilihan.uiuxStatus.id}.`}
+            label={pilihan.uiuxAktif ? "On" : "Off"}
+            warna={pilihan.uiuxAktif ? WARNA.hijau : WARNA.merah}
+            tombol="Atur kartu"
+            buka={() => onBuka("pilih")}
+          />
+          <KartuStatus
+            judul="CV UI/UX dan Web Dev"
+            pesan={cvKosong.length ? `Belum ada: ${cvKosong.map((c) => c.nama).join(", ")}. Yang kosong tidak tampil di situs.` : "Keduanya sudah bisa diunduh pengunjung."}
+            label={`${cv.length - cvKosong.length} dari ${cv.length} terpasang`}
+            warna={cvKosong.length ? WARNA.jingga : WARNA.hijau}
+            tombol="Atur CV"
+            buka={() => onBuka("kontak")}
+          />
+        </ul>
       </div>
 
       <Changelog data={changelog} />

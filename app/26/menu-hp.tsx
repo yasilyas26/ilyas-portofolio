@@ -15,7 +15,7 @@ export function MenuHp<T extends string>({
   onPindah,
 }: {
   menu: Butir<T>[]
-  /** Menu yang selalu tampil. Jumlahnya genap. */
+  /** Menu yang selalu tampil. Jumlahnya genap. Kalau semuanya tampil (empat menu), tidak ada tombol tengah. */
   utama: T[]
   tab: T
   onPindah: (id: T) => void
@@ -65,28 +65,30 @@ export function MenuHp<T extends string>({
         className={cn(
           kartu,
           "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto grid max-w-md border p-1.5 shadow-xl shadow-black/25",
-          satu ? "grid-cols-3" : "grid-cols-5",
+          satu ? "grid-cols-3" : sisa.length ? "grid-cols-5" : "grid-cols-4",
         )}
       >
         {tampil.slice(0, tengah).map(tombol)}
-        <button
-          type="button"
-          aria-haspopup={satu ? undefined : "dialog"}
-          onClick={() => (satu ? onPindah(satu.id) : laci.current?.showModal())}
-          className="flex min-w-0 cursor-pointer flex-col items-center justify-end gap-0.5 rounded-2xl py-1 text-xs font-bold"
-        >
-          {/* Menonjol ke atas navbar. */}
-          <span
-            className={cn(
-              "-mt-7 grid size-14 place-items-center rounded-full border-4 border-background shadow-lg shadow-black/25 dark:border-muted",
-              diSisa ? "bg-primary text-primary-foreground" : "bg-foreground text-background",
-            )}
+        {sisa.length > 0 && (
+          <button
+            type="button"
+            aria-haspopup={satu ? undefined : "dialog"}
+            onClick={() => (satu ? onPindah(satu.id) : laci.current?.showModal())}
+            className="flex min-w-0 cursor-pointer flex-col items-center justify-end gap-0.5 rounded-2xl py-1 text-xs font-bold"
           >
-            <IkonTengah aria-hidden className="size-6" />
-          </span>
-          {satu?.nama ?? "Lainnya"}
-          {diSisa && <span className="sr-only">, sedang di {sisa.find((m) => m.id === tab)?.nama}</span>}
-        </button>
+            {/* Menonjol ke atas navbar. */}
+            <span
+              className={cn(
+                "-mt-7 grid size-14 place-items-center rounded-full border-4 border-background shadow-lg shadow-black/25 dark:border-muted",
+                diSisa ? "bg-primary text-primary-foreground" : "bg-foreground text-background",
+              )}
+            >
+              <IkonTengah aria-hidden className="size-6" />
+            </span>
+            {satu?.nama ?? "Lainnya"}
+            {diSisa && <span className="sr-only">, sedang di {sisa.find((m) => m.id === tab)?.nama}</span>}
+          </button>
+        )}
         {tampil.slice(tengah).map(tombol)}
       </nav>
 

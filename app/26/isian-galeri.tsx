@@ -8,7 +8,7 @@ import { isiKartu, kolom, tombolGaris } from "./gaya"
 import { perkecil } from "./perkecil"
 
 /** berkas hanya ada di gambar yang belum disimpan. src-nya alamat sementara di browser. */
-export type ItemGaleri = { src: string; width: number; height: number; id: string; en: string; berkas?: Blob }
+type ItemGaleri = { src: string; width: number; height: number; id: string; en: string; berkas?: Blob }
 
 export const dariProyek = (proyek?: Proyek): ItemGaleri[] =>
   (proyek?.galeri ?? []).map(({ ket, ...g }) => ({ ...g, id: ket.id, en: ket.en === ket.id ? "" : ket.en }))

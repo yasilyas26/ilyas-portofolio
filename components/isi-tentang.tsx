@@ -1,5 +1,6 @@
 import { BagianKontribusi } from "@/components/bagian-kontribusi"
 import { IkonLogo } from "@/components/ikon-logo"
+import { TeksNyala } from "@/components/teks-nyala"
 import { Reveal } from "@/components/ui/reveal"
 import type { Locale } from "@/content/site"
 import { getIsi } from "@/lib/isi"
@@ -15,9 +16,7 @@ export async function IsiTentang({ lang }: { lang: Locale }) {
       <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-2">
         <div className="max-w-prose space-y-4 text-lg leading-relaxed">
           {bio[lang].split(/\n\s*\n/).map((paragraf, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <p>{paragraf}</p>
-            </Reveal>
+            <TeksNyala key={i} teks={paragraf} />
           ))}
         </div>
         {kelompokSkill.length > 0 && <div>

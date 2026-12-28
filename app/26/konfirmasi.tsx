@@ -11,6 +11,8 @@ type Pertanyaan = {
   ya: string
   /** Tidak bisa dibatalkan: fokus awalnya di tombol Batal. */
   bahaya?: boolean
+  /** Hanya memberi tahu, jadi tidak ada tombol Batal. */
+  tanpaBatal?: boolean
 }
 type Tanya = (p: Pertanyaan) => Promise<boolean>
 
@@ -62,9 +64,11 @@ export function Konfirmasi({ children }: { children: React.ReactNode }) {
             {buka.pesan}
           </p>
           <div className="mt-6 flex flex-wrap justify-end gap-3">
-            <button type="button" autoFocus={buka.bahaya} onClick={() => selesai(false)} className={cn(tombolGaris, "min-h-11 px-6")}>
-              Batal
-            </button>
+            {!buka.tanpaBatal && (
+              <button type="button" autoFocus={buka.bahaya} onClick={() => selesai(false)} className={cn(tombolGaris, "min-h-11 px-6")}>
+                Batal
+              </button>
+            )}
             <button type="button" autoFocus={!buka.bahaya} onClick={() => selesai(true)} className={tombol}>
               {buka.ya}
             </button>

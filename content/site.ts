@@ -11,13 +11,32 @@ export const segmen = {
   en: { pengalaman: "experience", proyek: "projects", tentang: "about", kontak: "contact" },
 } as const
 
+/** Sama, untuk bagian di halaman Graphic Designer. */
+export const segmenGrafis = {
+  id: { tentang: "tentang", pengalaman: "pengalaman", pencapaian: "pencapaian", karya: "karya", kontak: "kontak" },
+  en: { tentang: "about", pengalaman: "experience", pencapaian: "achievements", karya: "work", kontak: "contact" },
+} as const
+
 const id = {
-  kembaliMemilih: "Kembali memilih",
-  lihatUiux: "Lihat UI/UX & Web Dev",
   gantiPortofolio: "Pilih portofolio lain",
   fotoAlt: "Foto",
   pameran: "Tampilan proyek",
-  hubungiSaya: "Hubungi saya",
+  hubungiSaya: "Hire me",
+  karya: "Karya",
+  karyaTerpilih: "Karya Terpilih",
+  pernahBersama: "Pernah bekerja bersama",
+  lihatKarya: "Lihat karya",
+  selengkapnya: "Baca selengkapnya",
+  keahlian: "Yang saya kerjakan",
+  pencapaian: { judul: "Pencapaian", total: "total tayangan", lainnya: "Video lainnya", tayangan: "tayangan", putar: "Putar video", tutup: "Tutup video", suaraNyala: "Nyalakan suara", suaraMati: "Matikan suara" },
+  tutupGambar: "Tutup",
+  tools: "Tools yang dipakai",
+  catatan: {
+    judul: "Tinggalkan pesan",
+    contoh: "Apa yang ada di pikiran Anda?",
+    kirim: "Kirim lewat email",
+    subjek: "Pesan dari portofolio",
+  },
   menu: "Menu",
   tutupMenu: "Tutup menu",
   tema: "Tema",
@@ -65,12 +84,25 @@ const id = {
 export type Dictionary = typeof id
 
 const en: Dictionary = {
-  kembaliMemilih: "Back to choices",
-  lihatUiux: "See UI/UX & Web Dev",
   gantiPortofolio: "Choose another portfolio",
   fotoAlt: "Photo of",
   pameran: "Project showcase",
-  hubungiSaya: "Get in touch",
+  hubungiSaya: "Hire me",
+  karya: "Work",
+  karyaTerpilih: "Selected Work",
+  pernahBersama: "I've worked with",
+  lihatKarya: "See my work",
+  selengkapnya: "Read more",
+  keahlian: "What I do",
+  pencapaian: { judul: "Achievements", total: "total views", lainnya: "Other videos", tayangan: "views", putar: "Play video", tutup: "Close video", suaraNyala: "Unmute", suaraMati: "Mute" },
+  tutupGambar: "Close",
+  tools: "Tools I use",
+  catatan: {
+    judul: "Leave a note",
+    contoh: "What's on your mind?",
+    kirim: "Send by email",
+    subjek: "Message from your portfolio",
+  },
   menu: "Menu",
   tutupMenu: "Close menu",
   tema: "Theme",

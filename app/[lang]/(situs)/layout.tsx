@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import { Suspense, ViewTransition } from "react"
+import { KursorBidik } from "@/components/kursor-bidik"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
 import { alamatDepan } from "@/lib/i18n"
@@ -21,6 +22,7 @@ export default async function SitusLayout({ children, params }: LayoutProps<"/[l
         </Suspense>
       </main>
       <Footer lang={lang} />
+      <KursorBidik />
     </>
   )
 }

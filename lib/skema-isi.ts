@@ -12,8 +12,11 @@ type Umum = {
 }
 export type Kolom = Umum &
   (
-    | { jenis: "teks"; maks: number; baris?: number; dua?: boolean; pilihan?: DuaBahasa[] }
-    | { jenis: "tautan" | "email" | "foto" | "pdf" }
+    /** `pilihDari`: pilihannya diambil dari nama di daftar lain pada bagian yang sama. */
+    | { jenis: "teks"; maks: number; baris?: number; dua?: boolean; pilihan?: DuaBahasa[]; pilihDari?: string }
+    | { jenis: "email" | "foto" | "pdf" }
+    /** `video`: boleh juga file video yang sudah ada di folder public. */
+    | { jenis: "tautan"; video?: boolean }
     /** `lebar`: ukuran paling besar dalam piksel. Tanpa itu, dianggap logo kecil. */
     | { jenis: "gambar"; lebar?: number }
     /** `saklar`: tampil sebagai tombol on/off. */
@@ -22,8 +25,8 @@ export type Kolom = Umum &
     | { jenis: "font"; tulisan?: boolean }
     /** Daftar teknologi beserta logonya. Dikirim sebagai teks yang dipisah koma. */
     | { jenis: "kata"; maks: number }
-    /** `tetap`: jumlah barisnya tidak bisa diubah. */
-    | { jenis: "daftar"; butir: Skema; judul: string; tambah: string; maks: number; tetap?: number }
+    /** `sub`: kolom yang tampil kecil di samping judulnya. `tetap`: jumlah barisnya tidak bisa diubah. */
+    | { jenis: "daftar"; butir: Skema; judul: string; sub?: string; tambah: string; maks: number; tetap?: number }
   )
 export type Skema = Record<string, Kolom>
 
@@ -33,7 +36,7 @@ const teks = (label: string, maks: number, lain: Partial<Umum> & { baris?: numbe
   maks,
   ...lain,
 })
-const dua = (label: string, maks: number, lain: Partial<Umum> & { baris?: number; pilihan?: DuaBahasa[] } = {}): Kolom => ({
+const dua = (label: string, maks: number, lain: Partial<Umum> & { baris?: number; pilihan?: DuaBahasa[]; pilihDari?: string } = {}): Kolom => ({
   jenis: "teks",
   dua: true,
   label,
@@ -48,6 +51,11 @@ const STATUS_KARTU: DuaBahasa[] = [
   { id: "Segera kembali", en: "Back soon" },
   { id: "Sedang diperbaiki", en: "Maintenance" },
   { id: "Ditutup sementara", en: "Closed for now" },
+]
+const JENIS_KERJA: DuaBahasa[] = [
+  { id: "Magang", en: "Internship" },
+  { id: "Freelance", en: "Freelance" },
+  { id: "Organisasi", en: "Organisation" },
 ]
 const PESAN_KARTU: DuaBahasa[] = [
   { id: "Under construction", en: "Under construction" },
@@ -145,23 +153,94 @@ export const SKEMA: Record<keyof IsiSitus, { nama: string; pesan: string; skema:
       ...kartu("grafis", "Graphic Designer", [
         { id: "Desain grafis", en: "Graphic design" },
         { id: "Desain grafis, motion, dan video", en: "Graphic, motion, and video" },
-      ], { grafisGambar: gambarKartu("Gambar kartu") }),
+      ], {
+        grafisGambar: gambarKartu("Gambar untuk situs Indonesia"),
+        grafisGambarEn: gambarKartu("Gambar untuk situs Inggris"),
+      }),
     },
   },
   grafis: {
     nama: "Halaman Graphic Designer",
-    pesan: "Halaman sementara yang terbuka dari kartu Graphic Designer.",
+    pesan: "Dibagi menurut bagian di situs. Satu tombol Simpan berlaku untuk semuanya.",
     skema: {
-      judul: dua("Judul", 60, wajib),
-      pesan: dua("Pesan", 300, { baris: 3, petunjuk: "Beri tahu pengunjung kapan portofolionya siap." }),
+      judul: dua("Judul besar", 40, { ...wajib, petunjuk: "Tulisan paling besar di layar pertama. Kata terakhirnya masuk ke kotak ungu." }),
+      nama: teks("Nama", 60, { ...wajib, petunjuk: "Tampil di bawah judul besar, dan jadi nama besar di sampul PDF." }),
+      perusahaan: {
+        jenis: "daftar",
+        label: "Perusahaan",
+        sub: "jenis",
+        petunjuk: "Tempat magang, klien, atau organisasi. Tampil di bawah layar pertama dan di pita menyilang. Kalau kosong, dua-duanya tidak tampil.",
+        judul: "nama",
+        tambah: "Tambah perusahaan",
+        maks: 12,
+        butir: {
+          nama: teks("Nama", 40, wajib),
+          jenis: dua("Kerja sama", 24, { petunjuk: "Tampil kecil di bawah namanya.", pilihan: JENIS_KERJA }),
+          logo: { jenis: "gambar", label: "Logo", petunjuk: "Boleh kosong. Pakai logo tanpa latar (PNG atau WebP)." },
+        },
+      },
+      keahlian: {
+        jenis: "daftar",
+        label: "Label keahlian",
+        petunjuk: "Tampil di bawah layar pertama dan di PDF.",
+        judul: "nama",
+        tambah: "Tambah label",
+        maks: 6,
+        butir: { nama: dua("Nama keahlian", 30, wajib) },
+      },
+      tools: { jenis: "kata", label: "Tools", maks: 300 },
+      tentang: dua("Tentang", 400, { ...wajib, baris: 4, petunjuk: "Satu sampai tiga kalimat pendek, karena tulisannya besar. Selipkan gambar dengan [foto], [karya], [logo], atau [bentuk]. Tulis _kata_ untuk garis bawah titik-titik." }),
+      pencapaianKet: dua("Kalimat pencapaian", 160, { petunjuk: "Tampil di bawah judul Pencapaian. Logo perusahaan yang namanya disebut di sini ikut tampil." }),
+      pencapaian: {
+        jenis: "daftar",
+        label: "Pencapaian",
+        petunjuk: "Video dengan jumlah tayangannya. Total semua dan total tiap segmen dihitung otomatis. Kalau kosong, bagiannya tidak tampil.",
+        judul: "nama",
+        sub: "tayangan",
+        tambah: "Tambah video",
+        maks: 12,
+        butir: {
+          gambar: { jenis: "foto", label: "Sampul", petunjuk: "Pakai gambar tegak, misalnya 720 x 1280. Kalau kosong, videonya tidak tampil dan hanya angkanya yang dihitung." },
+          nama: dua("Judul video", 80, wajib),
+          segmen: teks("Segmen", 40, { petunjuk: "Contoh: MSI Class. Video dengan segmen yang sama dijumlahkan jadi satu." }),
+          tayangan: teks("Jumlah tayangan", 12, { petunjuk: "Contoh: 24.3k, 1m, atau 5,144" }),
+          video: { jenis: "tautan", video: true, label: "Link video", petunjuk: "Link Drive atau media sosial terbuka di tab baru. Video yang sudah ada di situs diputar langsung. Kalau kosong, hanya sampulnya yang tampil." },
+        },
+      },
+      tempat: {
+        jenis: "daftar",
+        label: "Daftar tempat",
+        petunjuk: "Pilihan untuk kolom Tempat di tiap karya. Kalau namanya diganti, pilih ulang di karyanya.",
+        judul: "nama",
+        tambah: "Tambah tempat",
+        maks: 12,
+        butir: { nama: dua("Nama tempat atau klien", 40, wajib) },
+      },
+      karya: {
+        jenis: "daftar",
+        label: "Karya",
+        petunjuk: "Tampil di dua baris yang berjalan, bergantian menurut urutan di sini. Kalau upload banyak, simpan beberapa gambar dulu.",
+        judul: "nama",
+        sub: "ket",
+        tambah: "Tambah karya",
+        maks: 40,
+        butir: {
+          gambar: { jenis: "foto", label: "Gambar", wajib: true },
+          video: { jenis: "tautan", video: true, label: "Link video", petunjuk: "Kosongkan kalau karyanya gambar. Kalau diisi, gambar di atas jadi sampulnya." },
+          nama: dua("Nama karya", 80, wajib),
+          ket: dua("Tempat atau klien", 160, { pilihDari: "tempat", petunjuk: "Tampil di bawah nama karyanya." }),
+          peran: dua("Peran", 80, { petunjuk: "Contoh: Desain visual dan layout. Tampil di samping tempatnya." }),
+          tujuan: dua("Tujuan desain", 300, { baris: 3, petunjuk: "Hanya tampil di PDF. Satu atau dua kalimat: dibuat untuk apa dan untuk siapa." }),
+          tools: { jenis: "kata", label: "Tools karya ini", maks: 200, petunjuk: "Hanya tampil di PDF." },
+        },
+      },
     },
   },
   beranda: {
     nama: "Beranda",
     pesan: "Bagian paling atas portofolio: foto, nama, judul besar, dan deretan logo.",
     skema: {
-      nama: teks("Nama lengkap", 80, { ...wajib, petunjuk: "Tampil di atas judul besar dan di bagian bawah situs." }),
-      namaFont: font("Font nama di atas judul besar"),
+      nama: teks("Nama lengkap", 80, { ...wajib, petunjuk: "Tulisan besar di belakang foto, dan di bagian bawah situs." }),
       panggilan: teks("Nama panggilan", 20, { ...wajib, petunjuk: "Tampil di navbar, di samping foto." }),
       judulSitus: teks("Nama situs", 60, { ...wajib, petunjuk: "Tampil di tab browser dan hasil Google." }),
       foto: {
@@ -173,7 +252,7 @@ export const SKEMA: Record<keyof IsiSitus, { nama: string; pesan: string; skema:
       judul: {
         jenis: "daftar",
         label: "Judul besar",
-        petunjuk: "Tiga baris. Klik barisnya untuk mengganti tulisan dan fontnya.",
+        petunjuk: "Tiga baris. Baris kedua dan ketiga berjalan di rel, baris pertama hanya dibaca mesin pencari. Klik barisnya untuk mengganti tulisan dan fontnya.",
         judul: "utama",
         tambah: "",
         maks: 3,
@@ -189,7 +268,7 @@ export const SKEMA: Record<keyof IsiSitus, { nama: string; pesan: string; skema:
         jenis: "centang",
         saklar: true,
         label: "Status kerja",
-        petunjuk: "Tulisan bertitik di samping judul besar, misalnya Terbuka untuk kerja sama. Matikan kalau sedang tidak menerima kerjaan.",
+        petunjuk: "Tulisan dengan saklar hijau di layar pertama, misalnya Terbuka untuk kerja sama. Tampil juga di Tentang Graphic Designer. Matikan kalau sedang tidak menerima kerjaan.",
       },
       status: dua("Tulisan status", 40, { ...wajib, saat: { kolom: "statusAktif", nilai: true } }),
       tagline: dua("Deskripsi situs", 200, { ...wajib, baris: 2, petunjuk: "Tampil di hasil Google dan saat link situs dibagikan." }),
@@ -255,7 +334,7 @@ export const SKEMA: Record<keyof IsiSitus, { nama: string; pesan: string; skema:
   },
   pengalaman: {
     nama: "Pengalaman",
-    pesan: "Magang, pekerjaan, dan proyek lepas.",
+    pesan: "Magang, pekerjaan, dan proyek freelance.",
     skema: kegiatan("Tambah pengalaman", "Tempat kerja", "Kota"),
   },
   organisasi: {
@@ -288,6 +367,17 @@ export const SKEMA: Record<keyof IsiSitus, { nama: string; pesan: string; skema:
     },
   },
 }
+
+/** Isi menu Halaman Graphic Designer, dibagi menurut bagian di situs. */
+export const KELOMPOK_GRAFIS = [
+  { id: "hero", nama: "Hero", pesan: "Foto, nama panggilan, dan status kerja diambil dari menu Beranda di UI/UX & Web Dev.", kolom: ["judul", "nama"] },
+  { id: "perusahaan", nama: "Perusahaan", kolom: ["perusahaan"] },
+  { id: "keahlian", nama: "Keahlian", kolom: ["keahlian", "tools"] },
+  { id: "tentang", nama: "Tentang", kolom: ["tentang"] },
+  { id: "pencapaian", nama: "Pencapaian", kolom: ["pencapaianKet", "pencapaian"] },
+  { id: "karya", nama: "Karya", kolom: ["tempat", "karya"] },
+] as const satisfies { id: string; nama: string; pesan?: string; kolom: (keyof IsiSitus["grafis"])[] }[]
+export type KelompokGrafis = (typeof KELOMPOK_GRAFIS)[number]["id"]
 
 export const BAGIAN = Object.keys(SKEMA) as (keyof IsiSitus)[]
 
@@ -343,6 +433,7 @@ function bersihkanKolom(k: Kolom, v: unknown, ktx: Konteks, letak: string): unkn
     }
     case "tautan": {
       const isi = periksaKosong(string(v, 500))
+      if (k.video && /^\/[\w/-]+\.mp4$/.test(isi)) return isi
       if (isi && (!URL.canParse(isi) || !/^https?:$/.test(new URL(isi).protocol)))
         throw salah("harus diawali https://.")
       return isi
@@ -363,6 +454,7 @@ function bersihkanKolom(k: Kolom, v: unknown, ktx: Konteks, letak: string): unkn
       return berkas(v, true)
     case "foto": {
       const { src, berkas: nomor, width, height } = objek(v)
+      if (!k.wajib && !src && nomor === undefined) return { src: "", width: 0, height: 0 }
       return {
         src: berkas(nomor === undefined ? src : { berkas: nomor }, false),
         width: ukuran(width),
@@ -392,7 +484,7 @@ export function alamatBerkas(skema: Skema, nilai: unknown): string[] {
   return Object.entries(skema).flatMap(([nama, k]) => {
     const v = isi[nama]
     if (k.jenis === "gambar" || k.jenis === "pdf") return typeof v === "string" && v ? [v] : []
-    if (k.jenis === "foto") return [String(objek(v).src)]
+    if (k.jenis === "foto") return objek(v).src ? [String(objek(v).src)] : []
     if (k.jenis === "daftar") return (v as unknown[]).flatMap((b) => alamatBerkas(k.butir, b))
     return []
   })

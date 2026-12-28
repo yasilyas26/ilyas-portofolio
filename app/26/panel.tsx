@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  ArrowLeftRight, Briefcase, ExternalLink, FolderOpen, GraduationCap, House, LayoutDashboard, LogOut, Mail, PanelsTopLeft, UserRound, Users,
+  ArrowLeftRight, Briefcase, ExternalLink, FileDown, FolderOpen, GraduationCap, House, LayoutDashboard, LogOut, Mail, PanelsTopLeft, UserRound, Users,
   type LucideIcon,
 } from "lucide-react"
 import { usePathname } from "next/navigation"
@@ -13,9 +13,10 @@ import type { IsiSitus } from "@/content/isi"
 import type { Proyek } from "@/content/proyek"
 import type { Changelog } from "@/lib/changelog"
 import type { Kunjungan } from "@/lib/kunjungan"
-import { BAGIAN } from "@/lib/skema-isi"
+import { BAGIAN, type KelompokGrafis } from "@/lib/skema-isi"
 import { cn } from "@/lib/utils"
 import { keluar } from "./actions"
+import { BuatPdf } from "./buat-pdf"
 import { Dasbor } from "./dasbor"
 import { DasborGrafis } from "./dasbor-grafis"
 import { EditorBagian } from "./editor-bagian"
@@ -52,9 +53,10 @@ const RUANG: { nama: string; menu: Menu[]; utamaHp: Tab[] }[] = [
     menu: [
       { id: "dasborGrafis", nama: "Dashboard", ikon: LayoutDashboard },
       { id: "grafis", nama: "Halaman", ikon: PanelsTopLeft },
+      { id: "pdf", nama: "PDF", ikon: FileDown },
       PILIH,
     ],
-    utamaHp: ["dasborGrafis", "grafis"],
+    utamaHp: ["dasborGrafis", "grafis", "pdf", "pilih"],
   },
 ]
 
@@ -64,18 +66,22 @@ export function Panel({
   kunjungan,
   changelog,
   siapSimpan,
+  situs,
 }: {
   proyek: Proyek[]
   isi: IsiSitus
   kunjungan: Kunjungan
   changelog: Changelog
   siapSimpan: boolean
+  /** Alamat situs, untuk link di PDF. */
+  situs: string
 }) {
   const tab = tabDari(usePathname().split("/").slice(2).join("/")) ?? "pilih"
   // Di /26 belum ada portofolio yang dipilih, jadi tidak ada menunya.
   const ruang = tab === "pilih" ? undefined : RUANG.find((r) => r.menu.some((m) => m.id === tab))
   // null: form tertutup, "baru": tambah, selain itu id proyek yang diedit.
   const [form, setForm] = useState<string | null>(null)
+  const [bagianGrafis, setBagianGrafis] = useState<KelompokGrafis>("hero")
   const [keluarProses, mulaiKeluar] = useTransition()
   const tanya = useKonfirmasi()
 
@@ -191,7 +197,17 @@ export function Panel({
             <Pilih isi={isi} changelog={changelog} onBuka={pindah} />
           </section>
           <section hidden={tab !== "dasborGrafis"}>
-            <DasborGrafis isi={isi} onBuka={pindah} />
+            <DasborGrafis
+              isi={isi}
+              onBuka={pindah}
+              onBagian={(id) => {
+                setBagianGrafis(id)
+                pindah("grafis")
+              }}
+            />
+          </section>
+          <section hidden={tab !== "pdf"}>
+            <BuatPdf isi={isi} situs={situs} aktif={tab === "pdf"} onBuka={pindah} />
           </section>
           <section hidden={tab !== "dasbor"}>
             <Dasbor
@@ -211,7 +227,11 @@ export function Panel({
           </section>
           {BAGIAN.filter((id) => id !== "portofolio" && id !== "tampilan").map((id) => (
             <section key={id} hidden={tab !== id} className={cn(kartu, "p-4 sm:p-6")}>
-              <EditorBagian bagian={id} nilai={isi[id]} />
+              <EditorBagian
+                bagian={id}
+                nilai={isi[id]}
+                kelompok={id === "grafis" ? { buka: bagianGrafis, setBuka: setBagianGrafis } : undefined}
+              />
             </section>
           ))}
         </div>

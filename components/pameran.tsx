@@ -10,8 +10,8 @@ import { dictionaries, type Locale } from "@/content/site"
 import { alamatProyek } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** Pameran proyek: gambar utuh satu proyek, dengan nama dan titik bernomor di bawahnya. Bisa diganti lewat
-    titik atau geseran jari, dan berganti sendiri tiap beberapa detik (.pameran-waktu di globals.css). */
+/** Pameran proyek: satu gambar menghadap depan, tetangganya miring di kiri dan kanan, dengan nama dan titik
+    bernomor di bawahnya. Bisa diganti lewat titik, tarikan, atau klik gambar di samping, dan berganti sendiri tiap beberapa detik (.pameran-waktu di globals.css). */
 export function Pameran({
   daftar,
   lang,
@@ -21,7 +21,10 @@ export function Pameran({
 }) {
   const t = dictionaries[lang]
   const bagian = useRef<HTMLElement>(null)
-  const awalGeser = useRef<number | null>(null)
+  const kartu = useRef<HTMLDivElement>(null)
+  /** Titik awal tarikan, dan jaraknya dalam satuan kartu. */
+  const tarik = useRef<{ x: number; jarak: number } | null>(null)
+  const habisDitarik = useRef(false)
   // Terus bertambah (atau berkurang), supaya gambar selalu masuk dari kanan walau daftarnya berulang.
   const [posisi, setPosisi] = useState(0)
   // Hanya perpindahan dari pengunjung yang dibacakan pembaca layar.
@@ -45,8 +48,16 @@ export function Pameran({
     setPosisi((p) => p + langkah)
   }
 
-  // Yang baru lewat di kiri dan yang berikutnya di kanan, keduanya di luar bingkai.
-  const urutan = n > 1 ? [-1, 0, 1] : [0]
+  const lepas = () => {
+    const jarak = tarik.current?.jarak ?? 0
+    tarik.current = null
+    kartu.current?.removeAttribute("data-tarik")
+    kartu.current?.style.removeProperty("--tarik")
+    if (Math.abs(jarak) > 0.12) pindah(-Math.sign(jarak) * Math.max(1, Math.round(Math.abs(jarak))))
+  }
+
+  // Yang di ujung tidak terlihat, menunggu giliran masuk.
+  const urutan = n > 1 ? [-3, -2, -1, 0, 1, 2, 3] : [0]
 
   return (
     <section
@@ -54,18 +65,28 @@ export function Pameran({
       aria-label={t.pameran}
       data-jeda={terlihat ? undefined : ""}
       // Lebarnya dibatasi tinggi layar, supaya gambar dan titiknya terlihat sekaligus.
-      className="pameran mx-auto w-full max-w-[max(20rem,125svh)]"
+      className="pameran mx-auto w-full max-w-[max(20rem,175svh)]"
     >
       <div
+        ref={kartu}
         className="pameran-isi pameran-kartu"
         onPointerDown={(e) => {
-          awalGeser.current = e.pointerType === "touch" ? e.clientX : null
+          habisDitarik.current = false
+          if (n > 1 && e.button === 0) tarik.current = { x: e.clientX, jarak: 0 }
         }}
-        onPointerUp={(e) => {
-          const jarak = awalGeser.current === null ? 0 : e.clientX - awalGeser.current
-          awalGeser.current = null
-          if (Math.abs(jarak) > 40) pindah(jarak < 0 ? 1 : -1)
+        onPointerMove={(e) => {
+          if (!tarik.current) return
+          const piksel = e.clientX - tarik.current.x
+          if (!habisDitarik.current && Math.abs(piksel) < 6) return
+          habisDitarik.current = true
+          // Satu kartu kira-kira setengah lebar pamerannya.
+          tarik.current.jarak = Math.max(-2, Math.min(2, piksel / (e.currentTarget.clientWidth / 2)))
+          e.currentTarget.dataset.tarik = ""
+          e.currentTarget.style.setProperty("--tarik", String(tarik.current.jarak))
         }}
+        onPointerUp={lepas}
+        onPointerCancel={lepas}
+        onPointerLeave={lepas}
       >
         {urutan.map((u) => {
           const p = daftar[nomor(posisi + u)]
@@ -77,7 +98,12 @@ export function Pameran({
               aria-hidden
               tabIndex={-1}
               draggable={false}
-              style={{ "--u": u } as React.CSSProperties}
+              onClick={(e) => {
+                // Habis ditarik bukan klik. Gambar di samping maju dulu ke tengah.
+                if (habisDitarik.current || (u !== 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey)) e.preventDefault()
+                if (!habisDitarik.current && u !== 0) pindah(u)
+              }}
+              style={{ "--u": u, zIndex: 5 - Math.abs(u) } as React.CSSProperties}
               className="overflow-hidden rounded-2xl border bg-muted"
             >
               <Image
@@ -85,8 +111,8 @@ export function Pameran({
                 alt=""
                 fill
                 draggable={false}
-                loading={u === 0 ? "eager" : "lazy"}
-                sizes="(min-width: 1152px) 1088px, 100vw"
+                loading={Math.abs(u) < 2 ? "eager" : "lazy"}
+                sizes="(min-width: 1152px) 740px, 80vw"
                 className="object-cover object-top"
               />
             </Link>

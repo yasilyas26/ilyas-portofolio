@@ -5,6 +5,7 @@ import { updateTag } from "next/cache"
 import { headers } from "next/headers"
 import { KATEGORI, MAKS_GALERI, MAKS_KET_GALERI, MAKS_TEKNOLOGI, STATUS, type GambarGaleri, type Proyek } from "@/content/proyek"
 import { akhiriSesi, cocok, mulaiSesi, sudahMasuk } from "@/lib/admin"
+import { BATAS_LOGIN, hitungPercobaan, lupakanPercobaan } from "@/lib/batas-login"
 import { hapusMedia, jenisBerkas, MAKS_BERKAS } from "@/lib/berkas"
 import { catatPerubahan, yangBerubah } from "@/lib/changelog"
 import { bacaIsi, simpanBagianIsi, TAG_ISI } from "@/lib/isi"
@@ -17,33 +18,23 @@ import { bisaMenyimpan, tulis } from "@/lib/simpanan"
 
 export type Hasil = { ok: boolean; pesan: string } | null
 
-const BATAS = 5
-const JEDA = 15 * 60 * 1000
-// Per proses server. Di Vercel tiap instance punya hitungan sendiri.
-const percobaan = new Map<string, { jumlah: number; sampai: number }>()
-
 export async function masuk(_: Hasil, form: FormData): Promise<Hasil> {
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() ?? "lokal"
-  const kini = Date.now()
-  for (const [k, v] of percobaan) if (v.sampai < kini) percobaan.delete(k)
-
-  const catatan = percobaan.get(ip) ?? { jumlah: 0, sampai: kini + JEDA }
-  if (catatan.jumlah >= BATAS)
-    return { ok: false, pesan: "Terlalu banyak percobaan. Coba lagi 15 menit lagi." }
   // Dihitung sebelum pengecekan, supaya permintaan serentak tidak lolos.
-  catatan.jumlah++
-  percobaan.set(ip, catatan)
+  const jumlah = await hitungPercobaan(ip)
+  if (jumlah > BATAS_LOGIN)
+    return { ok: false, pesan: "Terlalu banyak percobaan. Coba lagi 15 menit lagi." }
 
   const email = String(form.get("email") ?? "").slice(0, 200)
   const password = String(form.get("password") ?? "").slice(0, 200)
   if (!(await cocok(email, password))) {
     // Sekali per pemblokiran, supaya percobaan beruntun tidak memenuhi catatan.
-    if (catatan.jumlah === BATAS) await catatLogin(h, ip, false)
+    if (jumlah === BATAS_LOGIN) await catatLogin(h, ip, false)
     return { ok: false, pesan: "Email atau password salah." }
   }
 
-  percobaan.delete(ip)
+  await lupakanPercobaan(ip)
   await catatLogin(h, ip, true)
   await mulaiSesi()
   return null

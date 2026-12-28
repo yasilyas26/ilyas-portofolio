@@ -10,7 +10,7 @@ import { alamatDepan } from "@/lib/i18n"
 import { getIsi } from "@/lib/isi"
 import { getLocale } from "@/lib/page"
 
-/** Layar sebelum portofolio: tanpa menu. Gayanya di globals.css (.depan). */
+/** Layar pilih portofolio: tanpa menu. Gayanya di globals.css (.depan). */
 export default async function DepanLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = getLocale((await params).lang)
   const { foto, nama } = (await getIsi()).beranda
