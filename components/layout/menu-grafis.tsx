@@ -21,7 +21,7 @@ const STIKER =
 
 /**
  * Menu navbar Graphic Designer di atas pil gelap seperti pita film. Bagian yang sedang dilihat jadi stiker berwarna.
- * Di HP jadi satu tombol, isinya menu, bahasa, tema, dan ajakan.
+ * Di HP dan tablet tegak jadi satu tombol. Di HP isinya juga bahasa, tema, dan ajakan, yang di tablet sudah ada di navbar.
  */
 export function MenuGrafis({
   menu,
@@ -69,11 +69,11 @@ export function MenuGrafis({
 
   return (
     <>
-      <nav aria-label={label} className="rounded-full border-2 border-white/15 bg-(--film) p-1 text-[#f4f2ed] max-md:hidden">
+      <nav aria-label={label} className="rounded-full border-2 border-white/15 bg-(--film) p-1 text-[#f4f2ed] max-lg:hidden pointer-coarse:p-0">
         <ul className="flex items-center gap-1">
           {menu.map(({ id, nama }, i) => (
             <li key={id}>
-              <TautanBagian {...tautan(id)} style={gayaStiker(i)} className={`flex h-9 items-center px-3.5 text-sm hover:bg-white/15 lg:px-4.5 ${STIKER}`}>
+              <TautanBagian {...tautan(id)} style={gayaStiker(i)} className={`flex h-9 items-center px-4.5 text-sm hover:bg-white/15 pointer-coarse:h-11 ${STIKER}`}>
                 {nama}
               </TautanBagian>
             </li>
@@ -81,7 +81,7 @@ export function MenuGrafis({
         </ul>
       </nav>
 
-      <details ref={laci} className="group relative md:hidden">
+      <details ref={laci} className="group relative md:order-last lg:hidden">
         <summary
           aria-label={label}
           className="grid size-12 cursor-pointer list-none place-items-center rounded-full border-2 border-white/15 bg-(--film) text-[#f4f2ed] [&::-webkit-details-marker]:hidden"
@@ -107,7 +107,7 @@ export function MenuGrafis({
               })}
             </ul>
           </nav>
-          <div data-digulir="" className="mt-3 flex items-center gap-1 border-t border-white/15 pt-3">
+          <div data-digulir="" className="mt-3 flex items-center gap-1 border-t border-white/15 pt-3 md:hidden">
             <Suspense>
               {locales.map((kode) => (
                 <TautanBahasa key={kode} kode={kode} lang={lang} className="flex h-11 items-center gap-2 rounded-full px-3 text-sm font-bold aria-current:bg-white/15" />
@@ -117,7 +117,7 @@ export function MenuGrafis({
               <ThemeToggle label={tema} />
             </span>
           </div>
-          <TautanBagian bagian="kontak" lang={lang} className="mt-3 flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f]">
+          <TautanBagian bagian="kontak" lang={lang} className="mt-3 flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f] md:hidden">
             {ajakan}
           </TautanBagian>
         </div>

@@ -2,6 +2,7 @@
 
 import { Play, Volume2, VolumeX, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+import { Keterangan } from "@/components/gambar-besar"
 import { cn } from "@/lib/utils"
 
 /**
@@ -13,6 +14,7 @@ export function PutarVideo({
   video,
   sampul,
   judul,
+  ket,
   teks,
   className,
   tabIndex,
@@ -21,6 +23,8 @@ export function PutarVideo({
   video: string
   sampul: string
   judul: string
+  /** Kalau diisi, nama dan keterangannya tampil di bawah video yang dibuka besar. */
+  ket?: string
   teks: { putar: string; tutup: string; suaraNyala: string; suaraMati: string }
   className?: string
   tabIndex?: number
@@ -134,6 +138,7 @@ export function PutarVideo({
         className="m-auto overflow-hidden rounded-3xl bg-black text-white backdrop:bg-black/80 open:animate-[blur-fade_0.25s_ease-out]"
       >
         {buka !== null && <VideoBesar src={video} sampul={sampul} mulai={buka} senyap={senyap} />}
+        {buka !== null && ket !== undefined && <Keterangan nama={judul} ket={ket} />}
         <button
           type="button"
           aria-label={teks.tutup}
@@ -168,7 +173,7 @@ function VideoBesar({ src, sampul, mulai, senyap }: { src: string; sampul: strin
       controls
       loop
       playsInline
-      className="block h-auto max-h-[88dvh] w-auto max-w-[calc(100vw-2rem)]"
+      className="block h-auto max-h-[calc(92dvh-6rem)] w-auto max-w-[calc(100vw-2rem)]"
     />
   )
 }

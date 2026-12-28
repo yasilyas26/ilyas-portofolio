@@ -34,24 +34,24 @@ export function ProyekCard({
       className="group @container block h-full rounded-2xl"
     >
       <MagicCard>
-        <article className="flex h-full flex-col @2xl:grid @2xl:grid-cols-[44%_minmax(0,1fr)]">
+        <article className="flex h-full flex-col @4xl:grid @4xl:grid-cols-[44%_minmax(0,1fr)]">
           {/* Gambar membesar ke halaman detail. */}
           <ViewTransition name={`proyek-${proyek.id}`} share="auto" default="none">
             <Gambar
               src={proyek.gambar}
               alt={`${t.tampilan} ${proyek.nama}`}
-              sizes="(min-width: 768px) 520px, 100vw"
-              className="border-0 @2xl:aspect-auto @2xl:h-full"
+              sizes="(min-width: 1024px) 520px, (min-width: 640px) 50vw, 100vw"
+              className="border-0 @4xl:aspect-auto @4xl:h-full"
             />
           </ViewTransition>
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
               <div className="flex min-h-9 items-center gap-3">
-                <LogoProyek proyek={proyek} className="@max-2xl:size-11" />
+                <LogoProyek proyek={proyek} className="@max-4xl:size-11" />
                 <div className="min-w-0">
                   <h3 className="text-2xl font-medium tracking-tight break-words">{proyek.nama}</h3>
                   {info.length > 0 && (
-                    <p className="text-sm text-muted-foreground @2xl:hidden">
+                    <p className="text-sm text-muted-foreground @4xl:hidden">
                       {info.map((i) => i.isi).join(" · ")}
                     </p>
                   )}
@@ -62,7 +62,7 @@ export function ProyekCard({
                 <Teknologi daftar={proyek.teknologi} logo={logo} label={t.teknologi} />
               )}
               {info.length > 0 && (
-                <dl className="space-y-1 text-sm @max-2xl:hidden">
+                <dl className="space-y-1 text-sm @max-4xl:hidden">
                   {info.map(({ label, isi }) => (
                     <div key={label} className="flex gap-2">
                       <dt className="shrink-0 text-muted-foreground">{label}:</dt>

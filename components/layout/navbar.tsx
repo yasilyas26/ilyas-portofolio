@@ -42,7 +42,7 @@ export async function Navbar({ lang }: { lang: Locale }) {
             <ScrollLink
               target="kontak"
               lang={lang}
-              className="ml-1 rounded-full bg-foreground px-4 py-2 text-sm font-bold whitespace-nowrap text-background transition-opacity hover:opacity-85 max-md:hidden lg:px-5"
+              className="ml-1 rounded-full bg-foreground px-4 py-2 text-sm font-bold whitespace-nowrap text-background transition-opacity hover:opacity-85 max-md:hidden lg:px-5 pointer-coarse:py-3"
             >
               {t.hubungiSaya}
             </ScrollLink>

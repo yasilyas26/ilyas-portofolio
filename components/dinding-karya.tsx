@@ -133,7 +133,7 @@ function Baris({ isi, arah, teks, onBesar }: { isi: Butir[]; arah: 1 | -1; teks:
             return (
               <li key={`${u}-${k.src}`} aria-hidden={u ? true : undefined} style={{ aspectRatio: k.width / k.height }}>
                 {k.video ? (
-                  <PutarVideo video={k.video} sampul={k.src} judul={k.nama} teks={teks} tabIndex={tabIndex} className="relative size-full">
+                  <PutarVideo video={k.video} sampul={k.src} judul={k.nama} ket={k.ket} teks={teks} tabIndex={tabIndex} className="relative size-full">
                     {gambar}
                   </PutarVideo>
                 ) : (

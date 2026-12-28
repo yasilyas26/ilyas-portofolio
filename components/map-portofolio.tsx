@@ -57,7 +57,7 @@ export function MapPortofolio({
     </>
   )
   const foto = (src: string) => (
-    <Image src={src} alt="" fill preload sizes="(min-width: 768px) 260px, 55vw" className="object-cover object-top" />
+    <Image src={src} alt="" fill preload sizes="(min-width: 768px) 300px, 55vw" className="object-cover object-top" />
   )
 
   return (

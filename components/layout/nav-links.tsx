@@ -75,7 +75,7 @@ export function NavLinks({ lang }: { lang: Locale }) {
             lang={lang}
             aria-current={aktif === id ? "location" : undefined}
             className={cn(
-              "block rounded-full px-2 py-1.5 text-sm font-medium lg:px-4 transition-colors",
+              "block rounded-full px-2 py-1.5 text-sm font-medium transition-colors lg:px-4 pointer-coarse:px-3 pointer-coarse:py-3 lg:pointer-coarse:px-4",
               aktif === id ? "text-primary" : "text-foreground hover:text-primary",
             )}
           >

@@ -26,8 +26,8 @@ export default async function Page({ params }: PageProps<"/[lang]/onboarding">) 
     bagian.map(({ id, nama, href }) => ({ nama, gambar: `/map/${awalan}-${id}-${lang}.webp`, href }))
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 pt-8 pb-10 sm:px-6 md:pt-6 md:pb-12">
-      <h1 className="text-[clamp(1.75rem,10.5vw,3.25rem)] md:text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1] font-semibold tracking-tighter">
+    <div className="mx-auto flex w-full max-w-5xl min-[110rem]:max-w-6xl flex-1 flex-col justify-center px-4 pt-8 pb-10 sm:px-6 md:pt-6 md:pb-12">
+      <h1 className="text-[clamp(1.75rem,10.5vw,3.25rem)] md:text-[clamp(2.75rem,5.4vw,3.5rem)] min-[110rem]:text-[4.25rem] leading-[1.1] font-semibold tracking-tighter">
         <span className={cn("font-light text-muted-foreground", kelasTulisan(p.judulAwalFont))}>{p.judulAwal[lang]}</span>{" "}
         <span className={kelasTulisan(p.judulMiringFont)}>
           {p.judulMiring[lang]}
@@ -36,7 +36,7 @@ export default async function Page({ params }: PageProps<"/[lang]/onboarding">) 
           <span className={kelasTulisan(p.judulAksenFont)}>{p.judulAksen[lang]}</span>
         </span>
       </h1>
-      <div className="mt-14 grid gap-14 md:mt-16 md:grid-cols-2 md:gap-24">
+      <div className="mt-14 grid gap-14 md:mt-16 md:grid-cols-2 md:gap-10 lg:gap-24">
         <MapPortofolio
           nonaktif={!p.uiuxAktif}
           href={alamat(lang)}

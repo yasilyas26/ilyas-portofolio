@@ -39,29 +39,32 @@ export function PencapaianGrafis({
           {tempat && <Image src={tempat.logo} alt={tempat.nama} width={192} height={192} className="mb-6 h-20 w-auto object-contain sm:h-24" />}
           <h2 className="text-[clamp(2.25rem,4.4vw,4.25rem)] leading-none font-black tracking-[-0.055em] uppercase">{t.judul}</h2>
           {ket && <p className="mt-4 max-w-md text-lg leading-snug font-medium text-pretty">{ket}</p>}
-          {jumlah && (
-            <p className="mt-10 lg:mt-16">
-              <span className="block text-[clamp(6rem,15vw,15rem)] leading-[0.8] font-black tracking-[-0.07em] text-[#5b2fc9]">
-                <AngkaNaik besar koma={lang === "id"} {...jumlah} />
-              </span>
-              <span className="mt-5 block text-xl font-bold tracking-tight sm:text-2xl">{t.total}</span>
-            </p>
-          )}
-          {segmen.some((s) => s.nama) && (
-            <ul className="mt-8 max-w-md border-t-2 border-[#17141f]">
-              {segmen.map((s) => (
-                <li key={s.nama} className="flex items-baseline justify-between gap-6 border-b border-[#17141f]/25 py-3">
-                  <span className="min-w-0 text-lg leading-tight font-bold tracking-tight">{s.nama || t.lainnya}</span>
-                  {s.total && (
-                    <span className="shrink-0 text-2xl font-black tracking-tight tabular-nums sm:text-3xl">
-                      <AngkaNaik koma={lang === "id"} {...s.total} />
-                      <span className="sr-only"> {t.tayangan}</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
+          {/* Di tablet tegak rinciannya di samping angkanya. */}
+          <div className="sm:max-lg:flex sm:max-lg:flex-wrap sm:max-lg:items-end sm:max-lg:gap-x-12">
+            {jumlah && (
+              <p className="mt-10 lg:mt-16">
+                <span className="block text-[clamp(6rem,15vw,15rem)] leading-[0.8] font-black tracking-[-0.07em] text-[#5b2fc9]">
+                  <AngkaNaik besar koma={lang === "id"} {...jumlah} />
+                </span>
+                <span className="mt-5 block text-xl font-bold tracking-tight sm:text-2xl">{t.total}</span>
+              </p>
+            )}
+            {segmen.some((s) => s.nama) && (
+              <ul className="mt-8 max-w-md border-t-2 border-[#17141f] sm:max-lg:min-w-64 sm:max-lg:flex-1">
+                {segmen.map((s) => (
+                  <li key={s.nama} className="flex items-baseline justify-between gap-6 border-b border-[#17141f]/25 py-3">
+                    <span className="min-w-0 text-lg leading-tight font-bold tracking-tight">{s.nama || t.lainnya}</span>
+                    {s.total && (
+                      <span className="shrink-0 text-2xl font-black tracking-tight tabular-nums sm:text-3xl">
+                        <AngkaNaik koma={lang === "id"} {...s.total} />
+                        <span className="sr-only"> {t.tayangan}</span>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
         <ul className="flex shrink-0 flex-wrap items-start justify-center gap-x-4 gap-y-8 max-lg:w-full sm:gap-x-6 lg:max-w-[42vw]">
           {kartuVideo.map((p, i) => {

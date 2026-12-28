@@ -18,14 +18,14 @@ export async function BagianKontak({ lang }: { lang: Locale }) {
       id="kontak"
       className="mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:px-8"
     >
-      <Reveal className="flex flex-col gap-6 border-t pt-12 md:flex-row md:items-end md:justify-between">
+      <Reveal className="flex flex-col gap-6 border-t pt-12 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
         <div className="max-w-xl">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {kontak.judul[lang]}
           </h2>
           <p className="mt-3 text-lg text-muted-foreground">{kontak.pesan[lang]}</p>
         </div>
-        <div className="flex flex-col gap-3 self-start md:items-end md:self-auto">
+        <div className="flex flex-col gap-3 self-start sm:shrink-0 sm:items-end sm:self-auto">
           <TautanEmail
             email={kontak.email}
             className="inline-flex items-center gap-3 rounded-full bg-primary py-2 pr-6 pl-2 text-sm font-bold break-all text-primary-foreground transition-opacity hover:opacity-90"
@@ -38,7 +38,7 @@ export async function BagianKontak({ lang }: { lang: Locale }) {
             <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </TautanEmail>
           {cv.length > 0 && (
-            <ul aria-label={t.unduhCv} className="flex flex-wrap items-center gap-2 md:justify-end">
+            <ul aria-label={t.unduhCv} className="flex flex-wrap items-center gap-2 sm:max-w-80 sm:justify-end">
               {cv.map(({ nama, href, file }) => (
                 <li key={nama}>
                   <a

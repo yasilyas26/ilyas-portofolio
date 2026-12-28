@@ -24,7 +24,7 @@ function Kolom({ judul, children }: { judul: string; children: React.ReactNode }
   return (
     <div>
       <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">{judul}</h2>
-      <ul className="mt-4 space-y-3 text-sm font-medium">{children}</ul>
+      <ul className="mt-4 space-y-3 text-sm font-medium pointer-coarse:mt-2 pointer-coarse:space-y-0 pointer-coarse:[&>li]:flex pointer-coarse:[&_a]:py-2.5">{children}</ul>
     </div>
   )
 }
@@ -133,7 +133,7 @@ export async function Footer({ lang }: { lang: Locale }) {
           <p>
             © {await tahun()} {beranda.nama}. {t.hakCipta}
           </p>
-          <ul className="flex items-center gap-5">
+          <ul className="flex items-center gap-5 pointer-coarse:-mx-3 pointer-coarse:gap-0 pointer-coarse:[&_a]:p-3">
             <li>
               <TautanEmail
                 email={isiKontak.email}

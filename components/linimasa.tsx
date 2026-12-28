@@ -24,12 +24,15 @@ export function Linimasa({
           delay={(i % 2) * 0.15}
           className={k.berjalan ? "linimasa linimasa-berjalan" : "linimasa"}
         >
-          <h3 className="text-xl font-medium tracking-tight">{k.tempat}</h3>
+          <h3 className="text-xl font-medium tracking-tight min-[44rem]:max-lg:text-lg">{k.tempat}</h3>
           {k.peran.map((p, n) => (
             <div key={n} className="mt-1 not-first-of-type:mt-3">
               <p>{p.posisi[lang]}</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                {[k.kota[lang], p.waktu[lang]].filter(Boolean).join(" · ")}
+                {k.kota[lang]}
+                {k.kota[lang] && p.waktu[lang] && " · "}
+                {/* Tanggalnya turun utuh ke baris baru. */}
+                <span className="whitespace-nowrap">{p.waktu[lang]}</span>
               </p>
             </div>
           ))}
@@ -41,7 +44,7 @@ export function Linimasa({
   return (
     <section>
       <Reveal className="mb-10">
-        <h2 className="text-3xl font-semibold tracking-tight lg:text-2xl xl:text-3xl">{judul}</h2>
+        <h2 className="text-3xl font-semibold tracking-tight min-[44rem]:text-2xl xl:text-3xl">{judul}</h2>
       </Reveal>
       {daftar.length > 2 ? (
         <Lipat buka={`${t.lihatSemua} (${daftar.length})`} tutup={t.lebihSedikit}>

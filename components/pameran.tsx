@@ -120,8 +120,8 @@ export function Pameran({
         })}
       </div>
 
-      {/* Nama di kiri, titik di tengah, tombol di kanan. Di HP titiknya turun ke baris sendiri, dan tombolnya tinggal panah. */}
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 md:mt-6 md:grid-cols-[1fr_auto_1fr]">
+      {/* Nama di kiri, titik di tengah, tombol di kanan. Di HP dan tablet tegak titiknya turun ke baris sendiri, dan tombolnya tinggal panah. */}
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 md:mt-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Semua nama ditumpuk, supaya tingginya tetap saat proyeknya berganti. */}
         <div className="pameran-isi grid min-w-0 items-center">
           {daftar.map((p, i) => (
@@ -137,8 +137,8 @@ export function Pameran({
                 <h2 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">{p.nama}</h2>
                 {p.peran[lang] && (
                   <p className="text-sm text-muted-foreground">
-                    <span className="max-md:hidden">{t.peran}: </span>
-                    <span className="md:text-foreground">{p.peran[lang]}</span>
+                    <span className="max-lg:hidden">{t.peran}: </span>
+                    <span className="lg:text-foreground">{p.peran[lang]}</span>
                   </p>
                 )}
               </div>
@@ -146,7 +146,7 @@ export function Pameran({
           ))}
         </div>
         {n > 1 && (
-          <div className="flex items-center justify-center max-md:order-1 max-md:col-span-2">
+          <div className="flex items-center justify-center max-lg:order-1 max-lg:col-span-2">
             {daftar.map((p, i) => (
               <Fragment key={p.id}>
                 {i > 0 && <span aria-hidden className="h-px w-8 bg-muted-foreground/40" />}
@@ -189,9 +189,9 @@ export function Pameran({
         <Link
           prefetch
           href={alamatProyek(lang, daftar[ke].id)}
-          className="pameran-isi inline-flex items-center justify-center gap-2 justify-self-end rounded-full bg-primary text-sm max-md:size-11 md:px-5 md:py-3 font-bold whitespace-nowrap text-primary-foreground transition-opacity hover:opacity-90 md:col-start-3"
+          className="pameran-isi inline-flex items-center justify-center gap-2 justify-self-end rounded-full bg-primary text-sm max-sm:size-11 sm:px-5 sm:py-3 font-bold whitespace-nowrap text-primary-foreground transition-opacity hover:opacity-90 lg:col-start-3"
         >
-          <span className="max-md:sr-only">{t.lihatDetail}</span>
+          <span className="max-sm:sr-only">{t.lihatDetail}</span>
           <ArrowRight aria-hidden className="size-4" />
         </Link>
       </div>

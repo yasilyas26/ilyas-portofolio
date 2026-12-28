@@ -40,9 +40,9 @@ export function KeahlianGrafis({
       {tools.length > 0 && (
         <div data-blok="" className="mt-12 flex flex-wrap items-center justify-center gap-4 sm:mt-16">
           <h3 className="font-medium">{labelTools}</h3>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap justify-center gap-2 max-[23rem]:gap-1">
             {tools.map((k) => (
-              <li key={k} title={k} className="grid min-h-12 min-w-12 place-items-center rounded-2xl bg-white p-2.5 text-sm font-semibold text-[#17141f]">
+              <li key={k} title={k} className="grid min-h-12 min-w-12 place-items-center rounded-2xl bg-white p-2.5 max-[23rem]:min-h-11 max-[23rem]:min-w-11 max-[23rem]:p-2 text-sm font-semibold text-[#17141f]">
                 {logoTools[k] ? (
                   <>
                     <IkonLogo logo={logoTools[k]} className="size-7" />

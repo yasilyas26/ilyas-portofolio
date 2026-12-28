@@ -73,9 +73,10 @@ export function HeroGrafis({
   const awal = kata.join(" ")
 
   return (
+    // Tingginya selayar, tapi tidak lebih dari lebarnya, supaya di tablet tegak tidak banyak kosong.
     <section
       id="beranda"
-      className="@container flex scroll-mt-16 flex-col items-center justify-center gap-8 overflow-x-clip px-4 pt-12 pb-20 text-center sm:px-8 md:min-h-[calc(100svh-4rem)] md:gap-6 md:pt-4 md:pb-8"
+      className="@container flex scroll-mt-16 flex-col items-center justify-center gap-8 overflow-x-clip px-4 pt-12 pb-20 text-center sm:px-8 md:min-h-[min(100svh-4rem,100vw)] md:gap-6 md:pt-4 md:pb-8"
     >
       <h1 aria-label={judul} className="flex w-full flex-col items-center">
         {awal && (

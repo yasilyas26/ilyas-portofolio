@@ -10,7 +10,7 @@ import { dictionaries, type Locale } from "@/content/site"
 import { alamatGrafis } from "@/lib/i18n"
 import { getIsi } from "@/lib/isi"
 
-/** Navbar portofolio Graphic Designer. Pil yang melayang di atas halaman: nama, menu, lalu bahasa, tema, dan kontak. Di HP hanya nama dan tombol menu. */
+/** Navbar portofolio Graphic Designer. Pil yang melayang di atas halaman: nama, menu, lalu bahasa, tema, dan kontak. Di tablet tegak menunya jadi satu tombol, di HP hanya nama dan tombol itu. */
 export async function NavbarGrafis({ lang }: { lang: Locale }) {
   const t = dictionaries[lang]
   const { beranda, grafis, pengalaman, organisasi } = await getIsi()
@@ -43,7 +43,7 @@ export async function NavbarGrafis({ lang }: { lang: Locale }) {
             { id: "kontak", nama: t.kontak },
           ]}
         />
-        <div className="flex shrink-0 items-center gap-2 max-md:hidden lg:justify-self-end">
+        <div className="flex shrink-0 items-center gap-2 max-md:hidden md:max-lg:ml-auto lg:justify-self-end">
           {/* data-digulir: tombolnya tanpa kotak sendiri, karena sudah di dalam pil. */}
           <div data-digulir="" className="flex h-12 items-center rounded-full border-2 border-[#17141f] bg-(--latar) px-1 dark:border-white/25">
             <Suspense>
@@ -51,7 +51,7 @@ export async function NavbarGrafis({ lang }: { lang: Locale }) {
             </Suspense>
             <ThemeToggle label={t.gantiTema} />
           </div>
-          <TautanBagian bagian="kontak" lang={lang} className="flex h-12 shrink-0 items-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition-transform hover:-rotate-3 motion-reduce:transition-none max-lg:hidden">
+          <TautanBagian bagian="kontak" lang={lang} className="flex h-12 shrink-0 items-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition-transform hover:-rotate-3 motion-reduce:transition-none">
             {t.hubungiSaya}
           </TautanBagian>
         </div>

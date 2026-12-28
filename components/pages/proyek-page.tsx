@@ -66,7 +66,7 @@ export async function ProyekPage({ lang, id }: { lang: Locale; id: string }) {
         prefetch
         href={alamat(lang, "proyek")}
         transitionTypes={TANPA_ANIMASI}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="-my-3 inline-flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft aria-hidden className="size-4" />
         {t.semuaProyek}
@@ -79,7 +79,7 @@ export async function ProyekPage({ lang, id }: { lang: Locale; id: string }) {
         </span>
       </h1>
 
-      {/* Layar lebar: gambar dan cerita di kiri, info menempel di kanan. HP: gambar, info, cerita. */}
+      {/* Layar lebar: gambar dan cerita di kiri, info menempel di kanan. HP dan tablet: gambar, info, cerita. */}
       <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
         <ViewTransition name={`proyek-${proyek.id}`} share="auto" default="none">
           <Gambar
@@ -92,18 +92,20 @@ export async function ProyekPage({ lang, id }: { lang: Locale; id: string }) {
         </ViewTransition>
 
         <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <BlurFade delay={0.25} className="space-y-6 rounded-2xl border p-6 lg:sticky lg:top-24">
-            <p className="leading-relaxed">{proyek.ringkasan[lang]}</p>
-            <a
-              href={proyek.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              {/^https?:\/\/([\w-]+\.)?figma\.com\//.test(proyek.href) ? t.bukaPrototipe : t.bukaSitus}
-              <ArrowUpRight aria-hidden className="size-4" />
-            </a>
-            <dl className="space-y-5 border-t pt-6 text-sm">
+          <BlurFade delay={0.25} className="space-y-6 rounded-2xl border p-6 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-8 sm:max-lg:space-y-0 lg:sticky lg:top-24">
+            <div className="space-y-6">
+              <p className="leading-relaxed">{proyek.ringkasan[lang]}</p>
+              <a
+                href={proyek.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                {/^https?:\/\/([\w-]+\.)?figma\.com\//.test(proyek.href) ? t.bukaPrototipe : t.bukaSitus}
+                <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+            </div>
+            <dl className="space-y-5 border-t pt-6 text-sm sm:max-lg:border-t-0 sm:max-lg:border-l sm:max-lg:pt-0 sm:max-lg:pl-8">
               <div>
                 <dt className="text-muted-foreground">{t.kategori}</dt>
                 <dd className="mt-1 text-primary">{proyek.kategori.join(", ")}</dd>

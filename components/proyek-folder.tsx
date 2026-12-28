@@ -56,7 +56,7 @@ export function ProyekFolder({
           <Gambar
             src={proyek.gambar}
             alt={`${t.tampilan} ${proyek.nama}`}
-            sizes="(min-width: 768px) 540px, 100vw"
+            sizes="(min-width: 1152px) 540px, (min-width: 640px) 50vw, 100vw"
             className="border-0"
           />
         </ViewTransition>

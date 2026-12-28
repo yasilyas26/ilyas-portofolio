@@ -89,7 +89,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
         </section>
 
         {jejak.length > 0 && <section className="px-4 pb-10 text-center">
-          <h2 className="text-sm text-muted-foreground">{beranda.judulLogo[lang]}</h2>
+          <h2 className="text-sm text-balance text-muted-foreground">{beranda.judulLogo[lang]}</h2>
           <ul className="mx-auto mt-4 flex max-w-[45rem] flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:gap-x-14">
             {jejak.map(({ nama, logo }, n) => (
               <li
@@ -119,9 +119,9 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
       )}
 
       {tentang.keahlian.length > 0 && <section className="mx-auto grid max-w-6xl gap-x-10 gap-y-12 px-4 pt-28 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
-        <div>
+        <div className="sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-8">
           <TeksNyala as="h2" teks={tentang.judulKeahlian[lang]} className="text-3xl font-semibold tracking-tight sm:text-4xl" />
-          <TeksNyala teks={tentang.pesanKeahlian[lang]} className="mt-4 max-w-sm text-lg text-muted-foreground" />
+          <TeksNyala teks={tentang.pesanKeahlian[lang]} className="mt-4 max-w-sm text-lg sm:max-lg:mt-1 text-muted-foreground" />
         </div>
         <ul className="border-t">
           {tentang.keahlian.map((k, i) => (
@@ -135,7 +135,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
 
       <div
         id="pengalaman"
-        className="mx-auto grid max-w-6xl gap-x-10 gap-y-20 px-4 pt-28 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8"
+        className="mx-auto grid max-w-6xl gap-x-10 gap-y-20 px-4 pt-28 sm:px-6 min-[44rem]:grid-cols-3 min-[44rem]:max-lg:gap-x-6 lg:px-8"
       >
         <Linimasa judul={pengalaman.judul[lang]} daftar={pengalaman.daftar} lang={lang} />
         <Linimasa judul={organisasi.judul[lang]} daftar={organisasi.daftar} lang={lang} />
@@ -156,7 +156,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
             {beranda.judulProyek[lang]}
           </h2>
         </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-10 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-10">
           {daftarProyek.map((proyek) => (
             <Reveal key={proyek.id}>
               <ProyekFolder proyek={proyek} logo={logoProyek} lang={lang} />

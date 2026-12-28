@@ -1254,6 +1254,12 @@ html:has(.laci[open]) {
     }
 }
 
+@media (min-width: 110rem) {
+    .map-pilih {
+        max-width: 30rem;
+    }
+}
+
 /* Berkasnya keluar melewati tepi map, jadi yang terbuka di depan. */
 .map-pilih:is(:hover, :focus-within) {
     z-index: 1;
@@ -1782,16 +1788,17 @@ html:has(.laci[open]) {
     color: #fff;
     background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 60%);
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s;
 }
 
-/* Yang memakai mouse melihatnya saat disorot. Di HP selalu tampil. */
-@media (hover: hover) {
-    .dinding-ket {
-        opacity: 0;
-        transition: opacity 0.25s;
-    }
+/* Tampil saat disorot mouse atau papan ketik. Di layar sentuh karyanya dibiarkan bersih, namanya ada di ukuran besarnya. */
+.dinding-baris li:has(:focus-visible) .dinding-ket {
+    opacity: 1;
+}
 
-    .dinding-baris li:is(:hover, :has(:focus-visible)) .dinding-ket {
+@media (hover: hover) {
+    .dinding-baris li:hover .dinding-ket {
         opacity: 1;
     }
 }

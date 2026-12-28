@@ -5,20 +5,36 @@ import Image from "next/image"
 import { useEffect, useRef } from "react"
 
 /** `dari`: gambar kecil yang diklik, tempat asal membesarnya. */
-export type Diperbesar = { src: string; width: number; height: number; nama: string; dari: HTMLImageElement }
+export type Diperbesar = { src: string; width: number; height: number; nama: string; ket: string; dari: HTMLImageElement }
+
+/** Nama dan keterangan di bawah karya yang dibuka besar, supaya tidak menutupi karyanya. */
+export function Keterangan({ nama, ket }: { nama: string; ket: string }) {
+  return (
+    // Lebarnya ikut karyanya, bukan sebaliknya.
+    <div className="w-0 min-w-full bg-[#17141f] px-4 py-3">
+      <p className="leading-tight font-bold text-balance">{nama}</p>
+      {ket && <p className="mt-0.5 text-sm text-white/75">{ket}</p>}
+    </div>
+  )
+}
 
 /** Gambar yang membesar dari kartunya ke tengah layar, dan mengecil lagi ke sana saat ditutup. Klik di mana saja untuk menutup. */
 export function GambarBesar({ gambar, tutup, onTutup }: { gambar: Diperbesar; tutup: string; onTutup: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const { src, width, height, nama, dari } = gambar
+  const bingkai = useRef<HTMLDivElement>(null)
+  const { src, width, height, nama, ket, dari } = gambar
 
   const gerak = (arah: "normal" | "reverse") => {
     const el = dialog.current
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!el || !bingkai.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const a = dari.getBoundingClientRect()
     const b = el.getBoundingClientRect()
-    const geser = `translate(${a.x + a.width / 2 - b.x - b.width / 2}px, ${a.y + a.height / 2 - b.y - b.height / 2}px)`
-    return el.animate([{ transform: `${geser} scale(${a.width / b.width})` }, { transform: "none" }], {
+    const g = bingkai.current.getBoundingClientRect()
+    const skala = a.width / g.width
+    // Yang ditepatkan ke kartunya gambarnya saja. Keterangan ada di bawahnya, jadi tengahnya beda dengan tengah dialog.
+    const y = b.y + b.height / 2
+    const geser = `translate(${a.x + a.width / 2 - b.x - b.width / 2}px, ${a.y + a.height / 2 - y - skala * (g.y + g.height / 2 - y)}px)`
+    return el.animate([{ transform: `${geser} scale(${skala})` }, { transform: "none" }], {
       duration: arah === "normal" ? 380 : 240,
       easing: "cubic-bezier(0.22, 1, 0.36, 1)",
       direction: arah,
@@ -59,15 +75,19 @@ export function GambarBesar({ gambar, tutup, onTutup }: { gambar: Diperbesar; tu
         kembali()
       }}
       onClick={kembali}
-      className="m-auto cursor-zoom-out overflow-hidden rounded-2xl bg-cover text-white backdrop:bg-black/80"
-      style={{
-        width: `min(${(92 * width) / height}dvh, 100vw - 2rem)`,
-        aspectRatio: width / height,
-        // Gambar kecilnya sudah dimuat, jadi tampil dulu selama yang besar menyusul.
-        backgroundImage: `url("${dari.currentSrc}")`,
-      }}
+      className="m-auto cursor-zoom-out overflow-x-hidden overflow-y-auto rounded-2xl bg-[#17141f] text-white backdrop:bg-black/80"
+      // 6rem untuk keterangan di bawah gambarnya.
+      style={{ width: `min((92dvh - 6rem) * ${width / height}, 100vw - 2rem)` }}
     >
-      <Image src={src} alt={nama} fill sizes={`min(${Math.round((92 * width) / height)}vh, 100vw)`} className="object-cover" />
+      <div
+        ref={bingkai}
+        className="relative bg-cover"
+        // Gambar kecilnya sudah dimuat, jadi tampil dulu selama yang besar menyusul.
+        style={{ aspectRatio: width / height, backgroundImage: `url("${dari.currentSrc}")` }}
+      >
+        <Image src={src} alt={nama} fill sizes={`min(${Math.round((92 * width) / height)}vh, 100vw)`} className="object-cover" />
+      </div>
+      <Keterangan nama={nama} ket={ket} />
       <button type="button" aria-label={tutup} className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-black/65">
         <X aria-hidden className="size-5" />
       </button>
