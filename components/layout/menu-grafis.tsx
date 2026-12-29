@@ -100,20 +100,20 @@ export function MenuGrafis({
             onClick={(e) => (e.target as Element).closest("a") && tutup()}
             className="flex min-h-full flex-col pr-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-4 sm:pr-8 sm:pl-6"
           >
-            <div className="flex h-18 shrink-0 items-center justify-between pl-4">
+            <div className="flex h-18 shrink-0 items-center justify-between pl-5">
               <span className="font-bold opacity-70">{label}</span>
               <button type="button" aria-label={tutupMenu} onClick={tutup} className={TOMBOL}>
                 <X aria-hidden className="size-5" />
               </button>
             </div>
-            <nav aria-label={label} className="mt-2">
+            <nav aria-label={label} className="mt-2 flex-1 pb-6">
               <ul className="space-y-1">
                 {menu.map(({ id, nama }, i) => {
                   const Ikon = IKON[id]
                   return (
                     <li key={id}>
-                      <TautanBagian {...tautan(id)} style={gayaStiker(i)} className={`flex h-12 items-center gap-3 px-4 text-lg tracking-tight active:bg-white/15 ${STIKER}`}>
-                        <Ikon aria-hidden className="size-5" />
+                      <TautanBagian {...tautan(id)} style={gayaStiker(i)} className={`flex h-13 items-center gap-4 px-5 text-xl tracking-tight active:bg-white/15 ${STIKER}`}>
+                        <Ikon aria-hidden className="size-5 shrink-0" />
                         {nama}
                       </TautanBagian>
                     </li>
@@ -121,7 +121,7 @@ export function MenuGrafis({
                 })}
               </ul>
             </nav>
-            <div className="mt-auto pt-8">
+            <div className="space-y-3 border-t-2 border-white/10 pt-5">
               <div className="grid grid-cols-2 gap-1 rounded-full bg-white/8 p-1">
                 <Suspense>
                   {locales.map((kode) => (
@@ -129,11 +129,11 @@ export function MenuGrafis({
                   ))}
                 </Suspense>
               </div>
-              <div data-digulir="" className="mt-2 flex items-center justify-between pl-4 font-bold [&_button]:size-11 [&_button]:text-inherit">
+              <div data-digulir="" className="flex h-12 items-center justify-between rounded-full bg-white/8 pr-0.5 pl-5 text-sm font-bold [&_button]:size-11 [&_button]:text-inherit">
                 {tema}
                 <ThemeToggle label={gantiTema} />
               </div>
-              <TautanBagian bagian="kontak" lang={lang} className="mt-2 flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f]">
+              <TautanBagian bagian="kontak" lang={lang} className="flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f]">
                 {ajakan}
               </TautanBagian>
             </div>

@@ -31,10 +31,11 @@ export async function Navbar({ lang }: { lang: Locale }) {
           <NavLinks lang={lang} />
         </Suspense>
         <div className="relative z-10 ml-auto flex items-center">
-          <Suspense>
-            <LangSwitch lang={lang} label={t.pilihBahasa} />
-          </Suspense>
-          <span className="max-md:hidden">
+          {/* Di HP, bahasa dan tema ada di dalam laci menu. */}
+          <span className="flex items-center max-md:hidden">
+            <Suspense>
+              <LangSwitch lang={lang} label={t.pilihBahasa} />
+            </Suspense>
             <ThemeToggle label={t.gantiTema} />
           </span>
           <Suspense>
