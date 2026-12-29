@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import type { ComponentProps } from "react"
 import type { Locale } from "@/content/site"
-import { gulirKe } from "@/lib/gulir"
+import { gantiAlamat, gulirKe } from "@/lib/gulir"
 import { alamat, diBeranda, type Halaman } from "@/lib/i18n"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
@@ -30,7 +30,7 @@ export function ScrollLink({
         if (!diBeranda(pathname) || !gulirKe(target)) return
         e.preventDefault()
         // /proyek adalah halaman sendiri, jadi alamatnya tidak ikut diganti.
-        if (target !== "proyek" && pathname !== href) window.history.pushState(null, "", href)
+        if (target !== "proyek") gantiAlamat(href)
       }}
     />
   )

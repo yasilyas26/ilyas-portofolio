@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
-import Image from "next/image"
+import { GambarKartu } from "@/components/gambar-kartu"
 import { MapMiring } from "@/components/map-miring"
 import { TautanMuat } from "@/components/tautan-muat"
 import { cn } from "@/lib/utils"
@@ -57,7 +57,7 @@ export function MapPortofolio({
     </>
   )
   const foto = (src: string) => (
-    <Image src={src} alt="" fill preload sizes="(min-width: 768px) 300px, 55vw" className="object-cover object-top" />
+    <GambarKartu src={src} preload sizes="(min-width: 768px) 300px, 55vw" className="object-top" />
   )
 
   return (

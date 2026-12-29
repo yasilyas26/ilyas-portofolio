@@ -10,6 +10,21 @@ export function gulirKe(id: string, animasi = true) {
   return true
 }
 
+/** Dikirim ke window setelah gantiAlamat, untuk gulir-kembali.tsx. */
+export const GANTI_ALAMAT = "ganti-alamat"
+
+/**
+ * Ganti alamat setelah menggulir di halaman yang sama. Lewat prototipe, karena pushState versi Next memicu
+ * transisi halaman yang membekukan layar tepat saat gulirnya mulai. Akibatnya usePathname tidak ikut berubah,
+ * jadi yang butuh alamat terbaru membaca window.location. State-nya disalin supaya tombol kembali tetap dikenali Next.
+ */
+export function gantiAlamat(href: string) {
+  const { history, location } = window
+  if (location.pathname === href) return
+  History.prototype.pushState.call(history, history.state, "", href)
+  dispatchEvent(new Event(GANTI_ALAMAT))
+}
+
 // Bagian yang dituju dari alamat (#tentang) saat situs pertama dibuka.
 let tujuan = typeof window === "undefined" ? "" : window.location.hash.slice(1)
 // Setelah tombol kembali, posisi gulir terakhir dipertahankan sampai ada klik baru.

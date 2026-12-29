@@ -3,7 +3,7 @@
 import Link from "next/link"
 import type { ComponentProps } from "react"
 import type { Locale } from "@/content/site"
-import { gulirKe } from "@/lib/gulir"
+import { gantiAlamat, gulirKe } from "@/lib/gulir"
 import { alamatGrafis, type BagianGrafis } from "@/lib/i18n"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
@@ -21,7 +21,7 @@ export function TautanBagian({ bagian, lang, ...props }: { bagian?: BagianGrafis
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !gulirKe(bagian ?? "beranda")) return
         e.preventDefault()
-        if (window.location.pathname !== href) window.history.pushState(null, "", href)
+        gantiAlamat(href)
       }}
     />
   )

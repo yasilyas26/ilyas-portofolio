@@ -37,6 +37,10 @@ const id = {
     kirim: "Kirim lewat email",
     subjek: "Pesan dari portofolio",
   },
+  obrolan: {
+    kosong: "Tulis sesuatu",
+    sapaan: ["Halo, selamat datang!", "Makasih udah mampir", "Santai aja tak usah terburu buru lihatnya", "Semoga suka karyaku", "Punya ide? Yuk ngobrol"],
+  },
   menu: "Menu",
   tutupMenu: "Tutup menu",
   tema: "Tema",
@@ -102,6 +106,10 @@ const en: Dictionary = {
     contoh: "What's on your mind?",
     kirim: "Send by email",
     subjek: "Message from your portfolio",
+  },
+  obrolan: {
+    kosong: "Say something",
+    sapaan: ["Hello, welcome!", "Thanks for stopping by", "Take your time", "I hope you like my work", "Got an idea? Let's talk"],
   },
   menu: "Menu",
   tutupMenu: "Close menu",

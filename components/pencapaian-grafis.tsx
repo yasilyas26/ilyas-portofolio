@@ -1,6 +1,7 @@
 import { Eye } from "lucide-react"
 import Image from "next/image"
 import { AngkaNaik } from "@/components/angka-naik"
+import { GambarKartu } from "@/components/gambar-kartu"
 import { PutarVideo } from "@/components/putar-video"
 import type { IsiSitus } from "@/content/isi"
 import { dictionaries, type Locale } from "@/content/site"
@@ -14,11 +15,13 @@ export function PencapaianGrafis({
   daftar,
   ket,
   perusahaan,
+  tempat,
   lang,
 }: {
   daftar: Pencapaian[]
   ket: string
   perusahaan: IsiSitus["grafis"]["perusahaan"]
+  tempat: IsiSitus["grafis"]["tempat"]
   lang: Locale
 }) {
   const t = dictionaries[lang].pencapaian
@@ -27,7 +30,10 @@ export function PencapaianGrafis({
   // Yang tanpa sampul hanya ikut dihitung.
   const kartuVideo = daftar.filter((p) => p.gambar.src)
   // Logonya dari pita perusahaan, dipilih lewat nama yang disebut di keterangan.
-  const tempat = perusahaan.find((p) => p.logo && p.nama && ket.toLowerCase().includes(p.nama.toLowerCase()))
+  const disebut = (nama: string) => !!nama && ket.toLowerCase().includes(nama.toLowerCase())
+  const logo = perusahaan.find((p) => p.logo && disebut(p.nama))
+  // Nama lengkapnya dari daftar tempat karya, misalnya "MSI Indonesia".
+  const namaTempat = tempat.find((p) => disebut(p.nama[lang]))?.nama[lang] ?? logo?.nama
 
   return (
     <section id="pencapaian" className="mx-auto max-w-[96rem] scroll-mt-16 px-4 pb-24 sm:px-8 sm:pb-32">
@@ -36,7 +42,12 @@ export function PencapaianGrafis({
         className="flex flex-col items-center gap-x-16 gap-y-14 overflow-hidden rounded-[2rem] bg-(--lavender) px-5 py-12 text-[#17141f] sm:rounded-[3rem] sm:px-12 sm:py-16 lg:flex-row lg:justify-between lg:px-16"
       >
         <div className="min-w-0 max-lg:w-full">
-          {tempat && <Image src={tempat.logo} alt={tempat.nama} width={192} height={192} className="mb-6 h-20 w-auto object-contain sm:h-24" />}
+          {logo && (
+            <p className="mb-6 flex items-center gap-4 text-2xl leading-none font-bold tracking-tight sm:text-3xl">
+              <Image src={logo.logo} alt="" width={192} height={192} className="h-20 w-auto object-contain sm:h-24" />
+              {namaTempat}
+            </p>
+          )}
           <h2 className="text-[clamp(2.25rem,4.4vw,4.25rem)] leading-none font-black tracking-[-0.055em] uppercase">{t.judul}</h2>
           {ket && <p className="mt-4 max-w-md text-lg leading-snug font-medium text-pretty">{ket}</p>}
           {/* Di tablet tegak rinciannya di samping angkanya. */}
@@ -71,7 +82,7 @@ export function PencapaianGrafis({
             const kartu = "relative aspect-[9/16] w-full overflow-hidden rounded-3xl border-4 border-[#f4f2ed] bg-[#17141f] shadow-xl"
             const isi = (
               <>
-                <Image src={p.gambar.src} alt="" fill sizes="(min-width: 64rem) 15vw, 40vw" className="object-cover" />
+                <GambarKartu gelap src={p.gambar.src} sizes="(min-width: 64rem) 15vw, 40vw" />
                 {p.tayangan && (
                   <span className="absolute bottom-3 left-3 z-1 flex items-center gap-1.5 rounded-full bg-[#17141f] px-3 py-1.5 text-sm font-bold text-white">
                     <Eye aria-hidden className="size-4" />

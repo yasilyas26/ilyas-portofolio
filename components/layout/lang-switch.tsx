@@ -23,7 +23,9 @@ export function TautanBahasa({ kode, lang, className }: { kode: Locale; lang: Lo
       hrefLang={kode}
       lang={kode}
       aria-current={kode === lang ? "true" : undefined}
-      onClick={() => {
+      onClick={(e) => {
+        // Alamatnya bisa sudah berganti karena digulir ke bagian lain (gantiAlamat di lib/gulir.ts).
+        e.currentTarget.href = padanan(window.location.pathname, kode)
         try {
           sessionStorage.setItem(GULIR, String(window.scrollY))
         } catch {}

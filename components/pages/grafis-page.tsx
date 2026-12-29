@@ -74,11 +74,11 @@ export async function GrafisPage({ lang, bagian }: { lang: Locale; bagian?: Bagi
         karya={karya[0]?.gambar.src}
       />
       {(pengalaman.daftar.length > 0 || organisasi.daftar.length > 0) && <PengalamanGrafis kolom={[pengalaman, organisasi]} lang={lang} />}
-      {grafis.pencapaian.length > 0 && <PencapaianGrafis daftar={grafis.pencapaian} ket={grafis.pencapaianKet[lang]} perusahaan={grafis.perusahaan} lang={lang} />}
+      {grafis.pencapaian.length > 0 && <PencapaianGrafis daftar={grafis.pencapaian} ket={grafis.pencapaianKet[lang]} perusahaan={grafis.perusahaan} tempat={grafis.tempat} lang={lang} />}
       <PitaGrafis judul={beranda.judulLogo[lang]} perusahaan={grafis.perusahaan} />
       {karya.length > 0 && <KaryaGrafis karya={karya} judul={t.karyaTerpilih} lang={lang} />}
       <KontakGrafis lang={lang} kontak={kontak} />
-      <KursorPemandu nama={beranda.panggilan} />
+      <KursorPemandu nama={beranda.panggilan} obrolan={t.obrolan} />
       <KursorSaya nama="Me" />
       <HematLayar />
     </>

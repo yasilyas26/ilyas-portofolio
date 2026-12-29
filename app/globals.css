@@ -826,21 +826,21 @@ html:has(.laci[open]) {
     z-index: 1;
 }
 
-/* Kursor bidik (crosshair.tsx) tetap paling atas dan tetap bergerak selama halaman berganti. */
-.kursor-bidik {
-    view-transition-name: kursor-bidik;
+/* Mouse pengunjung (kursor-saya.tsx) tetap paling atas dan tetap bergerak selama halaman berganti. */
+.kursor-saya {
+    view-transition-name: kursor-saya;
 }
 
-::view-transition-group(kursor-bidik) {
+::view-transition-group(kursor-saya) {
     z-index: 2;
     animation: none;
 }
 
-::view-transition-old(kursor-bidik) {
+::view-transition-old(kursor-saya) {
     display: none;
 }
 
-::view-transition-new(kursor-bidik) {
+::view-transition-new(kursor-saya) {
     animation: none;
 }
 
@@ -2052,14 +2052,10 @@ li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
     }
 }
 
-@keyframes kursor-nama {
-    to {
-        translate: 0.5rem 0.4rem;
-    }
-}
-
 /* Kursor pemandu dan kotak seleksinya (kursor-pemandu.tsx). Di atas isi, di bawah navbar. */
 .pemandu {
+    /* Di Graphic Designer warnanya dari .grafis. */
+    --warna-kursor: #a78bfa;
     position: fixed;
     inset: 0;
     z-index: 30;
@@ -2069,6 +2065,10 @@ li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
 
 :root:not([data-pemandu]) .pemandu {
     display: none;
+}
+
+.grafis .pemandu {
+    --warna-kursor: var(--oranye);
 }
 
 [data-pemandu] [data-kursor-awal] {
@@ -2090,6 +2090,53 @@ li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
 
 .pemandu-kursor[data-klik] svg {
     scale: 0.7;
+}
+
+/* Obrolan seperti menekan / di Figma: namanya berganti jadi tulisan yang sedang diketik. */
+.pemandu-kursor .kursor-label {
+    white-space: nowrap;
+    transform-origin: 0 0;
+}
+
+.pemandu-kursor[data-ngetik] .kursor-label {
+    /* Kalimat panjang turun ke baris berikutnya di HP. */
+    width: max-content;
+    max-width: calc(100vw - 4.5rem);
+    line-height: 1.25;
+    white-space: normal;
+    padding: 0.6rem 1rem;
+    border-radius: 0 1.25rem 1.25rem;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.2);
+    animation: obrolan-buka 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes obrolan-buka {
+    from {
+        scale: 0.6;
+    }
+}
+
+/* Garis kedip: di depan tulisan contoh, atau di belakang yang sudah diketik. */
+.pemandu-kursor[data-ngetik="kosong"] .kursor-label {
+    color: rgb(23 20 31 / 0.6);
+}
+
+.pemandu-kursor[data-ngetik="kosong"] .kursor-label::before,
+.pemandu-kursor[data-ngetik="isi"] .kursor-label::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-inline: 1px;
+    vertical-align: -0.15em;
+    background: #17141f;
+    animation: garis-kedip 1s steps(1) infinite;
+}
+
+@keyframes garis-kedip {
+    50% {
+        opacity: 0;
+    }
 }
 
 .pemandu-kotak {
@@ -2115,7 +2162,7 @@ li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
 
 /* Mouse pengunjung (kursor-saya.tsx). */
 .kursor-saya {
-    --warna-kursor: var(--hijau);
+    --warna-kursor: #3ecf8e;
     position: fixed;
     top: 0;
     left: 0;
@@ -2141,7 +2188,7 @@ li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
     scale: 0.85;
 }
 
-[data-kursor-saya] .grafis :not(textarea, dialog, dialog *) {
+[data-kursor-saya] body :not(textarea, dialog, dialog *) {
     cursor: none !important;
 }
 
@@ -2168,10 +2215,6 @@ section[data-blok="tampil"] {
 
     .pita-belakang .pita-isi {
         animation-direction: reverse;
-    }
-
-    .pemandu-kursor[data-diam] .kursor-nama {
-        animation: kursor-nama 2.8s ease-in-out infinite alternate;
     }
 
     .panel-tentang {

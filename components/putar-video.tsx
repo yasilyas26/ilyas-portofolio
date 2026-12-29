@@ -1,6 +1,6 @@
 "use client"
 
-import { Play, Volume2, VolumeX, X } from "lucide-react"
+import { LoaderCircle, Play, Volume2, VolumeX, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Keterangan } from "@/components/gambar-besar"
 import { cn } from "@/lib/utils"
@@ -33,7 +33,10 @@ export function PutarVideo({
   const kartu = useRef<HTMLVideoElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [jalan, setJalan] = useState(false)
+  /** Sudah diminta berjalan, tapi datanya belum cukup. */
+  const [muat, setMuat] = useState(false)
   const [senyap, setSenyap] = useState(true)
+  const [sampulBesar, setSampulBesar] = useState({ rasio: 1, gambar: "" })
   /** Titik mulai di dialog (detik). Kosong selama dialognya tertutup. */
   const [buka, setBuka] = useState<number | null>(null)
   const label = `${teks.putar}: ${judul}`
@@ -60,7 +63,7 @@ export function PutarVideo({
   const tombolPutar = (
     <span aria-hidden className="absolute inset-0 grid place-items-center">
       <span className="grid size-16 place-items-center rounded-full bg-[#f4f2ed] text-[#17141f] shadow-lg transition-transform duration-300 group-hover:scale-115 motion-reduce:transition-none">
-        <Play className="ml-1 size-6 fill-current" />
+        {muat ? <LoaderCircle className="size-7 animate-spin" /> : <Play className="ml-1 size-6 fill-current" />}
       </span>
     </span>
   )
@@ -98,11 +101,18 @@ export function PutarVideo({
           preload="none"
           aria-hidden
           tabIndex={-1}
+          onPlay={() => setMuat(true)}
+          onWaiting={() => setMuat(true)}
+          onError={() => setMuat(false)}
           onPlaying={(e) => {
+            setMuat(false)
             e.currentTarget.dataset.mulai = ""
             setJalan(true)
           }}
-          onPause={() => setJalan(false)}
+          onPause={() => {
+            setMuat(false)
+            setJalan(false)
+          }}
           onVolumeChange={(e) => setSenyap(e.currentTarget.muted)}
           // Sebelum pernah berjalan, yang terlihat sampulnya.
           className={"absolute inset-0 size-full object-cover not-data-mulai:opacity-0"}
@@ -112,13 +122,16 @@ export function PutarVideo({
           aria-haspopup="dialog"
           tabIndex={tabIndex}
           aria-label={label}
-          onClick={() => {
+          onClick={(e) => {
+            // Sampul di kartunya sudah dimuat, jadi ukuran dan gambarnya dipakai selama video besarnya menyusul.
+            const img = e.currentTarget.parentElement?.querySelector("img")
+            if (img?.naturalWidth) setSampulBesar({ rasio: img.naturalWidth / img.naturalHeight, gambar: img.currentSrc })
             setBuka(kartu.current?.currentTime ?? 0)
             dialog.current?.showModal()
           }}
           className="absolute inset-0 cursor-pointer"
         >
-          {!jalan && tombolPutar}
+          {(muat || !jalan) && tombolPutar}
         </button>
         <button
           type="button"
@@ -137,7 +150,7 @@ export function PutarVideo({
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         className="m-auto overflow-hidden rounded-3xl bg-black text-white backdrop:bg-black/80 open:animate-[blur-fade_0.25s_ease-out]"
       >
-        {buka !== null && <VideoBesar src={video} sampul={sampul} mulai={buka} senyap={senyap} />}
+        {buka !== null && <VideoBesar src={video} sampul={sampul} awal={sampulBesar} mulai={buka} senyap={senyap} />}
         {buka !== null && ket !== undefined && <Keterangan nama={judul} ket={ket} />}
         <button
           type="button"
@@ -153,8 +166,21 @@ export function PutarVideo({
 }
 
 /** Melanjutkan dari titik di kartunya, dan pasti berhenti saat dilepas walau belum selesai dimuat. */
-function VideoBesar({ src, sampul, mulai, senyap }: { src: string; sampul: string; mulai: number; senyap: boolean }) {
+function VideoBesar({
+  src,
+  sampul,
+  awal,
+  mulai,
+  senyap,
+}: {
+  src: string
+  sampul: string
+  awal: { rasio: number; gambar: string }
+  mulai: number
+  senyap: boolean
+}) {
   const video = useRef<HTMLVideoElement>(null)
+  const [siap, setSiap] = useState(false)
 
   useEffect(() => {
     const el = video.current
@@ -173,6 +199,13 @@ function VideoBesar({ src, sampul, mulai, senyap }: { src: string; sampul: strin
       controls
       loop
       playsInline
+      onLoadedMetadata={() => setSiap(true)}
+      // Sebelum ukurannya diketahui, video hanya kotak kecil 300x150.
+      style={
+        siap || !awal.gambar
+          ? undefined
+          : { width: `min((92dvh - 6rem) * ${awal.rasio}, 100vw - 2rem)`, aspectRatio: awal.rasio, background: `url("${awal.gambar}") center / cover` }
+      }
       className="block h-auto max-h-[calc(92dvh-6rem)] w-auto max-w-[calc(100vw-2rem)]"
     />
   )

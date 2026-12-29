@@ -1,8 +1,8 @@
 "use client"
 
-import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import { GambarBesar, type Diperbesar } from "@/components/gambar-besar"
+import { GambarKartu } from "@/components/gambar-kartu"
 import { PutarVideo } from "@/components/putar-video"
 
 type Butir = { src: string; video: string; width: number; height: number; nama: string; ket: string }
@@ -127,7 +127,7 @@ function Baris({ isi, arah, teks, onBesar }: { isi: Butir[]; arah: 1 | -1; teks:
       <ul ref={rel}>
         {Array.from({ length: salinan }, (_, u) =>
           isi.map((k) => {
-            const gambar = <Image src={k.src} alt="" fill sizes={`${Math.round((42 * k.width) / k.height)}vh`} draggable={false} className="object-cover" />
+            const gambar = <GambarKartu gelap src={k.src} sizes={`${Math.round((42 * k.width) / k.height)}vh`} draggable={false} />
             // Salinan kedua dan seterusnya hanya untuk mata.
             const tabIndex = u ? -1 : undefined
             return (

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef } from "react"
+import { GANTI_ALAMAT } from "@/lib/gulir"
 
 /** Lama turunnya mengikuti jarak, dalam batas ini (milidetik). */
 const LAMA = { min: 800, maks: 1700 }
@@ -20,6 +21,8 @@ export function GulirKembali() {
   /** Posisi yang dituju setelah tombol kembali, sampai halamannya tampil. */
   const tujuan = useRef<number | null>(null)
   const tampil = useRef({ pathname, sejak: 0 })
+  /** Alamat menurut Next. Tidak ikut berubah saat gantiAlamat (lib/gulir.ts), padahal halamannya sama. */
+  const alamatNext = useRef(pathname)
   const henti = useRef<(() => void) | null>(null)
 
   useEffect(() => {
@@ -32,21 +35,31 @@ export function GulirKembali() {
       const y = posisi.current.get(location.pathname)
       // Tidak tercatat, misalnya setelah dimuat ulang: posisinya diurus browser.
       if (y === undefined) return
-      if (location.pathname !== tampil.current.pathname) tujuan.current = y
+      if (location.pathname !== alamatNext.current) tujuan.current = y
       // Halaman yang masih tersimpan bisa sudah tampil sebelum pendengar ini dipanggil.
-      else if (tampil.current.sejak >= e.timeStamp) henti.current = turun(y, () => (henti.current = null))
+      else if (location.pathname !== tampil.current.pathname || tampil.current.sejak >= e.timeStamp) {
+        tampil.current.pathname = location.pathname
+        henti.current?.()
+        henti.current = turun(y, () => (henti.current = null))
+      }
+    }
+    const ganti = () => {
+      tampil.current.pathname = location.pathname
     }
     // Halamannya bisa sudah digulir sebelum ini terpasang.
     catat()
     addEventListener("scroll", catat, { passive: true })
     addEventListener("popstate", mundur)
+    addEventListener(GANTI_ALAMAT, ganti)
     return () => {
       removeEventListener("scroll", catat)
       removeEventListener("popstate", mundur)
+      removeEventListener(GANTI_ALAMAT, ganti)
     }
   }, [])
 
   useLayoutEffect(() => {
+    alamatNext.current = pathname
     tampil.current = { pathname, sejak: performance.now() }
     const y = tujuan.current
     tujuan.current = null

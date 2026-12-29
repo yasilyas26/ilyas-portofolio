@@ -52,7 +52,7 @@ export function KursorNama({ nama, className }: { nama: string; className?: stri
       <svg viewBox="0 0 20 20" className="size-6 shrink-0 sm:size-7">
         <path d="M2 2l6 16 2.5-7L18 8.5Z" fill="var(--warna-kursor)" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
-      <span className="mt-5 -ml-1 rounded-full rounded-tl-none bg-(--warna-kursor) px-3 py-1.5">{nama}</span>
+      <span className="kursor-label mt-5 -ml-1 rounded-full rounded-tl-none bg-(--warna-kursor) px-3 py-1.5">{nama}</span>
     </span>
   )
 }

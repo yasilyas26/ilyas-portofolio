@@ -3,6 +3,7 @@
 import Link from "next/link"
 import type { ComponentProps } from "react"
 import type { Locale } from "@/content/site"
+import { gantiAlamat } from "@/lib/gulir"
 import { alamat, diBeranda } from "@/lib/i18n"
 import { TANPA_ANIMASI } from "@/lib/transisi"
 
@@ -25,7 +26,7 @@ export function TautanHero({ lang, ke, ...props }: { lang: Locale; ke?: string }
         e.preventDefault()
         const halus = !matchMedia("(prefers-reduced-motion: reduce)").matches
         window.scrollTo({ top: 0, behavior: halus ? "smooth" : "auto" })
-        if (pathname !== href) window.history.pushState(null, "", href)
+        gantiAlamat(href)
       }}
     />
   )
