@@ -16,15 +16,18 @@ import type { Tab } from "./menu"
 import { SaklarTampil, useAksi } from "./panel-proyek"
 import { Pengunjung } from "./pengunjung"
 
+/** Cerita yang dipakai di halamannya. Susunan UI/UX diwakili bagian masalah. */
+const cerita = (p: Proyek) => (p.susunan === "uiux" ? p.kasus?.masalah : p.cerita) ?? { id: "", en: "" }
+
 /** Yang membuat case study sebuah proyek lengkap. */
 const SYARAT: { nama: string; ada: (p: Proyek) => boolean }[] = [
   { nama: "Logo", ada: (p) => Boolean(p.logo) },
   { nama: "Peran", ada: (p) => Boolean(p.peran.id) },
   { nama: "Konteks", ada: (p) => Boolean(p.konteks.id) },
   { nama: "Status", ada: (p) => Boolean(p.status) },
-  { nama: "Cerita", ada: (p) => Boolean(p.cerita.id) },
+  { nama: "Cerita", ada: (p) => Boolean(cerita(p).id) },
   { nama: "Galeri", ada: (p) => p.galeri.length > 0 },
-  { nama: "Inggris", ada: (p) => p.ringkasan.en !== p.ringkasan.id && p.cerita.en !== p.cerita.id },
+  { nama: "Inggris", ada: (p) => p.ringkasan.en !== p.ringkasan.id && cerita(p).en !== cerita(p).id },
 ]
 
 function LogoKecil({ proyek }: { proyek: Proyek }) {

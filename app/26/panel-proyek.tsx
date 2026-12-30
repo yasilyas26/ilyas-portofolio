@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUp } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useRef, useState, useTransition } from "react"
-import { KATEGORI, MAKS_TEKNOLOGI, STATUS, type Proyek } from "@/content/proyek"
+import { KATEGORI, MAKS_TEKNOLOGI, STATUS, type BagianKasus, type Proyek } from "@/content/proyek"
 import { dictionaries } from "@/content/site"
 import { cn } from "@/lib/utils"
 import { aturTampil, geserProyek, hapusProyek, simpan, type Hasil } from "./actions"
@@ -16,10 +16,25 @@ import { perkecil } from "./perkecil"
 /** Yang sama dengan Indonesia dikosongkan, supaya ikut berubah saat teks Indonesianya diganti. */
 const inggris = (teks?: Proyek["ringkasan"]) => (teks && teks.en !== teks.id ? teks.en : "")
 
-const DETAIL: { nama: "peran" | "konteks" | "cerita"; label: string; petunjuk: string; maks: number; baris?: number }[] = [
+type Isian = { nama: "peran" | "konteks" | "cerita" | BagianKasus; label: string; petunjuk: string; maks: number; baris?: number }
+
+const DETAIL: Isian[] = [
   { nama: "peran", label: "Peran", petunjuk: "Contoh: Web Developer", maks: 100 },
   { nama: "konteks", label: "Konteks", petunjuk: "Contoh: tugas kuliah, atau nama klien", maks: 150 },
+]
+
+const CERITA: Isian[] = [
   { nama: "cerita", label: "Cerita proyek", petunjuk: "Awali baris dengan ## untuk judul, misalnya ## Masalah. Awali dengan - untuk daftar. Judul yang umum di case study: Masalah, Riset, Solusi, Hasil, Pelajaran.", maks: 5000, baris: 10 },
+]
+
+// Urutannya sama dengan di halaman.
+const KASUS: Isian[] = [
+  { nama: "masalah", label: "Masalah", petunjuk: "Siapa yang kesulitan, dan apa kesulitannya. Satu paragraf cukup.", maks: 2000, baris: 4 },
+  { nama: "bagianSaya", label: "Peran saya", petunjuk: "Apa saja yang kamu kerjakan sendiri, dan mana yang dikerjakan tim.", maks: 2000, baris: 4 },
+  { nama: "keputusan", label: "Keputusan utama", petunjuk: "Satu baris satu keputusan, ditulis Judul: alasannya. Yang punya gambar cukup diisi di bagian gambar di bawah.", maks: 2000, baris: 5 },
+  { nama: "proses", label: "Proses", petunjuk: "Satu baris satu langkah, ditulis Judul: penjelasannya. Yang punya gambar cukup diisi di bagian gambar di bawah.", maks: 2000, baris: 5 },
+  { nama: "layar", label: "Tampilan", petunjuk: "Apa saja yang dirancang. Awali baris dengan - untuk daftar. Tampil di atas gambarnya.", maks: 2000, baris: 5 },
+  { nama: "hasil", label: "Hasil", petunjuk: "Versi lengkapnya: apa yang terbukti, apa yang belum, dan langkah berikutnya. Awali baris dengan - untuk daftar.", maks: 2000, baris: 5 },
 ]
 
 // Batas satu kali kirim ke server 4 MB, disisakan untuk teksnya.
@@ -42,6 +57,28 @@ export function useAksi() {
   return { hasil, setHasil, proses, jalankan }
 }
 
+/** Kolom Indonesia dan Inggris untuk tiap isian. */
+function IsianTeks({ daftar, proyek }: { daftar: Isian[]; proyek?: Proyek }) {
+  return daftar.map(({ nama, label, petunjuk: contoh, maks, baris }) => {
+    const isi = nama === "peran" || nama === "konteks" || nama === "cerita" ? proyek?.[nama] : proyek?.kasus?.[nama]
+    return (["id", "en"] as const).map((l) => {
+      const atribut = {
+        name: `${nama}${l === "id" ? "Id" : "En"}`,
+        maxLength: maks,
+        defaultValue: l === "id" ? isi?.id : inggris(isi),
+        className: kolom,
+      }
+      return (
+        <label key={nama + l} className="block text-sm">
+          {label} ({l === "id" ? "Indonesia" : "Inggris"})
+          <span className={petunjuk}>{l === "id" ? contoh : "Kalau kosong, teks Indonesianya yang dipakai."}</span>
+          {baris ? <textarea rows={baris} {...atribut} /> : <input {...atribut} />}
+        </label>
+      )
+    })
+  })
+}
+
 function FormProyek({
   proyek,
   onSelesai,
@@ -57,6 +94,7 @@ function FormProyek({
   const [pratinjau, setPratinjau] = useState("")
   const [teknologi, setTeknologi] = useState(proyek?.teknologi.join(", ") ?? "")
   const [galeri, setGaleri] = useState(() => dariProyek(proyek))
+  const [susunan, setSusunan] = useState(proyek?.susunan === "uiux" ? "uiux" : "")
   const [sibuk, setSibuk] = useState(false)
   const formulir = useRef<HTMLFormElement>(null)
 
@@ -204,26 +242,25 @@ function FormProyek({
         <textarea name="ringkasanEn" rows={3} maxLength={600} defaultValue={inggris(proyek?.ringkasan)} className={kolom} />
       </label>
       <details className="rounded-lg border px-4 py-3">
-        <summary className="cursor-pointer text-sm">Isi case study: peran, konteks, cerita, dan galeri</summary>
+        <summary className="cursor-pointer text-sm">Isi case study: peran, konteks, cerita, dan gambar</summary>
         <div className="space-y-5 pt-4">
-          {DETAIL.map(({ nama, label, petunjuk: contoh, maks, baris }) =>
-            (["id", "en"] as const).map((l) => {
-              const atribut = {
-                name: `${nama}${l === "id" ? "Id" : "En"}`,
-                maxLength: maks,
-                defaultValue: l === "id" ? proyek?.[nama].id : inggris(proyek?.[nama]),
-                className: kolom,
-              }
-              return (
-                <label key={nama + l} className="block text-sm">
-                  {label} ({l === "id" ? "Indonesia" : "Inggris"})
-                  <span className={petunjuk}>{l === "id" ? contoh : "Kalau kosong, teks Indonesianya yang dipakai."}</span>
-                  {baris ? <textarea rows={baris} {...atribut} /> : <input {...atribut} />}
-                </label>
-              )
-            }),
-          )}
-          <IsianGaleri isi={galeri} ubah={setGaleri} sibuk={sibuk} setSibuk={setSibuk} setGalat={setGalat} />
+          <IsianTeks daftar={DETAIL} proyek={proyek} />
+          <label className="block text-sm">
+            Susunan case study
+            <select name="susunan" value={susunan} onChange={(e) => setSusunan(e.target.value === "uiux" ? "uiux" : "")} className={kolom}>
+              <option value="">Cerita bebas</option>
+              <option value="uiux">UI/UX</option>
+            </select>
+            <span className={petunjuk}>Isi susunan yang satunya tetap tersimpan. Bagian yang kosong tidak tampil di situs.</span>
+          </label>
+          {/* Disembunyikan, bukan dilepas, supaya isinya tetap ikut terkirim. */}
+          <div className={cn("space-y-5", susunan === "uiux" && "hidden")}>
+            <IsianTeks daftar={CERITA} proyek={proyek} />
+          </div>
+          <div className={cn("space-y-5", susunan !== "uiux" && "hidden")}>
+            <IsianTeks daftar={KASUS} proyek={proyek} />
+          </div>
+          <IsianGaleri uiux={susunan === "uiux"} isi={galeri} ubah={setGaleri} sibuk={sibuk} setSibuk={setSibuk} setGalat={setGalat} />
         </div>
       </details>
       {galat && (

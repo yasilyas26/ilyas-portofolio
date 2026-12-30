@@ -11,10 +11,27 @@ export type Status = (typeof STATUS)[number]
 /** Panjang daftar teknologi satu proyek, dalam huruf. */
 export const MAKS_TEKNOLOGI = 500
 
-export const MAKS_GALERI = 12
-export const MAKS_KET_GALERI = 300
+export const MAKS_GALERI = 24
+export const MAKS_KET_GALERI = 600
+export const MAKS_JUDUL_GALERI = 100
 
-export type GambarGaleri = { src: string; width: number; height: number; ket: Record<Locale, string> }
+/** Tempat gambar di case study UI/UX. Urutannya sama dengan di halaman. */
+export const TEMPAT_GAMBAR = ["keputusan", "proses", "layar"] as const
+export type TempatGambar = (typeof TEMPAT_GAMBAR)[number]
+
+/** Bagian teks di case study UI/UX. Judulnya ada di content/site.ts. */
+export const BAGIAN_KASUS = ["masalah", "bagianSaya", "keputusan", "proses", "layar", "hasil"] as const
+export type BagianKasus = (typeof BAGIAN_KASUS)[number]
+
+export type GambarGaleri = {
+  src: string
+  width: number
+  height: number
+  ket: Record<Locale, string>
+  /** Hanya dipakai di susunan UI/UX. Tanpa tempat, gambarnya masuk ke layar. */
+  tempat?: TempatGambar
+  judul?: Record<Locale, string>
+}
 
 export type Proyek = {
   id: string
@@ -37,11 +54,15 @@ export type Proyek = {
   konteks: Record<Locale, string>
   /** "## " di awal baris jadi subjudul, "- " jadi daftar. */
   cerita: Record<Locale, string>
+  /** "uiux": halamannya memakai kasus, bukan cerita. "bebas": sengaja dikembalikan ke cerita. */
+  susunan?: "uiux" | "bebas"
+  /** Baris keputusan dan proses ditulis "Judul: penjelasan". */
+  kasus?: Partial<Record<BagianKasus, Record<Locale, string>>>
   galeri: GambarGaleri[]
 }
 
 // Proyek awal. Setelah ada perubahan dari /26, yang dipakai adalah data tersimpan.
-export const proyekBawaan: Omit<Proyek, "galeri">[] = [
+export const proyekBawaan: (Omit<Proyek, "galeri"> & Partial<Pick<Proyek, "galeri">>)[] = [
   {
     id: "miegacoy",
     nama: "MieGacoy",
@@ -206,6 +227,113 @@ Healitfy brings all of those steps into one app. Patients can find a doctor, boo
 - Ideate: the booking button names the chosen day and time, taken slots are crossed out, payment methods only expand when selected, and canceling needs confirmation.
 - Prototype: the flow was designed in Figma, from sign-up to medical reports, including an empty schedule and a payment in progress.`,
     },
+    galeri: [
+      {
+        src: "/proyek/layar/healitfy-tombol-pesan.webp",
+        width: 780,
+        height: 1698,
+        tempat: "keputusan",
+        judul: { id: "Tombol pesan menyebut hari dan jam", en: "The booking button names the day and time" },
+        ket: { id: "Pasien bisa memastikan jadwal yang dipilih tepat sebelum memesan.", en: "Patients can confirm the slot they chose right before booking." },
+      },
+      {
+        src: "/proyek/layar/healitfy-jam-terisi.webp",
+        width: 780,
+        height: 1698,
+        tempat: "keputusan",
+        judul: { id: "Jam yang terisi dicoret", en: "Taken slots are crossed out" },
+        ket: { id: "Pasien langsung tahu jadwal mana yang masih kosong.", en: "Patients can see at once which times are still open." },
+      },
+      {
+        src: "/proyek/layar/healitfy-pembayaran.webp",
+        width: 780,
+        height: 1698,
+        tempat: "keputusan",
+        judul: { id: "Metode pembayaran terbuka saat dipilih", en: "Payment methods expand when selected" },
+        ket: { id: "Pilihannya tetap ringkas, dan rinciannya baru muncul waktu dibutuhkan.", en: "The list stays short, and details only appear when they are needed." },
+      },
+      {
+        src: "/proyek/layar/healitfy-pembatalan.webp",
+        width: 780,
+        height: 1698,
+        tempat: "keputusan",
+        judul: { id: "Pembatalan harus dikonfirmasi", en: "Canceling needs confirmation" },
+        ket: { id: "Janji temu tidak hilang karena salah tekan.", en: "An appointment is not lost to a wrong tap." },
+      },
+      {
+        src: "/proyek/layar/healitfy-beranda.webp",
+        width: 780,
+        height: 1698,
+        ket: { id: "Beranda dengan janji temu terdekat", en: "Home with the next appointment" },
+      },
+      {
+        src: "/proyek/layar/healitfy-daftar-dokter.webp",
+        width: 780,
+        height: 1698,
+        ket: { id: "Daftar dokter per spesialisasi", en: "Doctors by specialty" },
+      },
+      {
+        src: "/proyek/layar/healitfy-berhasil.webp",
+        width: 780,
+        height: 1698,
+        ket: { id: "Pemesanan berhasil", en: "Booking confirmed" },
+      },
+      {
+        src: "/proyek/layar/healitfy-jadwal.webp",
+        width: 780,
+        height: 1698,
+        ket: { id: "Jadwal yang akan datang", en: "Upcoming appointments" },
+      },
+      {
+        src: "/proyek/layar/healitfy-pesan.webp",
+        width: 780,
+        height: 1698,
+        ket: { id: "Pesan dengan dokter", en: "Messages with a doctor" },
+      },
+      {
+        src: "/proyek/layar/healitfy-laporan.webp",
+        width: 780,
+        height: 1698,
+        ket: { id: "Laporan medis", en: "Medical reports" },
+      },
+    ],
+    susunan: "uiux",
+    kasus: {
+      masalah: {
+        id: "Untuk satu kali konsultasi, pasien harus mencari dokter, mencocokkan jadwal, membayar, dan menyimpan hasil pemeriksaan. Kalau semua itu dilakukan di tempat yang berbeda, prosesnya jadi merepotkan.",
+        en: "For a single consultation, patients have to find a doctor, match schedules, pay, and keep their medical reports. When each step happens in a different place, the process becomes a hassle.",
+      },
+      bagianSaya: {
+        id: "Healitfy adalah proyek mandiri yang saya kerjakan sendiri, bukan pesanan klien. Saya merancang alur, tampilan, dan prototipenya di Figma.",
+        en: "Healitfy is a personal project that I did on my own, not client work. I designed the flow, the screens, and the prototype in Figma.",
+      },
+      proses: {
+        id: `Empathize: saya melihat prosesnya dari sisi pasien, dari mencari dokter sampai menyimpan hasil pemeriksaan.
+Define: pasien butuh satu tempat untuk semua langkah itu, dengan biaya dan jadwal yang jelas sebelum membayar.
+Ideate: saya mencari cara supaya jadwal, pembayaran, dan pembatalan mudah dipahami.
+Prototype: alurnya dirancang di Figma, termasuk jadwal kosong dan pembayaran yang sedang diproses.`,
+        en: `Empathize: I looked at the process from the patient's side, from finding a doctor to keeping the medical reports.
+Define: patients need one place for all of those steps, with a clear cost and schedule before they pay.
+Ideate: I looked for ways to make schedules, payment, and canceling easy to understand.
+Prototype: the flow was designed in Figma, including an empty schedule and a payment in progress.`,
+      },
+      layar: {
+        id: `- Perkenalan aplikasi, pendaftaran, masuk, verifikasi kode, dan atur ulang kata sandi.
+- Pencarian dokter dengan filter, daftar per spesialisasi, dan profil dokter dengan jadwal kosongnya.
+- Pemesanan, dari ringkasan biaya sampai pembayaran lewat QRIS, e-wallet, virtual account, atau kartu.
+- Jadwal yang akan datang, selesai, dan dibatalkan, termasuk mengganti waktu.
+- Pesan dan telepon dengan dokter, notifikasi, laporan medis, dan profil.`,
+        en: `- App introduction, sign-up, login, code verification, and password reset.
+- Doctor search with filters, a list for each specialty, and doctor profiles with their open slots.
+- Booking, from the cost summary to payment by QRIS, e-wallet, virtual account, or card.
+- Upcoming, completed, and canceled appointments, including rescheduling.
+- Messages and calls with a doctor, notifications, medical reports, and a profile.`,
+      },
+      hasil: {
+        id: "Hasilnya prototipe di Figma yang mencakup alur dari pendaftaran, pemesanan, dan pembayaran sampai laporan medis. Karena masih konsep, dokter, pasien, dan datanya hanya contoh.",
+        en: "The result is a Figma prototype that covers the flow from sign-up, booking, and payment to medical reports. It is still a concept, so the doctors, the patient, and their data are only examples.",
+      },
+    },
   },
   {
     id: "polang",
@@ -256,6 +384,85 @@ Polang puts lost and found reports from every year group in one app. Each post h
 - Define: reports need to be in one place, with a clear status and a way to confirm the owner.
 - Ideate: a verification question from the finder, status labels with wording and colour, and a reminder to meet in a public spot or hand the item over via security.
 - Prototype: the flow was designed in Figma, from creating a post to a resolved claim, including loading, no connection, and empty search results.`,
+    },
+    galeri: [
+      {
+        src: "/proyek/layar/polang-verifikasi.webp",
+        width: 778,
+        height: 1686,
+        tempat: "keputusan",
+        judul: { id: "Penemu memasang pertanyaan verifikasi", en: "Finders set a verification question" },
+        ket: { id: "Barang bisa dikembalikan ke pemilik yang benar.", en: "The item can go back to its rightful owner." },
+      },
+      {
+        src: "/proyek/layar/polang-status.webp",
+        width: 778,
+        height: 1686,
+        tempat: "keputusan",
+        judul: { id: "Status memakai tulisan dan warna", en: "Statuses use wording and colour" },
+        ket: { id: "Perkembangan laporan terbaca tanpa bergantung pada warna saja.", en: "Progress can be read without relying on colour alone." },
+      },
+      {
+        src: "/proyek/layar/polang-tempat-bertemu.webp",
+        width: 778,
+        height: 1686,
+        tempat: "keputusan",
+        judul: { id: "Ada pengingat soal tempat bertemu", en: "A reminder about where to meet" },
+        ket: { id: "Serah terima dilakukan di tempat umum, atau barangnya dititipkan ke satpam.", en: "Handovers happen in a public spot, or the item is left with security." },
+      },
+      {
+        src: "/proyek/layar/polang-pesan.webp",
+        width: 778,
+        height: 1686,
+        ket: { id: "Pesan dan permintaan klaim", en: "Messages and claim requests" },
+      },
+      {
+        src: "/proyek/layar/polang-notifikasi.webp",
+        width: 778,
+        height: 1686,
+        ket: { id: "Notifikasi", en: "Notifications" },
+      },
+      {
+        src: "/proyek/layar/polang-profil.webp",
+        width: 778,
+        height: 1684,
+        ket: { id: "Profil dan postingan sendiri", en: "Profile and own posts" },
+      },
+    ],
+    susunan: "uiux",
+    kasus: {
+      masalah: {
+        id: "Informasi barang hilang di kampus selama ini hanya tersebar di grup WhatsApp tiap angkatan. Mahasiswa yang kehilangan barang sulit menjangkau angkatan lain, dan tidak tahu perkembangan barang yang sudah dilaporkan.",
+        en: "News about lost items on campus only circulated in separate WhatsApp groups for each year group. Students who lost something had trouble reaching other year groups, and could not follow what happened to an item once it was reported.",
+      },
+      bagianSaya: {
+        id: "Polang adalah proyek kelompok. Peran saya di sini UI/UX Designer.",
+        en: "Polang is a group project. My role was UI/UX Designer.",
+      },
+      proses: {
+        id: `Empathize: mahasiswa sulit menjangkau angkatan lain, dan penemu perlu yakin barangnya diambil oleh pemilik yang benar.
+Define: laporan perlu terkumpul di satu tempat, statusnya jelas, dan ada cara untuk memastikan pemiliknya.
+Ideate: idenya mencakup pertanyaan verifikasi, label status, dan pengingat serah terima.
+Prototype: alurnya dirancang di Figma, termasuk saat memuat, tidak ada koneksi, dan pencarian kosong.`,
+        en: `Empathize: students had trouble reaching other year groups, and finders need to be sure an item goes to its rightful owner.
+Define: reports need to be in one place, with a clear status and a way to confirm the owner.
+Ideate: ideas included a verification question, status labels, and a handover reminder.
+Prototype: the flow was designed in Figma, including loading, no connection, and empty search results.`,
+      },
+      layar: {
+        id: `- Beranda berisi postingan barang hilang dan temuan, dengan filter, pencarian, dan komentar.
+- Membuat postingan, lengkap dengan foto dan draf.
+- Klaim barang lewat pesan, sampai postingan ditandai selesai.
+- Pendaftaran dengan NIM, notifikasi, profil, dan pengaturan.`,
+        en: `- A home feed of lost and found posts, with filters, search, and comments.
+- Creating a post, with photos and drafts.
+- Claiming an item through messages, up to marking the post as resolved.
+- Registration with a student number, notifications, a profile, and settings.`,
+      },
+      hasil: {
+        id: "Hasilnya prototipe di Figma, dari membuat postingan dan klaim lewat pesan sampai postingan ditandai selesai.",
+        en: "The result is a Figma prototype, from creating a post and claiming an item through messages to marking the post as resolved.",
+      },
     },
   },
   {
@@ -313,6 +520,131 @@ NusaLore arranges Indonesian history on a timeline. Visitors pick a year and a d
 - Ideate: a timeline by decade, year, and month, the number of events in each year, a dot on months with content, and a calendar next to the list of events.
 - Prototype: the screens were designed in Figma for visitors and admins, including a mobile version and the message shown when an admin enters a wrong email or password.`,
     },
+    galeri: [
+      {
+        src: "/proyek/layar/nusalore-linimasa.webp",
+        width: 1600,
+        height: 920,
+        tempat: "keputusan",
+        judul: { id: "Linimasa per dekade, tahun, dan bulan", en: "A timeline by decade, year, and month" },
+        ket: { id: "Pembaca menemukan peristiwa lewat waktunya, bukan lewat judul artikel.", en: "Readers find events by time, not by article title." },
+      },
+      {
+        src: "/proyek/layar/nusalore-penanda.webp",
+        width: 1600,
+        height: 250,
+        tempat: "keputusan",
+        judul: { id: "Jumlah peristiwa dan titik penanda", en: "Event counts and content dots" },
+        ket: { id: "Pembaca tahu tahun dan bulan mana yang ada isinya sebelum membukanya.", en: "Readers know which years and months have content before opening them." },
+      },
+      {
+        src: "/proyek/layar/nusalore-kalender.webp",
+        width: 1320,
+        height: 710,
+        tempat: "keputusan",
+        judul: { id: "Kalender di samping daftar peristiwa", en: "A calendar next to the list of events" },
+        ket: { id: "Pembaca bisa pindah tanggal sambil tetap melihat daftarnya.", en: "Readers can change the date while keeping the list in view." },
+      },
+      {
+        src: "/proyek/layar/nusalore-detail.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Halaman detail peristiwa", en: "Event detail page" },
+      },
+      {
+        src: "/proyek/layar/nusalore-pencarian.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Hasil pencarian dengan filter", en: "Search results with filters" },
+      },
+      {
+        src: "/proyek/layar/nusalore-hari-ini.webp",
+        width: 1440,
+        height: 828,
+        ket: { id: "Hari ini dalam sejarah", en: "This day in history" },
+      },
+      {
+        src: "/proyek/layar/nusalore-dasbor.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Dasbor admin", en: "Admin dashboard" },
+      },
+      {
+        src: "/proyek/layar/nusalore-tokoh.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Daftar tokoh", en: "List of figures" },
+      },
+      {
+        src: "/proyek/layar/nusalore-arsip-foto.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Arsip foto", en: "Photo archive" },
+      },
+      {
+        src: "/proyek/layar/nusalore-profil.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Profil dan peristiwa yang disimpan", en: "Profile and saved events" },
+      },
+      {
+        src: "/proyek/layar/nusalore-kelola.webp",
+        width: 1600,
+        height: 893,
+        ket: { id: "Admin mengelola peristiwa", en: "Admins manage the events" },
+      },
+      {
+        src: "/proyek/layar/nusalore-hp-beranda.webp",
+        width: 780,
+        height: 1656,
+        ket: { id: "Beranda di HP", en: "Home on mobile" },
+      },
+      {
+        src: "/proyek/layar/nusalore-hp-linimasa.webp",
+        width: 780,
+        height: 1656,
+        ket: { id: "Linimasa di HP", en: "Timeline on mobile" },
+      },
+    ],
+    susunan: "uiux",
+    kasus: {
+      masalah: {
+        id: "Kalau peristiwa sejarah dibaca dari artikel yang terpisah-pisah, urutan waktunya sulit diikuti. Mencari apa yang terjadi pada tahun atau tanggal tertentu juga butuh waktu.",
+        en: "When historical events are read across separate articles, their order in time is hard to follow. Finding out what happened in a certain year or on a certain date also takes time.",
+      },
+      bagianSaya: {
+        id: "NusaLore adalah tugas kuliah. Peran saya di sini UI/UX Designer, untuk tampilan pengunjung dan panel admin.",
+        en: "NusaLore is a university project. My role was UI/UX Designer, for the visitor pages and the admin panel.",
+      },
+      proses: {
+        id: `Empathize: saya melihatnya dari sisi pembaca, yang sulit mengikuti urutan waktu di banyak artikel.
+Define: pembaca butuh cara menemukan peristiwa lewat waktu, dan admin butuh cara mudah untuk mengelola isinya.
+Ideate: idenya berpusat di linimasa, dengan penanda isi dan kalender.
+Prototype: tampilannya dirancang di Figma untuk pengunjung dan admin, termasuk versi HP dan pesan saat admin salah masuk.`,
+        en: `Empathize: I looked at it from the reader's side, where the order of events is hard to follow across many articles.
+Define: readers need a way to find events by time, and admins need an easy way to manage the content.
+Ideate: ideas centred on the timeline, with content markers and a calendar.
+Prototype: the screens were designed in Figma for visitors and admins, including a mobile version and login error messages.`,
+      },
+      layar: {
+        id: `- Beranda dengan peristiwa hari ini dalam sejarah, artikel terpopuler, dan pilihan era.
+- Linimasa per dekade, tahun, dan bulan, lengkap dengan kalender.
+- Pencarian dengan filter peristiwa, tokoh, dan foto, serta halaman per kategori.
+- Akun pengunjung untuk menyimpan peristiwa dan tokoh favorit.
+- Panel admin, dari halaman masuk sampai dasbor.
+- Tampilan untuk HP.`,
+        en: `- A home page with events from this day in history, popular articles, and a choice of eras.
+- A timeline by decade, year, and month, with a calendar.
+- Search with filters for events, figures, and photos, plus a page for each category.
+- Visitor accounts for saving favourite events and figures.
+- An admin panel, from the login page to the dashboard.
+- A mobile layout.`,
+      },
+      hasil: {
+        id: "Hasilnya prototipe di Figma untuk dua sisi: pengunjung yang membaca lewat linimasa, dan admin yang mengelola isinya.",
+        en: "The result is a Figma prototype for both sides: visitors who read through the timeline, and admins who manage the content.",
+      },
+    },
   },
   {
     id: "stride",
@@ -327,7 +659,7 @@ NusaLore arranges Indonesian history on a timeline. Visitors pick a year and a d
       en: "An online sports store design. Shoppers find a product, choose the size and string tension of a racket, then pay and track their order.",
     },
     peran: { id: "UI/UX Designer", en: "UI/UX Designer" },
-    konteks: { id: "", en: "" },
+    konteks: { id: "Proyek mandiri, konsep", en: "Personal concept project" },
     cerita: {
       id: `## Masalah
 Membeli alat olahraga secara online sering bikin ragu. Raket, misalnya, punya ukuran gagang dan tarikan senar yang harus cocok, padahal pembeli tidak bisa mencobanya dulu.
@@ -367,6 +699,103 @@ Stride puts size options, specifications, and stock on one product page, with sh
 - Define: shoppers need enough information to choose a size, and a clear total before they pay.
 - Ideate: notes next to grip size and string tension options, the cost of each delivery option, the total on the pay button, and a spelling suggestion when a search finds nothing.
 - Prototype: the flow was designed in Figma, from the home page to checkout and the account, with colours, typography, and components defined in one place.`,
+    },
+    galeri: [
+      {
+        src: "/proyek/layar/stride-ukuran.webp",
+        width: 1600,
+        height: 920,
+        tempat: "keputusan",
+        judul: { id: "Catatan di samping pilihan ukuran", en: "Notes next to the size options" },
+        ket: { id: "Pembeli terbantu memilih ukuran gagang dan tarikan senar tanpa mencobanya dulu.", en: "Shoppers get help choosing a grip size and string tension without trying the racket." },
+      },
+      {
+        src: "/proyek/layar/stride-ongkir.webp",
+        width: 1600,
+        height: 701,
+        tempat: "keputusan",
+        judul: { id: "Ongkir di tiap pilihan pengiriman", en: "The cost of each delivery option" },
+        ket: { id: "Pembeli bisa membandingkan biayanya langsung.", en: "Shoppers can compare the costs right there." },
+      },
+      {
+        src: "/proyek/layar/stride-total.webp",
+        width: 972,
+        height: 722,
+        tempat: "keputusan",
+        judul: { id: "Total di tombol bayar", en: "The total on the pay button" },
+        ket: { id: "Pembeli tahu jumlah yang harus dibayar sebelum menekan tombolnya.", en: "Shoppers know the amount before they press it." },
+      },
+      {
+        src: "/proyek/layar/stride-produk.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Daftar produk dengan filter", en: "Product list with filters" },
+      },
+      {
+        src: "/proyek/layar/stride-keranjang.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Keranjang", en: "Cart" },
+      },
+      {
+        src: "/proyek/layar/stride-checkout.webp",
+        width: 1600,
+        height: 920,
+        ket: { id: "Checkout", en: "Checkout" },
+      },
+      {
+        src: "/proyek/layar/stride-alamat.webp",
+        width: 1440,
+        height: 828,
+        ket: { id: "Menambah alamat", en: "Adding an address" },
+      },
+      {
+        src: "/proyek/layar/stride-saran.webp",
+        width: 1600,
+        height: 462,
+        tempat: "keputusan",
+        judul: { id: "Hasil langsung muncul saat mengetik", en: "Results appear while typing" },
+        ket: { id: "Pembeli bisa langsung memilih kata kunci, kategori, atau produk tanpa mengetik sampai selesai.", en: "Shoppers can pick a keyword, a category, or a product without typing the whole word." },
+      },
+    ],
+    susunan: "uiux",
+    kasus: {
+      masalah: {
+        id: "Membeli alat olahraga secara online sering bikin ragu. Raket, misalnya, punya ukuran gagang dan tarikan senar yang harus cocok, padahal pembeli tidak bisa mencobanya dulu.",
+        en: "Buying sports gear online often comes with doubt. A racket, for example, needs the right grip size and string tension, yet shoppers cannot try it first.",
+      },
+      bagianSaya: {
+        id: "Stride adalah proyek mandiri yang saya kerjakan sendiri dari awal sampai akhir, bukan pesanan klien. Saya merancang alur belanja, tampilan, prototipe, dan fondasi desainnya: logo, warna, tipografi, dan komponen.",
+        en: "Stride is a personal project that I did on my own from start to finish, not client work. I designed the shopping flow, the screens, the prototype, and the design foundations: logo, colours, typography, and components.",
+      },
+      proses: {
+        id: `Empathize: saya melihatnya dari sisi pembeli, terutama pemula, yang ragu memilih raket.
+Define: pembeli butuh keterangan yang cukup untuk memilih ukuran, dan total biaya yang jelas sebelum membayar.
+Ideate: idenya berupa keterangan singkat di tempat pembeli harus memilih atau membayar.
+Prototype: alurnya dirancang di Figma, dengan warna, tipografi, dan komponen yang ditetapkan di satu tempat.`,
+        en: `Empathize: I looked at it from the shopper's side, especially beginners, who hesitate over a racket.
+Define: shoppers need enough information to choose a size, and a clear total before they pay.
+Ideate: ideas were short notes placed where shoppers have to choose or pay.
+Prototype: the flow was designed in Figma, with colours, typography, and components defined in one place.`,
+      },
+      layar: {
+        id: `- Beranda dengan produk baru, kategori, dan layanan toko.
+- Daftar produk dengan filter kategori, ukuran sepatu, dan harga.
+- Pencarian, termasuk saat mengetik, hasilnya, dan saat produk tidak ditemukan.
+- Halaman produk, keranjang, dan checkout, termasuk menambah alamat.
+- Akun dengan riwayat pesanan, halaman bantuan, dan halaman tentang toko.
+- Fondasi desain berisi logo, warna, tipografi, dan komponen yang dipakai berulang.`,
+        en: `- A home page with new arrivals, categories, and store services.
+- A product list with filters for category, shoe size, and price.
+- Search, including typing, results, and when nothing is found.
+- Product, cart, and checkout pages, including adding an address.
+- An account with order history, a help page, and an about page.
+- Design foundations with the logo, colours, typography, and reusable components.`,
+      },
+      hasil: {
+        id: "Hasilnya prototipe di Figma dari beranda sampai checkout dan akun. Kalau ukurannya tetap tidak pas, ada informasi tukar ukuran gratis. Karena masih konsep, toko dan datanya hanya contoh.",
+        en: "The result is a Figma prototype from the home page to checkout and the account. If the size still does not fit, there is information about free size exchanges. It is still a concept, so the store and its data are only examples.",
+      },
     },
   },
 ]

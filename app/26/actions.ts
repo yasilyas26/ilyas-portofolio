@@ -3,7 +3,10 @@
 import { randomUUID } from "node:crypto"
 import { updateTag } from "next/cache"
 import { headers } from "next/headers"
-import { KATEGORI, MAKS_GALERI, MAKS_KET_GALERI, MAKS_TEKNOLOGI, STATUS, type GambarGaleri, type Proyek } from "@/content/proyek"
+import {
+  BAGIAN_KASUS, KATEGORI, MAKS_GALERI, MAKS_JUDUL_GALERI, MAKS_KET_GALERI, MAKS_TEKNOLOGI, STATUS, TEMPAT_GAMBAR,
+  type GambarGaleri, type Proyek,
+} from "@/content/proyek"
 import { akhiriSesi, cocok, mulaiSesi, sudahMasuk } from "@/lib/admin"
 import { BATAS_LOGIN, hitungPercobaan, lupakanPercobaan } from "@/lib/batas-login"
 import { hapusMedia, jenisBerkas, MAKS_BERKAS } from "@/lib/berkas"
@@ -57,7 +60,7 @@ function buatId(nama: string, daftar: Proyek[]) {
 const KOLOM_PROYEK = {
   nama: "nama", href: "link", gambar: "gambar", logo: "logo", kategori: "kategori", status: "status",
   teknologi: "teknologi", deretan: "logo di beranda", ringkasan: "deskripsi", peran: "peran", konteks: "konteks", cerita: "cerita",
-  galeri: "galeri",
+  susunan: "susunan case study", kasus: "isi case study UI/UX", galeri: "galeri",
 }
 
 const BELUM_SIAP = "Belum bisa menyimpan karena Vercel Blob belum terhubung."
@@ -117,18 +120,27 @@ export async function simpan(_: Hasil, form: FormData): Promise<Hasil> {
     if (!Array.isArray(kiriman) || kiriman.length > MAKS_GALERI) return gagal(`Galeri maksimal ${MAKS_GALERI} gambar.`)
     const galeri: GambarGaleri[] = []
     for (const g of kiriman) {
-      const [id, en] = [g?.id, g?.en].map((v) => String(v ?? "").trim().slice(0, MAKS_KET_GALERI))
-      const ket = { id, en: en || id }
+      const pasangan = (id: unknown, en: unknown, maks: number) => {
+        const [a, b] = [id, en].map((v) => String(v ?? "").trim().slice(0, maks))
+        return { id: a, en: b || a }
+      }
+      const judul = pasangan(g?.judulId, g?.judulEn, MAKS_JUDUL_GALERI)
+      const teksGambar = {
+        ket: pasangan(g?.id, g?.en, MAKS_KET_GALERI),
+        // Yang kosong tidak disimpan, supaya galeri lama tidak tercatat berubah.
+        tempat: TEMPAT_GAMBAR.find((t) => t === g?.tempat && t !== "layar"),
+        judul: judul.id || judul.en ? judul : undefined,
+      }
       const ada = lama?.galeri.find((l) => l.src === g?.src)
       if (ada) {
-        galeri.push({ ...ada, ket })
+        galeri.push({ ...ada, ...teksGambar })
         continue
       }
       const file = form.get(`galeri${Number(g?.berkas)}`)
       const [width, height] = [g?.width, g?.height].map(Number)
       if (!(file instanceof File) || ![width, height].every((n) => Number.isInteger(n) && n > 0 && n <= 5000))
         return gagal("Gambar galeri tidak terbaca. Muat ulang halaman, lalu coba lagi.")
-      galeri.push({ src: await periksa(file), width, height, ket })
+      galeri.push({ src: await periksa(file), width, height, ...teksGambar })
     }
     for (const f of unggahan) await tulis(f.alamat.slice(1), f.isi, f.tipe)
 
@@ -146,6 +158,10 @@ export async function simpan(_: Hasil, form: FormData): Promise<Hasil> {
       peran: duaBahasa("peran", 100),
       konteks: duaBahasa("konteks", 150),
       cerita: duaBahasa("cerita", 5000),
+      susunan: form.get("susunan") === "uiux" ? "uiux" : lama?.susunan && "bebas",
+      kasus: lama?.kasus || BAGIAN_KASUS.some((b) => teks(`${b}Id`, 1) || teks(`${b}En`, 1))
+        ? (Object.fromEntries(BAGIAN_KASUS.map((b) => [b, duaBahasa(b, 2000)])) as Proyek["kasus"])
+        : undefined,
       galeri,
     }
     await simpanProyek(

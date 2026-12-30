@@ -3,8 +3,10 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ViewTransition } from "react"
 import { Galeri } from "@/components/galeri"
+import { KasusUiux } from "@/components/kasus-uiux"
 import { ProyekKecil } from "@/components/proyek-kecil"
 import { Teknologi } from "@/components/teknologi"
+import { TeksCerita } from "@/components/teks-cerita"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { LogoProyek } from "@/components/logo-proyek"
 import { Gambar } from "@/components/ui/gambar"
@@ -26,24 +28,10 @@ function Cerita({ teks }: { teks: string }) {
     const baris = isi.split(/\r?\n/).map((b) => b.trim()).filter(Boolean)
     // Bagian pertama tanpa "## " adalah pembuka.
     const judul = berjudul && (n > 0 || teks.trimStart().startsWith("## ")) ? baris.shift() : null
-    const butir = baris.filter((b) => b.startsWith("- "))
     return (
       <Reveal key={n} className="space-y-4 border-t py-8 last:pb-0">
         {judul && <h2 className="text-2xl font-semibold tracking-tight">{judul}</h2>}
-        <div className="max-w-prose space-y-4 leading-relaxed text-muted-foreground">
-          {baris
-            .filter((b) => !b.startsWith("- "))
-            .map((b) => (
-              <p key={b}>{b}</p>
-            ))}
-          {butir.length > 0 && (
-            <ul className="list-disc space-y-3 pl-5 marker:text-primary">
-              {butir.map((b) => (
-                <li key={b}>{b.slice(2)}</li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <TeksCerita baris={baris} />
       </Reveal>
     )
   })
@@ -128,9 +116,16 @@ export async function ProyekPage({ lang, id }: { lang: Locale; id: string }) {
           </BlurFade>
         </aside>
 
-        <div>
-          <Cerita teks={proyek.cerita[lang]} />
-          {proyek.galeri.length > 0 && <Galeri proyek={proyek} lang={lang} />}
+        {/* min-w-0: deretan proses yang bisa digeser tidak ikut melebarkan kolomnya. */}
+        <div className="min-w-0">
+          {proyek.susunan === "uiux" ? (
+            <KasusUiux proyek={proyek} lang={lang} />
+          ) : (
+            <>
+              <Cerita teks={proyek.cerita[lang]} />
+              {proyek.galeri.length > 0 && <Galeri gambar={proyek.galeri} judul={t.galeri} nama={proyek.nama} lang={lang} />}
+            </>
+          )}
         </div>
       </div>
 
