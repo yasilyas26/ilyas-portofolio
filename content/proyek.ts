@@ -170,6 +170,101 @@ This was a solo project, from design to deployment.
     },
   },
   {
+    id: "luma",
+    nama: "Luma",
+    href: "https://luma-app-3d8b7.web.app/",
+    gambar: "/proyek/luma.jpg",
+    logo: "/proyek/luma-logo.webp",
+    kategori: ["Fullstack"],
+    teknologi: ["Flutter", "Dart", "Firebase", "The Movie Database"],
+    ringkasan: {
+      id: "Aplikasi voting film untuk nonton bareng. Teman bergabung ke room dengan kode 5 digit, mengusulkan film, lalu memilih dengan menggeser kartu sampai ada satu pemenang.",
+      en: "A film voting app for movie nights. Friends join a room with a 5-digit code, suggest films, then swipe cards to vote until there is one winner.",
+    },
+    peran: { id: "Fullstack Developer", en: "Fullstack Developer" },
+    konteks: { id: "Tugas kuliah, proyek kelompok", en: "University group project" },
+    cerita: {
+      id: `## Masalah
+Memilih satu film untuk ditonton bareng sering lama. Pilihannya terlalu banyak, selera tiap orang berbeda, dan obrolannya sering berakhir di kata "terserah".
+
+## Solusi
+Luma mengumpulkan usulan film di satu room, lalu semua anggota memilih dari daftar yang sama. Hasilnya langsung terlihat oleh semua anggota.
+
+## Peran
+Proyek ini dikerjakan berkelompok. Pengembangan aplikasinya dikerjakan sendiri, dari tampilan sampai database, sedangkan UI/UX dirancang oleh rekan satu tim.
+
+## Yang dibangun
+- Akun: masuk dengan email atau Google, verifikasi email, atur ulang kata sandi, dan hapus akun.
+- Room: host mengatur genre, platform, rentang tahun, dan batas anggota, lalu membagikan kodenya.
+- Pilihan film: tiap anggota mengusulkan dua film dari data TMDB, lengkap dengan rating dan ulasan.
+- Voting: geser kanan untuk memilih, geser kiri untuk melewati, lalu hasilnya bisa dibagikan sebagai gambar.
+
+## Fitur
+- Langsung tersinkron: anggota, pilihan film, dan suara diperbarui di semua perangkat tanpa memuat ulang.
+- Aturan akses di database: satu anggota hanya punya satu suara, dan daftar film terkunci begitu voting dimulai.
+- Hasil seri: anggota bisa memilih ulang di room yang sama, tanpa membuat room baru.
+- Saat koneksi putus: aplikasi memberi tahu pengguna, lalu tersambung lagi otomatis.`,
+      en: `## Problem
+Picking one film to watch together often takes a while. There are too many options, everyone has different taste, and the conversation often ends with "anything is fine".
+
+## Solution
+Luma collects film suggestions in one room, then every member votes on the same list. Everyone sees the result right away.
+
+## Role
+This was a group project. The app was developed solo, from the interface to the database, and a teammate designed the UI/UX.
+
+## What was built
+- Accounts: sign in with email or Google, email verification, password reset, and account deletion.
+- Rooms: the host sets genres, platforms, a year range, and a member limit, then shares the code.
+- Film picks: each member suggests two films from TMDB data, with ratings and reviews.
+- Voting: swipe right to vote, swipe left to skip, then share the result as an image.
+
+## Features
+- Live sync: members, film picks, and votes update on every device without reloading.
+- Access rules in the database: each member has only one vote, and the film list locks once voting starts.
+- Ties: members can pick again in the same room, without creating a new one.
+- Lost connection: the app lets people know, then reconnects automatically.`,
+    },
+    galeri: [
+      {
+        src: "/proyek/layar/luma-beranda.webp",
+        width: 824,
+        height: 1782,
+        ket: { id: "Beranda, saat kode room yang dimasukkan tidak ditemukan", en: "Home, when the room code entered is not found" },
+      },
+      {
+        src: "/proyek/layar/luma-buat-room.webp",
+        width: 824,
+        height: 1782,
+        ket: { id: "Membuat room dengan filter genre, platform, dan tahun", en: "Creating a room with genre, platform, and year filters" },
+      },
+      {
+        src: "/proyek/layar/luma-cari-film.webp",
+        width: 824,
+        height: 1782,
+        ket: { id: "Mencari film sesuai filter room", en: "Searching for films within the room filters" },
+      },
+      {
+        src: "/proyek/layar/luma-ruang-tunggu.webp",
+        width: 824,
+        height: 1782,
+        ket: { id: "Room dengan kode, pilihan film, dan status anggota", en: "The room, with its code, film picks, and member status" },
+      },
+      {
+        src: "/proyek/layar/luma-mulai-voting.webp",
+        width: 824,
+        height: 1782,
+        ket: { id: "Konfirmasi sebelum voting dimulai lebih awal", en: "Confirmation before starting the vote early" },
+      },
+      {
+        src: "/proyek/layar/luma-voting.webp",
+        width: 824,
+        height: 1782,
+        ket: { id: "Voting dengan menggeser kartu film", en: "Voting by swiping the film card" },
+      },
+    ],
+  },
+  {
     id: "healitfy",
     nama: "Healitfy",
     href: "https://www.figma.com/proto/By5bKvBiKDMuYX3Kd96JkZ/Healitfy?node-id=2021-294&page-id=0%3A1&starting-point-node-id=2021%3A294&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=0",
