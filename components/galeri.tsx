@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { BisaDiperbesar } from "@/components/bisa-diperbesar"
 import { Reveal } from "@/components/ui/reveal"
 import type { GambarGaleri } from "@/content/proyek"
 import { dictionaries, type Locale } from "@/content/site"
@@ -37,7 +38,7 @@ export function Galeri({
         {gambar.map((g, i) => (
           <Reveal key={g.src} className={cn((!tegak[i] || sendirian[i]) && "col-span-2")}>
             <figure className={cn(sendirian[i] && "mx-auto w-1/2")}>
-              <a href={g.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border">
+              <BisaDiperbesar gambar={g} nama={nama} ket={g.ket[lang]} tutup={t.tutupGambar}>
                 <Image
                   src={g.src}
                   alt={`${t.tampilan} ${nama} ${i + 1}`}
@@ -46,7 +47,7 @@ export function Galeri({
                   sizes={tegak[i] ? "(min-width: 1152px) 356px, 50vw" : "(min-width: 1152px) 728px, 100vw"}
                   className="h-auto w-full"
                 />
-              </a>
+              </BisaDiperbesar>
               {g.ket[lang] && <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{g.ket[lang]}</figcaption>}
             </figure>
           </Reveal>

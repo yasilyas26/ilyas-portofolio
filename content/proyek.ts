@@ -84,8 +84,8 @@ Di restoran, pengunjung sering harus menunggu pelayan hanya untuk memesan dan me
 ## Solusi
 MieGacoy memindahkan proses itu ke HP pengunjung. Mereka cukup scan QR di meja, memilih menu, lalu membayar, tanpa harus membuat akun. Pesanannya masuk ke papan pesanan karyawan.
 
-## Bagian saya
-Proyek ini dikerjakan berdua. Teman saya merancang UI/UX, dan saya membangun webnya.
+## Peran
+Proyek ini dikerjakan berdua. Pengembangan webnya dikerjakan sendiri, sedangkan UI/UX dirancang oleh rekan satu tim.
 
 ## Yang dibangun
 - Pengunjung: scan QR meja, pilih menu beserta level pedas dan topping, bayar, lalu pantau status pesanan.
@@ -102,8 +102,8 @@ Restaurant guests often have to wait for a server just to order and pay.
 ## Solution
 MieGacoy moves that process to the guest's phone. They scan the QR code on the table, pick a menu, and pay, with no account needed. The order then shows up on the staff's order board.
 
-## My part
-This was a two-person project. My teammate designed the UI/UX, and I built the web app.
+## Role
+This was a two-person project. The web app was built solo, and a teammate designed the UI/UX.
 
 ## What was built
 - Guests: scan the table's QR code, pick a menu with spice levels and toppings, pay, then follow the order status.
@@ -137,8 +137,8 @@ Pemilik UMKM jarang punya cara terstruktur untuk mengevaluasi kondisi internal u
 ## Solusi
 OmniSUS memberi pemilik dan karyawan kuesioner masing-masing, lalu membandingkan hasilnya. Pemilik bisa melihat faktor mana yang lemah dan di mana persepsinya berbeda dari karyawan, sementara jawaban karyawan tetap anonim.
 
-## Bagian saya
-Saya mengerjakan proyek ini sendiri, dari rancangan sampai online.
+## Peran
+Proyek ini dikerjakan sendiri, dari rancangan sampai online.
 
 ## Yang dibangun
 - Pemilik mendaftarkan usaha, mengundang karyawan lewat tautan, lalu membuka periode penilaian.
@@ -155,8 +155,8 @@ Small business owners rarely have a structured way to evaluate how their busines
 ## Solution
 OmniSUS gives owners and employees their own questionnaires, then compares the results. Owners can see which factors are weak and where their view differs from their employees', while employee answers stay anonymous.
 
-## My part
-I did this project on my own, from design to deployment.
+## Role
+This was a solo project, from design to deployment.
 
 ## What was built
 - Owners register their business, invite employees with a link, then open an assessment period.
@@ -304,17 +304,17 @@ Healitfy brings all of those steps into one app. Patients can find a doctor, boo
         en: "For a single consultation, patients have to find a doctor, match schedules, pay, and keep their medical reports. When each step happens in a different place, the process becomes a hassle.",
       },
       bagianSaya: {
-        id: "Healitfy adalah proyek mandiri yang saya kerjakan sendiri, bukan pesanan klien. Saya merancang alur, tampilan, dan prototipenya di Figma.",
-        en: "Healitfy is a personal project that I did on my own, not client work. I designed the flow, the screens, and the prototype in Figma.",
+        id: "Healitfy adalah proyek mandiri yang dikerjakan sendiri, bukan pesanan klien. Pekerjaannya mencakup alur, tampilan, dan prototipe di Figma.",
+        en: "Healitfy is a solo personal project, not client work. The work covers the flow, the screens, and the prototype in Figma.",
       },
       proses: {
-        id: `Empathize: saya melihat prosesnya dari sisi pasien, dari mencari dokter sampai menyimpan hasil pemeriksaan.
+        id: `Empathize: prosesnya dilihat dari sisi pasien, dari mencari dokter sampai menyimpan hasil pemeriksaan.
 Define: pasien butuh satu tempat untuk semua langkah itu, dengan biaya dan jadwal yang jelas sebelum membayar.
-Ideate: saya mencari cara supaya jadwal, pembayaran, dan pembatalan mudah dipahami.
+Ideate: idenya berfokus pada jadwal, pembayaran, dan pembatalan yang mudah dipahami.
 Prototype: alurnya dirancang di Figma, termasuk jadwal kosong dan pembayaran yang sedang diproses.`,
-        en: `Empathize: I looked at the process from the patient's side, from finding a doctor to keeping the medical reports.
+        en: `Empathize: the process was viewed from the patient's side, from finding a doctor to keeping the medical reports.
 Define: patients need one place for all of those steps, with a clear cost and schedule before they pay.
-Ideate: I looked for ways to make schedules, payment, and canceling easy to understand.
+Ideate: ideas focused on making schedules, payment, and canceling easy to understand.
 Prototype: the flow was designed in Figma, including an empty schedule and a payment in progress.`,
       },
       layar: {
@@ -436,8 +436,8 @@ Polang puts lost and found reports from every year group in one app. Each post h
         en: "News about lost items on campus only circulated in separate WhatsApp groups for each year group. Students who lost something had trouble reaching other year groups, and could not follow what happened to an item once it was reported.",
       },
       bagianSaya: {
-        id: "Polang adalah proyek kelompok. Peran saya di sini UI/UX Designer.",
-        en: "Polang is a group project. My role was UI/UX Designer.",
+        id: "Polang adalah proyek kelompok, dengan peran sebagai UI/UX Designer.",
+        en: "Polang is a group project. The role was UI/UX Designer.",
       },
       proses: {
         id: `Empathize: mahasiswa sulit menjangkau angkatan lain, dan penemu perlu yakin barangnya diambil oleh pemilik yang benar.
@@ -613,15 +613,15 @@ NusaLore arranges Indonesian history on a timeline. Visitors pick a year and a d
         en: "When historical events are read across separate articles, their order in time is hard to follow. Finding out what happened in a certain year or on a certain date also takes time.",
       },
       bagianSaya: {
-        id: "NusaLore adalah tugas kuliah. Peran saya di sini UI/UX Designer, untuk tampilan pengunjung dan panel admin.",
-        en: "NusaLore is a university project. My role was UI/UX Designer, for the visitor pages and the admin panel.",
+        id: "NusaLore adalah tugas kuliah, dengan peran sebagai UI/UX Designer untuk tampilan pengunjung dan panel admin.",
+        en: "NusaLore is a university project. The role was UI/UX Designer, for the visitor pages and the admin panel.",
       },
       proses: {
-        id: `Empathize: saya melihatnya dari sisi pembaca, yang sulit mengikuti urutan waktu di banyak artikel.
+        id: `Empathize: masalahnya dilihat dari sisi pembaca, yang sulit mengikuti urutan waktu di banyak artikel.
 Define: pembaca butuh cara menemukan peristiwa lewat waktu, dan admin butuh cara mudah untuk mengelola isinya.
 Ideate: idenya berpusat di linimasa, dengan penanda isi dan kalender.
 Prototype: tampilannya dirancang di Figma untuk pengunjung dan admin, termasuk versi HP dan pesan saat admin salah masuk.`,
-        en: `Empathize: I looked at it from the reader's side, where the order of events is hard to follow across many articles.
+        en: `Empathize: the problem was viewed from the reader's side, where the order of events is hard to follow across many articles.
 Define: readers need a way to find events by time, and admins need an easy way to manage the content.
 Ideate: ideas centred on the timeline, with content markers and a calendar.
 Prototype: the screens were designed in Figma for visitors and admins, including a mobile version and login error messages.`,
@@ -765,15 +765,15 @@ Stride puts size options, specifications, and stock on one product page, with sh
         en: "Buying sports gear online often comes with doubt. A racket, for example, needs the right grip size and string tension, yet shoppers cannot try it first.",
       },
       bagianSaya: {
-        id: "Stride adalah proyek mandiri yang saya kerjakan sendiri dari awal sampai akhir, bukan pesanan klien. Saya merancang alur belanja, tampilan, prototipe, dan fondasi desainnya: logo, warna, tipografi, dan komponen.",
-        en: "Stride is a personal project that I did on my own from start to finish, not client work. I designed the shopping flow, the screens, the prototype, and the design foundations: logo, colours, typography, and components.",
+        id: "Stride adalah proyek mandiri yang dikerjakan sendiri dari awal sampai akhir, bukan pesanan klien. Pekerjaannya mencakup alur belanja, tampilan, prototipe, dan fondasi desainnya: logo, warna, tipografi, dan komponen.",
+        en: "Stride is a solo personal project from start to finish, not client work. The work covers the shopping flow, the screens, the prototype, and the design foundations: logo, colours, typography, and components.",
       },
       proses: {
-        id: `Empathize: saya melihatnya dari sisi pembeli, terutama pemula, yang ragu memilih raket.
+        id: `Empathize: masalahnya dilihat dari sisi pembeli, terutama pemula, yang ragu memilih raket.
 Define: pembeli butuh keterangan yang cukup untuk memilih ukuran, dan total biaya yang jelas sebelum membayar.
 Ideate: idenya berupa keterangan singkat di tempat pembeli harus memilih atau membayar.
 Prototype: alurnya dirancang di Figma, dengan warna, tipografi, dan komponen yang ditetapkan di satu tempat.`,
-        en: `Empathize: I looked at it from the shopper's side, especially beginners, who hesitate over a racket.
+        en: `Empathize: the problem was viewed from the shopper's side, especially beginners, who hesitate over a racket.
 Define: shoppers need enough information to choose a size, and a clear total before they pay.
 Ideate: ideas were short notes placed where shoppers have to choose or pay.
 Prototype: the flow was designed in Figma, with colours, typography, and components defined in one place.`,

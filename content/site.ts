@@ -73,7 +73,7 @@ const id = {
   galeri: "Proses dan tampilan",
   kasus: {
     masalah: "Masalah",
-    bagianSaya: "Peran saya",
+    bagianSaya: "Peran",
     keputusan: "Keputusan utama",
     proses: "Proses",
     layar: "Tampilan",
@@ -151,7 +151,7 @@ const en: Dictionary = {
   galeri: "Process and screens",
   kasus: {
     masalah: "The problem",
-    bagianSaya: "My role",
+    bagianSaya: "Role",
     keputusan: "Key decisions",
     proses: "Process",
     layar: "Interface",

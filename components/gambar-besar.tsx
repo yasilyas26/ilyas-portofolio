@@ -30,7 +30,9 @@ export function GambarBesar({ gambar, tutup, onTutup }: { gambar: Diperbesar; tu
     const a = dari.getBoundingClientRect()
     const b = el.getBoundingClientRect()
     const g = bingkai.current.getBoundingClientRect()
-    const skala = a.width / g.width
+    // Yang terkecil, karena gambar di kartunya bisa lebih sempit dari kotaknya (object-contain).
+    const pas = getComputedStyle(dari).objectFit === "contain"
+    const skala = pas ? Math.min(a.width / g.width, a.height / g.height) : a.width / g.width
     // Yang ditepatkan ke kartunya gambarnya saja. Keterangan ada di bawahnya, jadi tengahnya beda dengan tengah dialog.
     const y = b.y + b.height / 2
     const geser = `translate(${a.x + a.width / 2 - b.x - b.width / 2}px, ${a.y + a.height / 2 - y - skala * (g.y + g.height / 2 - y)}px)`

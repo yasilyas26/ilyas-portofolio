@@ -30,7 +30,7 @@ const CERITA: Isian[] = [
 // Urutannya sama dengan di halaman.
 const KASUS: Isian[] = [
   { nama: "masalah", label: "Masalah", petunjuk: "Siapa yang kesulitan, dan apa kesulitannya. Satu paragraf cukup.", maks: 2000, baris: 4 },
-  { nama: "bagianSaya", label: "Peran saya", petunjuk: "Apa saja yang kamu kerjakan sendiri, dan mana yang dikerjakan tim.", maks: 2000, baris: 4 },
+  { nama: "bagianSaya", label: "Peran", petunjuk: "Apa saja yang kamu kerjakan sendiri, dan mana yang dikerjakan tim.", maks: 2000, baris: 4 },
   { nama: "keputusan", label: "Keputusan utama", petunjuk: "Satu baris satu keputusan, ditulis Judul: alasannya. Yang punya gambar cukup diisi di bagian gambar di bawah.", maks: 2000, baris: 5 },
   { nama: "proses", label: "Proses", petunjuk: "Satu baris satu langkah, ditulis Judul: penjelasannya. Yang punya gambar cukup diisi di bagian gambar di bawah.", maks: 2000, baris: 5 },
   { nama: "layar", label: "Tampilan", petunjuk: "Apa saja yang dirancang. Awali baris dengan - untuk daftar. Tampil di atas gambarnya.", maks: 2000, baris: 5 },

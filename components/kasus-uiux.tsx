@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { BisaDiperbesar } from "@/components/bisa-diperbesar"
 import { Galeri } from "@/components/galeri"
 import { TeksCerita } from "@/components/teks-cerita"
 import { Reveal } from "@/components/ui/reveal"
@@ -58,7 +59,7 @@ export function KasusUiux({ proyek, lang }: { proyek: Proyek; lang: Locale }) {
                 </p>
                 {judul && <h3 className="mt-1 text-xl font-semibold tracking-tight">{judul}</h3>}
                 {ket && <p className="mt-2 max-w-prose leading-relaxed text-muted-foreground">{ket}</p>}
-                {g && <a href={g.src} target="_blank" rel="noopener noreferrer" className="mt-5 block overflow-hidden rounded-2xl border bg-muted">
+                {g && <BisaDiperbesar gambar={g} nama={judul || proyek.nama} tutup={t.tutupGambar} className="mt-5 bg-muted">
                   <Image
                     src={g.src}
                     alt={judul || `${t.kasus.keputusan} ${i + 1}`}
@@ -68,7 +69,7 @@ export function KasusUiux({ proyek, lang }: { proyek: Proyek; lang: Locale }) {
                     // Layar HP yang tegak dibatasi tingginya, supaya tidak memenuhi halaman.
                     className={cn("h-auto w-full", g.height > g.width && "mx-auto my-6 max-h-[36rem] w-auto max-w-[80%] rounded-xl")}
                   />
-                </a>}
+                </BisaDiperbesar>}
               </Reveal>
             ))}
           </ol>
@@ -81,7 +82,7 @@ export function KasusUiux({ proyek, lang }: { proyek: Proyek; lang: Locale }) {
             <ol className="mt-6 grid gap-4 sm:grid-cols-2">
               {proses.map(({ judul, ket, gambar: g }, i) => (
                 <li key={i} className={cn(!g && "rounded-2xl border px-5 pt-2 pb-5")}>
-                  {g && <a href={g.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border bg-muted">
+                  {g && <BisaDiperbesar gambar={g} nama={judul || proyek.nama} tutup={t.tutupGambar} className="bg-muted">
                     <Image
                       src={g.src}
                       alt={judul || `${t.kasus.proses} ${i + 1}`}
@@ -90,7 +91,7 @@ export function KasusUiux({ proyek, lang }: { proyek: Proyek; lang: Locale }) {
                       sizes="(min-width: 640px) 356px, 100vw"
                       className="aspect-[4/3] w-full object-contain"
                     />
-                  </a>}
+                  </BisaDiperbesar>}
                   <p aria-hidden className="mt-3 text-sm text-muted-foreground tabular-nums">
                     {nomor(i + 1)} / {nomor(proses.length)}
                   </p>
