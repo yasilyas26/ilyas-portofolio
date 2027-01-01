@@ -17,7 +17,8 @@ const MAKS_PROYEK = 4
 
 export async function tahun() {
   "use cache"
-  return new Date().getFullYear()
+  // Server bisa UTC, jadi tanpa zona waktu tahunnya baru ganti jam 7 pagi WIB.
+  return new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date())
 }
 
 function Kolom({ judul, children }: { judul: string; children: React.ReactNode }) {
