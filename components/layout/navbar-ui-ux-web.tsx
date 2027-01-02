@@ -6,7 +6,7 @@ import { TautanHero } from "@/components/ui/tautan-hero"
 import { dictionaries, type Locale } from "@/content/site"
 import { getIsi } from "@/lib/isi"
 import { LangSwitch } from "./lang-switch"
-import { NavLinks, NavMenu } from "./nav-links"
+import { NavLinks, NavMenu } from "./menu-ui-ux-web"
 import { ThemeToggle } from "./theme-toggle"
 
 export async function Navbar({ lang }: { lang: Locale }) {

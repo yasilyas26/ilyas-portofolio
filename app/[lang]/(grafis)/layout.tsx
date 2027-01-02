@@ -1,5 +1,5 @@
 import { Suspense, ViewTransition } from "react"
-import { NavbarGrafis } from "@/components/layout/navbar-grafis"
+import { NavbarGrafis } from "@/components/layout/navbar-graphic-design"
 import { TiraiAwal } from "@/components/tirai"
 import { getLocale } from "@/lib/page"
 

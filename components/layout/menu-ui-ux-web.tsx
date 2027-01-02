@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react"
 import { TautanBahasa } from "@/components/layout/lang-switch"
-import { TemaSejajar } from "@/components/layout/theme-toggle"
+import { IkonTema, TemaSejajar } from "@/components/layout/theme-toggle"
 import { ScrollLink } from "@/components/ui/scroll-link"
 import { dictionaries, locales, type Locale } from "@/content/site"
 import { alamat, diBeranda, halamanDari, type Halaman } from "@/lib/i18n"
@@ -112,7 +112,7 @@ export function NavMenu({ lang }: { lang: Locale }) {
         aria-label={t.menu}
         className="laci fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-72 max-w-[84vw] rounded-l-[2rem] border-l bg-background text-foreground"
       >
-        {/* Susunannya sama dengan laci Graphic Designer (menu-grafis.tsx). Tinggi baris atas dan jarak tepinya sama dengan navbar, jadi tombol X pas di atas tombol menu. */}
+        {/* Susunannya sama dengan laci Graphic Designer (menu-graphic-design.tsx). Tinggi baris atas dan jarak tepinya sama dengan navbar, jadi tombol X pas di atas tombol menu. */}
         <div className="flex min-h-full flex-col px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <div className="flex h-20 shrink-0 items-center justify-between pl-5">
             <span className="font-medium text-muted-foreground">{t.menu}</span>
@@ -159,7 +159,10 @@ export function NavMenu({ lang }: { lang: Locale }) {
               ))}
             </div>
             <div className="flex h-12 items-center justify-between rounded-full bg-muted pr-0.5 pl-5 text-sm font-medium">
-              {t.tema}
+              <span className="flex items-center gap-3">
+                <IkonTema />
+                {t.tema}
+              </span>
               <TemaSejajar lang={lang} />
             </div>
             <ScrollLink

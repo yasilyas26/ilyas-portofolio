@@ -1,5 +1,5 @@
 import { DindingKarya } from "@/components/dinding-karya"
-import { Seleksi } from "@/components/hiasan-grafis"
+import { Seleksi } from "@/components/hiasan-graphic-design"
 import type { IsiSitus } from "@/content/isi"
 import { dictionaries, type Locale } from "@/content/site"
 

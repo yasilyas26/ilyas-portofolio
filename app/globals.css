@@ -252,7 +252,7 @@
     view-transition-name: navbar;
 }
 
-/* Kotak menu di navbar. Setelah digulir ([data-digulir], dipasang nav-links.tsx) melebar ke kiri
+/* Kotak menu di navbar. Setelah digulir ([data-digulir], dipasang menu-ui-ux-web.tsx) melebar ke kiri
    dan kanan sampai membungkus logo dan tombol. Di HP menunya tidak ada, jadi hanya muncul. */
 .navbar-isi {
     container-type: inline-size;
@@ -308,14 +308,32 @@
     }
 }
 
-/* Ikon tema (theme-toggle.tsx): intinya membesar dan tergigit jadi bulan, atau mengecil dan bersinar jadi matahari. */
+/* Ikon tema (theme-toggle.tsx): intinya membesar dan tergigit jadi bulan, mengecil dan bersinar
+   jadi matahari, atau melebar jadi layar monitor saat mengikuti perangkat. */
 .ikon-tema * {
     transform-origin: 12px 12px;
+}
+
+.ikon-tema-inti {
+    x: 2.5px;
+    y: 2.5px;
+    width: 19px;
+    height: 19px;
+    rx: 9.5px;
 }
 
 .ikon-tema-sinar {
     opacity: 0;
     transform: rotate(-90deg) scale(0.3);
+}
+
+.ikon-tema-layar {
+    transform: scale(0);
+}
+
+.ikon-tema-kaki {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.5);
 }
 
 :root:not(.dark) .ikon-tema-sinar {
@@ -331,10 +349,43 @@
     transform: translate(12px, -12px);
 }
 
+/* Setelah aturan matahari, karena harus menang di tema terang juga. */
+.ikon-tema[data-tema='system'] .ikon-tema-inti {
+    x: 2px;
+    y: 3px;
+    width: 20px;
+    height: 14px;
+    rx: 2.5px;
+    transform: none;
+}
+
+.ikon-tema[data-tema='system'] .ikon-tema-gigit {
+    transform: translate(12px, -12px);
+}
+
+.ikon-tema[data-tema='system'] .ikon-tema-sinar {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.3);
+}
+
+.ikon-tema[data-tema='system'] .ikon-tema-layar {
+    transform: none;
+}
+
+.ikon-tema[data-tema='system'] .ikon-tema-kaki {
+    opacity: 1;
+    transform: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .ikon-tema * {
         transition:
             transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1),
+            x 0.5s ease-out,
+            y 0.5s ease-out,
+            width 0.5s ease-out,
+            height 0.5s ease-out,
+            rx 0.5s ease-out,
             opacity 0.3s;
     }
 }
@@ -1566,7 +1617,7 @@ html:has(.laci[open]) {
     --timbul-sisi: #4a22b5;
 }
 
-/* Judul hero (hero-grafis.tsx). Ukurannya dari jumlah huruf (--n), supaya barisnya pas selebar layar. */
+/* Judul hero (hero-graphic-design.tsx). Ukurannya dari jumlah huruf (--n), supaya barisnya pas selebar layar. */
 .judul-atas {
     display: flex;
     align-items: baseline;
@@ -1713,7 +1764,7 @@ html:has(.laci[open]) {
     bottom: 0;
 }
 
-/* Pita menyilang (pita-grafis.tsx). */
+/* Pita menyilang (pita-graphic-design.tsx). */
 .pita {
     position: absolute;
     top: 50%;
@@ -1891,7 +1942,7 @@ html:has(.laci[open]) {
     }
 }
 
-/* Baris pengalaman (pengalaman-grafis.tsx). Warnanya masuk dari kiri saat disorot. */
+/* Baris pengalaman (pengalaman-graphic-design.tsx). Warnanya masuk dari kiri saat disorot. */
 .baris-kerja {
     background: linear-gradient(var(--warna) 0 0) 0 0 / 0 100% no-repeat;
 }
@@ -2008,14 +2059,14 @@ li:nth-child(4n + 4) > .pil-kontak { background: var(--oranye); }
     --warna-kursor: var(--oranye);
 }
 
-/* Bentuk oranye di sela kalimat Tentang (tentang-grafis.tsx). */
+/* Bentuk oranye di sela kalimat Tentang (tentang-graphic-design.tsx). */
 .gumpalan {
     border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
     rotate: -6deg;
     background: var(--oranye);
 }
 
-/* Kotak seleksi (hiasan-grafis.tsx). */
+/* Kotak seleksi (hiasan-graphic-design.tsx). */
 .seleksi {
     position: relative;
     border: 1.5px solid var(--primary);

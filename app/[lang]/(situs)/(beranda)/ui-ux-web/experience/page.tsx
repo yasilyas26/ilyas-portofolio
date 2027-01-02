@@ -1,4 +1,4 @@
-import { HomePage } from "@/components/pages/home-page"
+import { HomePage } from "@/components/pages/ui-ux-web-page"
 import { getLocale, getMetadata } from "@/lib/page"
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ui-ux-web/experience">) {

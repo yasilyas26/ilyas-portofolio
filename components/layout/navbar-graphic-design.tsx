@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import { CentangBiru } from "@/components/centang-biru"
 import { LangSwitch } from "@/components/layout/lang-switch"
-import { MenuGrafis } from "@/components/layout/menu-grafis"
+import { MenuGrafis } from "@/components/layout/menu-graphic-design"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { Avatar } from "@/components/ui/avatar"
 import { TautanBagian } from "@/components/ui/tautan-bagian"

@@ -22,17 +22,19 @@ function usePilihanTema() {
   return { terpilih: diBrowser ? theme : undefined, setTheme }
 }
 
-/** Matahari di tema terang, bulan di tema gelap. Satu gambar yang berubah bentuk, digerakkan kelas .dark (.ikon-tema di globals.css). */
-function IkonTema() {
+/** Matahari, bulan, atau monitor saat mengikuti perangkat. Satu gambar yang berubah bentuk, digerakkan kelas .dark dan data-tema (.ikon-tema di globals.css). */
+export function IkonTema() {
   const id = useId()
+  const { terpilih = "system" } = usePilihanTema()
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className="ikon-tema size-[1.125rem]">
+    <svg aria-hidden data-tema={terpilih} viewBox="0 0 24 24" className="ikon-tema size-[1.125rem] shrink-0">
       <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <rect width="24" height="24" fill="#fff" />
         <circle className="ikon-tema-gigit" cx="17" cy="7.5" r="7.5" fill="#000" />
+        <rect className="ikon-tema-layar" x="4" y="5" width="16" height="10" rx="0.75" fill="#000" />
       </mask>
       <g mask={`url(#${id})`}>
-        <circle className="ikon-tema-inti" cx="12" cy="12" r="9.5" fill="currentColor" />
+        <rect className="ikon-tema-inti" fill="currentColor" />
       </g>
       <path
         className="ikon-tema-sinar"
@@ -41,6 +43,7 @@ function IkonTema() {
         strokeWidth="2"
         strokeLinecap="round"
       />
+      <path className="ikon-tema-kaki" d="M12 17v4M8 21h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }

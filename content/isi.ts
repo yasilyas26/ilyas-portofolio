@@ -44,7 +44,7 @@ export type IsiSitus = {
     judul: DuaBahasa
     /** Tulisan kecil di atas judul, dan nama besar di sampul PDF. */
     nama: string
-    /** Kata khususnya, seperti "[foto]" dan "_kata_", dijelaskan di components/tentang-grafis.tsx. */
+    /** Kata khususnya, seperti "[foto]" dan "_kata_", dijelaskan di components/tentang-graphic-design.tsx. */
     tentang: DuaBahasa
     keahlian: { nama: DuaBahasa }[]
     tools: string[]

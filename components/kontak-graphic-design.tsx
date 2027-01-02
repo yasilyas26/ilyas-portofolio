@@ -1,6 +1,6 @@
 import { Download } from "lucide-react"
 import { Catatan } from "@/components/catatan"
-import { FooterGrafis } from "@/components/layout/footer-grafis"
+import { FooterGrafis } from "@/components/layout/footer-graphic-design"
 import { LogoGmail } from "@/components/logo-gmail"
 import { Merek } from "@/components/merek"
 import { Stiker } from "@/components/stiker"

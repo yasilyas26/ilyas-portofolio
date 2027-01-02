@@ -65,7 +65,7 @@ export function LembarPdf({
   const src = (asal: string) => gambar[asal] ?? asal
   const kelas = `lembar grafis ${gelap ? "gelap" : ""}`
   const font = { fontFamily: `var(--font-${isi.tampilan.font})` }
-  // Kata khusus untuk web dibuang. Lihat components/tentang-grafis.tsx.
+  // Kata khusus untuk web dibuang. Lihat components/tentang-graphic-design.tsx.
   const tentang = grafis.tentang[lang].replace(/\[(foto|karya|logo|bentuk)\]\s*/g, "").replace(/_(\S+?)_/g, "$1")
   // Karya dari tempat yang sama selalu berurutan dan latarnya sama. Urutannya ikut daftar karya, bukan pilihan di panel.
   const tempat = perTempat(grafis.karya, lang).map(({ nama, warna, karya }) => {

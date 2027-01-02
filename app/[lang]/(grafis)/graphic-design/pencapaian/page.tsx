@@ -1,4 +1,4 @@
-import { GrafisPage, metadataGrafis } from "@/components/pages/grafis-page"
+import { GrafisPage, metadataGrafis } from "@/components/pages/graphic-design-page"
 import { getLocale } from "@/lib/page"
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/graphic-design/pencapaian">) {
