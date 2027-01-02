@@ -85,6 +85,7 @@ export type IsiSitus = {
     /** Diikuti proyek yang punya logo. Logo kosong dicari di Simple Icons. */
     perusahaan: { nama: string; logo: string }[]
     judulProyek: DuaBahasa
+    pesanProyek: DuaBahasa
   }
   tentang: {
     judul: DuaBahasa
@@ -232,7 +233,11 @@ export const isiBawaan: IsiSitus = {
       { nama: "Dewarangga", logo: "/perusahaan/dewarangga.webp" },
       { nama: "Senimedia", logo: "/perusahaan/senimedia.webp" },
     ],
-    judulProyek: dua("Yang sudah saya rancang dan bangun", "Things I've designed and built"),
+    judulProyek: dua("Karya terpilih", "Selected work"),
+    pesanProyek: dua(
+      "Web Design, Web Development, dan UI/UX Mobile App",
+      "Web Design, Web Development, and Mobile App UI/UX",
+    ),
   },
   tentang: {
     judul: dua("Tentang", "About"),

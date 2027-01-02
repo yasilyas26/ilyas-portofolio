@@ -43,6 +43,19 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
     ...semuaProyek.filter((p) => p.logo && p.deretan !== false).map(({ nama, logo }) => ({ nama, logo })),
   ]
 
+  // Di layar lebar sejajar dengan judulnya, di HP setelah kartu terakhir.
+  const tombolSemua = (
+    <Link
+      prefetch
+      href={alamat(lang, "proyek")}
+      transitionTypes={TANPA_ANIMASI}
+      className="group inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3 font-bold text-background shadow-lg shadow-black/20 transition-opacity hover:opacity-90"
+    >
+      {t.semuaProyekTombol}
+      <Plus aria-hidden className="size-5 transition-transform duration-300 group-hover:rotate-90" />
+    </Link>
+  )
+
   return (
     <>
       <div className="relative isolate">
@@ -92,7 +105,7 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
 
           {jejak.length > 0 && <section className="px-4 pb-10 text-center">
             <h2 className="text-sm text-balance text-muted-foreground">{beranda.judulLogo[lang]}</h2>
-            <ul className="mx-auto mt-4 flex max-w-[45rem] flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:gap-x-14">
+            <ul className="mx-auto mt-4 flex max-w-[54rem] flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:gap-x-14">
               {jejak.map(({ nama, logo }, n) => (
                 <li
                   key={n}
@@ -153,28 +166,24 @@ export async function HomePage({ lang, bagian }: { lang: Locale; bagian?: Halama
           id="proyek"
           className="mx-auto max-w-6xl scroll-mt-4 px-4 pt-24 sm:px-6 lg:px-8"
         >
-          <Reveal>
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-              {beranda.judulProyek[lang]}
-            </h2>
-          </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-10">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <TeksNyala as="h2" teks={beranda.judulProyek[lang]} className="text-3xl font-semibold tracking-tight sm:text-4xl" />
+              {beranda.pesanProyek[lang] && (
+                <TeksNyala teks={beranda.pesanProyek[lang]} className="mt-4 text-lg text-muted-foreground" />
+              )}
+            </div>
+            <div className="shrink-0 max-sm:hidden">{tombolSemua}</div>
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {daftarProyek.map((proyek) => (
               <Reveal key={proyek.id}>
                 <ProyekFolder proyek={proyek} logo={logoProyek} lang={lang} />
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-10 flex justify-center">
-            <Link
-              prefetch
-              href={alamat(lang, "proyek")}
-              transitionTypes={TANPA_ANIMASI}
-              className="group inline-flex items-center gap-3 rounded-full bg-foreground px-7 py-4 font-bold text-background shadow-lg shadow-black/20 transition-opacity hover:opacity-90"
-            >
-              {t.semuaProyekTombol}
-              <Plus aria-hidden className="size-5 transition-transform duration-300 group-hover:rotate-90" />
-            </Link>
+          <Reveal className="mt-10 flex justify-center sm:hidden">
+            {tombolSemua}
           </Reveal>
         </section>
 

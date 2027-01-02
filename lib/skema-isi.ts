@@ -290,6 +290,7 @@ export const SKEMA: Record<keyof IsiSitus, { nama: string; pesan: string; skema:
         },
       },
       judulProyek: dua("Judul bagian proyek", 100, { ...wajib, petunjuk: "Tampil di atas kartu proyek." }),
+      pesanProyek: dua("Kalimat di bawah judul proyek", 200, { baris: 2, petunjuk: "Kosongkan kalau tidak perlu." }),
     },
   },
   tentang: {

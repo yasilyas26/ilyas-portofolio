@@ -171,6 +171,7 @@ This was a solo project, from design to deployment.
   },
   {
     id: "luma",
+    deretan: false,
     nama: "Luma",
     href: "https://luma-app-3d8b7.web.app/",
     gambar: "/proyek/luma.jpg",
@@ -266,6 +267,7 @@ This was a group project. The app was developed solo, from the interface to the 
   },
   {
     id: "healitfy",
+    deretan: false,
     nama: "Healitfy",
     href: "https://www.figma.com/proto/By5bKvBiKDMuYX3Kd96JkZ/Healitfy?node-id=2021-294&page-id=0%3A1&starting-point-node-id=2021%3A294&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=0",
     gambar: "/proyek/healitfy.jpg",
@@ -432,6 +434,7 @@ Prototype: the flow was designed in Figma, including an empty schedule and a pay
   },
   {
     id: "polang",
+    deretan: false,
     nama: "Polang",
     href: "https://www.figma.com/proto/LnolyGQDCMsbYtyGJC8C0D/UI-UX-Project-UAS?node-id=2504-7458&page-id=2006%3A2612&starting-point-node-id=2504%3A7458&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=0",
     gambar: "/proyek/polang.jpg",
@@ -743,6 +746,7 @@ Prototype: the screens were designed in Figma for visitors and admins, including
   },
   {
     id: "stride",
+    deretan: false,
     nama: "Stride",
     href: "https://www.figma.com/proto/V584C1sgw4tcXIUxuLoLSC/Sports?node-id=2008-1221&page-id=2008%3A110&starting-point-node-id=2008%3A1221&scaling=min-zoom&content-scaling=fixed&show-proto-sidebar=0",
     gambar: "/proyek/stride.jpg",
