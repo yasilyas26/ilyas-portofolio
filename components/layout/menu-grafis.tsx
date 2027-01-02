@@ -3,7 +3,7 @@
 import { Asterisk, BriefcaseBusiness, Heart, House, Menu, Shapes, X } from "lucide-react"
 import { Suspense, useEffect, useState } from "react"
 import { TautanBahasa } from "@/components/layout/lang-switch"
-import { ThemeToggle } from "@/components/layout/theme-toggle"
+import { TemaSejajar } from "@/components/layout/theme-toggle"
 import { TautanBagian } from "@/components/ui/tautan-bagian"
 import { locales, type Locale } from "@/content/site"
 import { useLaci } from "@/lib/laci"
@@ -30,7 +30,6 @@ export function MenuGrafis({
   label,
   tutupMenu,
   tema,
-  gantiTema,
   ajakan,
   lang,
 }: {
@@ -38,7 +37,6 @@ export function MenuGrafis({
   label: string
   tutupMenu: string
   tema: string
-  gantiTema: string
   ajakan: string
   lang: Locale
 }) {
@@ -129,9 +127,9 @@ export function MenuGrafis({
                   ))}
                 </Suspense>
               </div>
-              <div data-digulir="" className="flex h-12 items-center justify-between rounded-full bg-white/8 pr-0.5 pl-5 text-sm font-bold [&_button]:size-11 [&_button]:text-inherit">
+              <div className="flex h-12 items-center justify-between rounded-full bg-white/8 pr-0.5 pl-5 text-sm font-bold">
                 {tema}
-                <ThemeToggle label={gantiTema} />
+                <TemaSejajar lang={lang} />
               </div>
               <TautanBagian bagian="kontak" lang={lang} className="flex h-12 items-center justify-center rounded-full bg-(--lavender) font-bold text-[#17141f]">
                 {ajakan}

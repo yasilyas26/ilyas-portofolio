@@ -1,6 +1,7 @@
 import "server-only"
 import { perintah, redis } from "@/lib/redis"
 import { baca, tulis } from "@/lib/simpanan"
+import { ZONA_WAKTU } from "@/lib/waktu"
 
 // Hanya angka per hari dan per negara yang disimpan. Tidak ada IP, cookie, atau data perangkat.
 type Catatan = { hari: Record<string, number>; negara: Record<string, number> }
@@ -23,7 +24,7 @@ const KUNCI = { hari: "kunjungan:hari", negara: "kunjungan:negara" }
 const pakaiFile = () => !redis() && !process.env.VERCEL
 
 const tanggal = (waktu: number) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(waktu)
+  new Intl.DateTimeFormat("en-CA", { timeZone: ZONA_WAKTU }).format(waktu)
 
 async function bacaFile(): Promise<Catatan> {
   const isi = await baca(FILE)

@@ -318,16 +318,16 @@
     transform: rotate(-90deg) scale(0.3);
 }
 
-.dark .ikon-tema-sinar {
+:root:not(.dark) .ikon-tema-sinar {
     opacity: 1;
     transform: none;
 }
 
-.dark .ikon-tema-inti {
+:root:not(.dark) .ikon-tema-inti {
     transform: scale(0.45);
 }
 
-.dark .ikon-tema-gigit {
+:root:not(.dark) .ikon-tema-gigit {
     transform: translate(12px, -12px);
 }
 

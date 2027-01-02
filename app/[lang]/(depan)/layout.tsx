@@ -28,7 +28,7 @@ export default async function DepanLayout({ children, params }: LayoutProps<"/[l
           <Suspense>
             <LangSwitch lang={lang} label={dictionaries[lang].pilihBahasa} />
           </Suspense>
-          <ThemeToggle label={dictionaries[lang].gantiTema} />
+          <ThemeToggle lang={lang} />
         </div>
       </header>
       <main id="konten" className="flex flex-1 flex-col">

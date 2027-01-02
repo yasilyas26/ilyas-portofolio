@@ -1,7 +1,8 @@
 import "server-only"
 import type { Catatan } from "@/lib/changelog"
+import { ZONA_WAKTU } from "@/lib/waktu"
 
-const waktuJakarta = new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeStyle: "short", timeZone: "Asia/Jakarta" })
+const waktuJakarta = new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeStyle: "short", timeZone: ZONA_WAKTU })
 
 async function kirim(nama: string, url: string, isi: object, kepala?: Record<string, string>) {
   try {

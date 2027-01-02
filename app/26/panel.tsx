@@ -172,7 +172,7 @@ export function Panel({
               <ExternalLink aria-hidden className="size-4" />
               <span className="max-sm:hidden">Lihat situs</span>
             </a>
-            <ThemeToggle label="Ganti tema terang atau gelap" />
+            <ThemeToggle lang="id" />
             <button
               type="button"
               aria-label="Keluar"

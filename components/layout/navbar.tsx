@@ -36,7 +36,7 @@ export async function Navbar({ lang }: { lang: Locale }) {
             <Suspense>
               <LangSwitch lang={lang} label={t.pilihBahasa} />
             </Suspense>
-            <ThemeToggle label={t.gantiTema} />
+            <ThemeToggle lang={lang} />
           </span>
           <Suspense>
             <NavMenu lang={lang} />

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { Catatan, Changelog as Data } from "@/lib/changelog"
 import { cn } from "@/lib/utils"
+import { ZONA_WAKTU } from "@/lib/waktu"
 import { isiKartu, kartu, tombolGaris, WARNA } from "./gaya"
 
 const ASAL = {
@@ -17,7 +18,7 @@ const SARINGAN: { id: Catatan["asal"] | "semua"; nama: string }[] = [
 const AWAL = 6
 
 const waktuPanjang = new Intl.DateTimeFormat("id-ID", {
-  day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta",
+  day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ZONA_WAKTU,
 })
 
 /** Commit GitHub, perubahan lewat /26, dan login, dalam satu daftar. */

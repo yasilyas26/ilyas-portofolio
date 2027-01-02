@@ -1,12 +1,12 @@
 import { CentangBiru } from "@/components/centang-biru"
-import { tahun } from "@/components/layout/footer"
 import { TautanBagian } from "@/components/ui/tautan-bagian"
 import { TautanEmail } from "@/components/ui/tautan-email"
 import { daftarCv } from "@/content/isi"
 import { dictionaries, type Locale } from "@/content/site"
 import { daftarSosmed, getIsi } from "@/lib/isi"
+import { tahun } from "@/lib/tahun"
+import { LUAR } from "@/lib/utils"
 
-const LUAR = { target: "_blank", rel: "noopener noreferrer" }
 const TAUTAN = "underline-offset-4 hover:underline"
 
 /** Footer portofolio Graphic Designer: logo besar, menu, dan kontak. */

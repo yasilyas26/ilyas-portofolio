@@ -10,16 +10,12 @@ import { dictionaries, type Locale } from "@/content/site"
 import { alamat, alamatDepan, alamatProyek } from "@/lib/i18n"
 import { daftarSosmed, getIsi } from "@/lib/isi"
 import { getProyek } from "@/lib/proyek"
+import { tahun } from "@/lib/tahun"
 import { TANPA_ANIMASI } from "@/lib/transisi"
+import { LUAR } from "@/lib/utils"
 
 // Sisanya lewat tautan "Semua proyek".
 const MAKS_PROYEK = 4
-
-export async function tahun() {
-  "use cache"
-  // Server bisa UTC, jadi tanpa zona waktu tahunnya baru ganti jam 7 pagi WIB.
-  return new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date())
-}
 
 function Kolom({ judul, children }: { judul: string; children: React.ReactNode }) {
   return (
@@ -29,8 +25,6 @@ function Kolom({ judul, children }: { judul: string; children: React.ReactNode }
     </div>
   )
 }
-
-const LUAR = { target: "_blank", rel: "noopener noreferrer" }
 
 export async function Footer({ lang }: { lang: Locale }) {
   const t = dictionaries[lang]

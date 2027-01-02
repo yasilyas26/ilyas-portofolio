@@ -34,7 +34,6 @@ export async function NavbarGrafis({ lang }: { lang: Locale }) {
           label={t.menu}
           tutupMenu={t.tutupMenu}
           tema={t.tema}
-          gantiTema={t.gantiTema}
           ajakan={t.hubungiSaya}
           lang={lang}
           menu={[
@@ -51,7 +50,7 @@ export async function NavbarGrafis({ lang }: { lang: Locale }) {
             <Suspense>
               <LangSwitch lang={lang} label={t.pilihBahasa} />
             </Suspense>
-            <ThemeToggle label={t.gantiTema} />
+            <ThemeToggle lang={lang} />
           </div>
           <TautanBagian bagian="kontak" lang={lang} className="flex h-12 shrink-0 items-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition-transform hover:-rotate-3 motion-reduce:transition-none">
             {t.hubungiSaya}

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react"
 import { TautanBahasa } from "@/components/layout/lang-switch"
-import { ThemeToggle } from "@/components/layout/theme-toggle"
+import { TemaSejajar } from "@/components/layout/theme-toggle"
 import { ScrollLink } from "@/components/ui/scroll-link"
 import { dictionaries, locales, type Locale } from "@/content/site"
 import { alamat, diBeranda, halamanDari, type Halaman } from "@/lib/i18n"
@@ -158,9 +158,9 @@ export function NavMenu({ lang }: { lang: Locale }) {
                 />
               ))}
             </div>
-            <div data-digulir="" className="flex h-12 items-center justify-between rounded-full bg-muted pr-0.5 pl-5 text-sm font-medium [&_button]:size-11">
+            <div className="flex h-12 items-center justify-between rounded-full bg-muted pr-0.5 pl-5 text-sm font-medium">
               {t.tema}
-              <ThemeToggle label={t.gantiTema} />
+              <TemaSejajar lang={lang} />
             </div>
             <ScrollLink
               target="kontak"
